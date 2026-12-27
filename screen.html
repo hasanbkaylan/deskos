@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>DeskOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DeskOS">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="152x152" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f7;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:rgba(0,0,0,0);
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+
+/* ===== arka plan (albüm kapağından renk alır) ===== */
+#bg{position:fixed;top:0;left:0;right:0;bottom:0;background:#101018;z-index:0}
+.bl{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
+  -webkit-transition:opacity 1.1s ease;transition:opacity 1.1s ease}
+.bgi{position:absolute;top:0;left:0;right:0;bottom:0;display:none;opacity:.34;
+  background-position:center;background-repeat:no-repeat;
+  -webkit-background-size:cover;background-size:cover}
+#shade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;
+  background:-webkit-linear-gradient(top,rgba(8,8,14,.42) 0%,rgba(8,8,14,.58) 55%,rgba(8,8,14,.76) 100%);
+  background:linear-gradient(to bottom,rgba(8,8,14,.42) 0%,rgba(8,8,14,.58) 55%,rgba(8,8,14,.76) 100%)}
+
+/* ===== üst menü çubuğu ===== */
+#menubar{position:fixed;top:0;left:0;right:0;height:30px;z-index:900;
+  padding:0 14px;background:rgba(16,16,24,.78);border-bottom:1px solid rgba(255,255,255,.12);
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  font-size:13px;color:rgba(255,255,255,.88)}
+#mb-left,#mb-right{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#live-dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#ff4d55;margin-right:8px}
+.paused #live-dot{background:rgba(255,255,255,.38)}
+#mb-user{font-weight:600;margin-right:12px}
+#mb-active{color:rgba(255,255,255,.55);font-size:12px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mb-code{font-size:11px;color:#66e0a3;margin-right:12px;font-weight:700;letter-spacing:.8px}
+#mb-date{color:rgba(255,255,255,.6);margin-right:12px;font-size:12px}
+#mb-clock{font-weight:600;letter-spacing:.5px;font-size:13px}
+#mb-reset{margin-left:12px;font-size:11px;color:rgba(255,255,255,.78);background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:2px 8px;cursor:pointer;
+  -webkit-appearance:none;appearance:none;outline:none}
+
+/* ===== masaüstü alanı ===== */
+#desktop{position:fixed;top:30px;left:0;right:0;bottom:76px;z-index:10;overflow:hidden}
+
+/* ===== pencere stili ===== */
+.win{position:absolute;top:24px;left:24px;width:440px;height:360px;
+  background:rgba(20,20,30,.90);border:1px solid rgba(255,255,255,.20);
+  border-radius:14px;overflow:hidden;
+  -webkit-box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+  box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-transform:translateZ(0);transform:translateZ(0)}
+.win.hidden{display:none}
+.win.focused{border-color:rgba(255,255,255,.36);
+  -webkit-box-shadow:0 22px 54px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.22);
+  box-shadow:0 22px 54px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.22)}
+.win.maxed{top:6px!important;left:6px!important;right:6px!important;bottom:6px!important;
+  width:auto!important;height:auto!important;border-radius:12px}
+
+.w-head{-webkit-flex:none;flex:none;height:38px;padding:0 12px;
+  background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12);
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between;
+  cursor:move}
+.w-dots{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.w-btn{width:16px;height:16px;border-radius:8px;border:none;margin-right:9px;padding:0;
+  cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;display:block}
+.w-close{background:#ff5f57}
+.w-min{background:#febc2e}
+.w-max{background:#28c840}
+.w-title{-webkit-flex:1;flex:1;text-align:center;font-size:13px;font-weight:600;
+  color:rgba(255,255,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding-right:52px}
+.w-body{-webkit-flex:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;position:relative;padding:14px}
+
+/* ===== müzik penceresi ===== */
+#music-top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#artwrap{width:146px;height:146px;-webkit-flex:none;flex:none;position:relative;margin-right:16px}
+#ring{position:absolute;left:-4px;top:-4px;right:-4px;bottom:-4px;border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.18);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+#halo{position:absolute;left:-50%;top:-50%;width:200%;height:200%;
+  background:-webkit-linear-gradient(left,rgba(255,255,255,0) 28%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 72%);
+  background:linear-gradient(to right,rgba(255,255,255,0) 28%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 72%);
+  -webkit-transform:translateZ(0);transform:translateZ(0)}
+#art{position:relative;z-index:1;width:100%;height:100%;border-radius:12px;overflow:hidden;
+  background:#1d1d27;border:1px solid rgba(255,255,255,.22)}
+.artl{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
+  background-position:center;background-repeat:no-repeat;
+  -webkit-background-size:cover;background-size:cover;
+  -webkit-transition:opacity .9s ease;transition:opacity .9s ease}
+#note{position:absolute;z-index:5;top:0;left:0;right:0;bottom:0;text-align:center;
+  font-size:52px;font-weight:200;color:rgba(255,255,255,.35);line-height:146px;opacity:0}
+
+#minfo{-webkit-flex:1;flex:1;min-width:0}
+#status{font-size:11px;font-weight:700;letter-spacing:2px;color:#ff4d55;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;height:16px}
+.eq{display:inline-block;width:16px;height:12px;margin-right:8px;position:relative}
+.eq span{position:absolute;bottom:0;width:3px;height:12px;background:#ff4d55;border-radius:1px;
+  -webkit-transform-origin:50% 100%;transform-origin:50% 100%;
+  -webkit-animation:eq .9s ease-in-out infinite alternate;animation:eq .9s ease-in-out infinite alternate}
+.eq span:nth-child(1){left:0;-webkit-animation-duration:.7s;animation-duration:.7s}
+.eq span:nth-child(2){left:5px;-webkit-animation-duration:1.1s;animation-duration:1.1s}
+.eq span:nth-child(3){left:10px;-webkit-animation-duration:.8s;animation-duration:.8s}
+.paused .eq span{-webkit-animation:none;animation:none;-webkit-transform:scaleY(.2);transform:scaleY(.2);background:rgba(255,255,255,.45)}
+.paused #status{color:rgba(255,255,255,.55)}
+@-webkit-keyframes eq{0%{-webkit-transform:scaleY(.15)}100%{-webkit-transform:scaleY(1)}}
+@keyframes eq{0%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+
+#title{margin-top:8px;font-size:23px;font-weight:700;line-height:1.18;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-wrap:break-word}
+#artist{margin-top:5px;font-size:16px;font-weight:300;color:rgba(255,255,255,.9);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#album{margin-top:3px;font-size:13px;color:rgba(255,255,255,.55);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+#bar{margin:10px 0 6px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+#bar i{display:block;width:30%;height:100%;background:#ff4d55;border-radius:2px;
+  -webkit-animation:slide 2.6s ease-in-out infinite alternate;animation:slide 2.6s ease-in-out infinite alternate}
+.paused #bar i{-webkit-animation:none;animation:none;width:100%;background:rgba(255,255,255,.22)}
+@-webkit-keyframes slide{0%{-webkit-transform:translateX(-5%)}100%{-webkit-transform:translateX(230%)}}
+@keyframes slide{0%{transform:translateX(-5%)}100%{transform:translateX(230%)}}
+#meta{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px}
+
+#recentlabel{margin-top:16px;font-size:10px;font-weight:700;letter-spacing:2.5px;color:rgba(255,255,255,.45);padding-bottom:6px}
+#recent{list-style:none}
+#recent li{height:46px;border-top:1px solid rgba(255,255,255,.10);
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#recent .th{-webkit-flex:none;flex:none;width:34px;height:34px;border-radius:6px;background-color:#1d1d27;
+  -webkit-background-size:cover;background-size:cover;background-position:center;margin-right:10px}
+#recent .tx{-webkit-flex:1;flex:1;min-width:0}
+#recent .t1{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recent .t2{font-size:12px;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recent .ago{-webkit-flex:none;flex:none;font-size:11px;color:rgba(255,255,255,.42);margin-left:8px}
+
+/* ===== ortak buton/input ===== */
+.btn{display:inline-block;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;margin:0 4px 4px 0}
+.btn-accent{background:#ff4d55;border-color:#ff4d55}
+.btn-blue{background:#0b57d0;border-color:#2a75ec}
+.btn-sm{padding:5px 8px;font-size:11px}
+.inp{width:100%;padding:8px 10px;border-radius:8px;font-size:13px;color:#fff;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);outline:none;
+  -webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.inp:focus{border-color:#ff4d55}
+.row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px}
+.row .inp{-webkit-flex:1;flex:1;margin-right:6px}
+.hint{font-size:11px;color:rgba(255,255,255,.58);line-height:1.45;margin-top:6px}
+.label{font-size:11px;font-weight:700;letter-spacing:1.2px;color:rgba(255,255,255,.58);
+  text-transform:uppercase;margin:10px 0 4px;display:block}
+
+/* ===== medya / ödev penceresi ===== */
+#media-body{padding:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden}
+#media-bar{-webkit-flex:none;flex:none;padding:7px 9px;background:rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.10);display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+#media-file{display:none}
+#media-tabs{-webkit-flex:none;flex:none;display:none;overflow-x:auto;white-space:nowrap;
+  -webkit-overflow-scrolling:touch;padding:5px 8px;background:rgba(0,0,0,.28);
+  border-bottom:1px solid rgba(255,255,255,.09)}
+.m-tab{display:inline-block;padding:4px 10px;margin-right:6px;border-radius:12px;font-size:11px;
+  color:rgba(255,255,255,.72);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+  cursor:pointer;max-width:160px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.m-tab.active{background:#0b57d0;border-color:#5a9aff;color:#fff;font-weight:700}
+
+#media-progress{display:none;-webkit-flex:none;flex:none;padding:8px 12px;background:rgba(11,87,208,.22);
+  border-bottom:1px solid rgba(90,154,255,.35);font-size:12px}
+#mp-bar{margin-top:5px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+#mp-fill{width:0%;height:100%;background:#6cc4ff;border-radius:3px;-webkit-transition:width .2s linear;transition:width .2s linear}
+
+#media-stage{-webkit-flex:1;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+  position:relative;background:rgba(8,8,12,.58);text-align:center;padding:12px}
+#media-pair{max-width:340px;margin:10px auto;padding:16px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);text-align:center}
+#pair-label{font-size:11px;font-weight:700;letter-spacing:1.8px;color:rgba(255,255,255,.55)}
+#pair-code{font-size:44px;font-weight:800;letter-spacing:6px;padding-left:6px;color:#6cc4ff;margin:6px 0 10px}
+#qr-wrap{display:inline-block;background:#fff;padding:10px;border-radius:12px;margin-bottom:10px;min-width:160px;min-height:160px}
+#pair-status{font-size:12px;color:#66e0a3;font-weight:600;margin-top:4px}
+#pair-url{font-size:10px;color:rgba(255,255,255,.45);word-break:break-all;margin-top:6px}
+
+#media-img{max-width:100%;height:auto;border-radius:6px;display:none;margin:0 auto;
+  -webkit-transform-origin:center top;transform-origin:center top;
+  -webkit-transition:-webkit-transform .2s ease;transition:transform .2s ease}
+#media-pdf{width:100%;height:100%;min-height:380px;border:none;background:#fff;border-radius:6px;display:none}
+#media-url-box{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.22);display:none}
+#media-status{font-size:11px;color:rgba(255,255,255,.65);margin-left:auto}
+
+/* ===== notlar penceresi ===== */
+#notes-body{padding:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden}
+#notes-bar{-webkit-flex:none;flex:none;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.10);
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:space-between;justify-content:space-between}
+#notes-area{-webkit-flex:1;flex:1;width:100%;border:none;resize:none;outline:none;padding:12px 14px;
+  background:transparent;color:#f5f5f7;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-user-select:text;user-select:text;
+  -webkit-overflow-scrolling:touch}
+#notes-saved{font-size:11px;color:rgba(255,255,255,.48)}
+
+/* ===== sayaç penceresi ===== */
+#timer-wrap{text-align:center;padding:10px 6px}
+#timer-display{font-size:56px;font-weight:200;letter-spacing:2px;margin:10px 0 14px}
+#timer-mode{font-size:11px;font-weight:700;letter-spacing:2.5px;color:#ff4d55}
+#timer-presets{margin-bottom:14px}
+
+/* ===== ayarlar penceresi ===== */
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.card h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:6px}
+.msg-ok{color:#66e0a3;font-size:11px;margin-top:4px}
+
+/* ===== dock ===== */
+#dock{position:fixed;bottom:10px;left:50%;z-index:950;height:58px;padding:0 12px;
+  -webkit-transform:translateX(-50%);transform:translateX(-50%);
+  background:rgba(18,18,28,.82);border:1px solid rgba(255,255,255,.22);border-radius:18px;
+  -webkit-box-shadow:0 10px 30px rgba(0,0,0,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.dock-item{width:46px;height:46px;margin:0 5px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.09);color:#fff;cursor:pointer;position:relative;padding:0;outline:none;
+  -webkit-appearance:none;appearance:none;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center}
+.dock-item.open{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.32)}
+.dock-item.active{border-color:#ff4d55}
+.dock-item svg{display:block}
+.dock-dot{position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:2px;
+  background:#ff4d55;display:none}
+.dock-item.open .dock-dot{display:block}
+
+#err{position:fixed;right:14px;bottom:76px;z-index:960;padding:5px 10px;border-radius:8px;
+  background:rgba(40,14,16,.88);border:1px solid rgba(255,95,87,.5);
+  font-size:11px;color:#ffb3ad;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s;pointer-events:none}
+
+@media (max-width:780px){
+  #mb-date,#mb-active,#mb-code{display:none}
+  #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
+  #artwrap{margin-right:0;margin-bottom:12px;width:136px;height:136px}
+  #status{-webkit-justify-content:center;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="bl" id="bgA"><div class="bgi"></div></div>
+  <div class="bl" id="bgB"><div class="bgi"></div></div>
+</div>
+<div id="shade"></div>
+
+<!-- Üst Menü Çubuğu -->
+<div id="menubar">
+  <div id="mb-left">
+    <i id="live-dot"></i>
+    <span id="mb-user">@hasanbkaylan</span>
+    <span id="mb-active">Müzik</span>
+  </div>
+  <div id="mb-right">
+    <span id="mb-code"></span>
+    <span id="mb-date"></span>
+    <span id="mb-clock">00:00</span>
+    <button id="mb-reset" type="button">Düzenle</button>
+  </div>
+</div>
+
+<!-- Masaüstü Alanı -->
+<div id="desktop">
+
+  <!-- 1) MÜZİK PENCERESİ (Sonosphere) -->
+  <div class="win focused" id="win-music" data-title="Müzik">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" aria-label="Kapat"></button>
+        <button class="w-btn w-min" type="button" aria-label="Küçült"></button>
+        <button class="w-btn w-max" type="button" aria-label="Büyüt"></button>
+      </div>
+      <div class="w-title">Müzik</div>
+    </div>
+    <div class="w-body">
+      <div id="music-top">
+        <div id="artwrap">
+          <div id="ring"><div id="halo"></div></div>
+          <div id="art">
+            <div class="artl" id="artA"></div>
+            <div class="artl" id="artB"></div>
+            <div id="note"><i>&#9835;</i></div>
+          </div>
+        </div>
+        <div id="minfo">
+          <div id="status"><span class="eq"><span></span><span></span><span></span></span><em id="stext" style="font-style:normal">YÜKLENİYOR</em></div>
+          <div id="title">&nbsp;</div>
+          <div id="artist">&nbsp;</div>
+          <div id="album">&nbsp;</div>
+          <div id="bar"><i></i></div>
+          <div id="meta"></div>
+        </div>
+      </div>
+      <div id="recentlabel">ÖNCEKİ PARÇALAR</div>
+      <ul id="recent"></ul>
+    </div>
+  </div>
+
+  <!-- 2) MEDYA / ÖDEV PENCERESİ (ntfy.sh + tmpfiles.org) -->
+  <div class="win" id="win-media" data-title="Medya / Ödev">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" aria-label="Kapat"></button>
+        <button class="w-btn w-min" type="button" aria-label="Küçült"></button>
+        <button class="w-btn w-max" type="button" aria-label="Büyüt"></button>
+      </div>
+      <div class="w-title">Medya / Ödev</div>
+    </div>
+    <div class="w-body" id="media-body">
+      <div id="media-bar">
+        <button class="btn btn-blue btn-sm" id="btn-show-pair" type="button">Kod / QR</button>
+        <button class="btn btn-accent btn-sm" id="btn-pick-media" type="button">Dosya</button>
+        <input id="media-file" type="file" accept="image/*,application/pdf">
+        <button class="btn btn-sm" id="btn-toggle-url" type="button">URL</button>
+        <button class="btn btn-sm" id="btn-zoom-out" type="button">−</button>
+        <button class="btn btn-sm" id="btn-zoom-reset" type="button">100%</button>
+        <button class="btn btn-sm" id="btn-zoom-in" type="button">+</button>
+        <button class="btn btn-sm" id="btn-rotate" type="button">↻</button>
+        <span id="media-status"></span>
+      </div>
+      <div id="media-tabs"></div>
+      <div id="media-progress">
+        <span id="mp-text">Telefondan yükleniyor...</span>
+        <div id="mp-bar"><div id="mp-fill"></div></div>
+      </div>
+      <div id="media-url-box">
+        <div class="row" style="margin-bottom:0">
+          <input id="media-url-inp" class="inp" type="text" placeholder="Resim veya PDF bağlantısı (https://...)">
+          <button class="btn btn-accent btn-sm" id="btn-load-url" type="button" style="margin:0">Aç</button>
+        </div>
+      </div>
+      <div id="media-stage">
+        <div id="media-pair">
+          <div id="pair-label">TELEFONDAN GÖNDER (KOD)</div>
+          <div id="pair-code">------</div>
+          <div id="qr-wrap"></div>
+          <div>
+            <button class="btn btn-sm" id="btn-new-code" type="button">Yeni Kod</button>
+          </div>
+          <div id="pair-status">Bekleniyor (ntfy.sh / tmpfiles.org)</div>
+          <div id="pair-url"></div>
+        </div>
+        <img id="media-img" alt="Paylaşılan medya">
+        <iframe id="media-pdf" title="PDF Görüntüleyici"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) NOTLAR PENCERESİ -->
+  <div class="win hidden" id="win-notes" data-title="Notlar">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" aria-label="Kapat"></button>
+        <button class="w-btn w-min" type="button" aria-label="Küçült"></button>
+        <button class="w-btn w-max" type="button" aria-label="Büyüt"></button>
+      </div>
+      <div class="w-title">Notlar</div>
+    </div>
+    <div class="w-body" id="notes-body">
+      <div id="notes-bar">
+        <div>
+          <button class="btn btn-sm" id="btn-font-dec" type="button">A−</button>
+          <button class="btn btn-sm" id="btn-font-inc" type="button">A+</button>
+          <button class="btn btn-sm" id="btn-notes-clear" type="button">Temizle</button>
+        </div>
+        <span id="notes-saved">Otomatik kayıt</span>
+      </div>
+      <textarea id="notes-area" placeholder="Ödev notları, formüller, yapılacaklar..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4) SAYAÇ PENCERESİ -->
+  <div class="win hidden" id="win-timer" data-title="Sayaç">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" aria-label="Kapat"></button>
+        <button class="w-btn w-min" type="button" aria-label="Küçült"></button>
+        <button class="w-btn w-max" type="button" aria-label="Büyüt"></button>
+      </div>
+      <div class="w-title">Sayaç</div>
+    </div>
+    <div class="w-body">
+      <div id="timer-wrap">
+        <div id="timer-mode">POMODORO</div>
+        <div id="timer-display">25:00</div>
+        <div id="timer-presets">
+          <button class="btn btn-sm" id="t-p25" type="button">25 dk</button>
+          <button class="btn btn-sm" id="t-p5" type="button">5 dk mola</button>
+          <button class="btn btn-sm" id="t-p45" type="button">45 dk</button>
+          <button class="btn btn-sm" id="t-sw" type="button">Kronometre</button>
+        </div>
+        <div>
+          <button class="btn btn-accent" id="t-start" type="button">Başlat</button>
+          <button class="btn" id="t-reset" type="button">Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5) AYARLAR PENCERESİ -->
+  <div class="win hidden" id="win-settings" data-title="Ayarlar">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" aria-label="Kapat"></button>
+        <button class="w-btn w-min" type="button" aria-label="Küçült"></button>
+        <button class="w-btn w-max" type="button" aria-label="Büyüt"></button>
+      </div>
+      <div class="w-title">Ayarlar</div>
+    </div>
+    <div class="w-body">
+      <div class="card">
+        <h4>Sonosphere Müzik</h4>
+        <label class="label" for="set-user">Kullanıcı Adı</label>
+        <input id="set-user" class="inp" type="text" value="hasanbkaylan">
+        <label class="label">Kontrol Sıklığı</label>
+        <div style="margin-top:4px">
+          <button class="btn btn-sm" id="poll-3" type="button">3 sn</button>
+          <button class="btn btn-sm" id="poll-5" type="button">5 sn</button>
+          <button class="btn btn-sm" id="poll-10" type="button">10 sn</button>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn btn-accent btn-sm" id="btn-save-settings" type="button">Müzik Ayarlarını Kaydet</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Telefondan Dosya Alma (Sunucusuz)</h4>
+        <div class="hint" style="margin-top:0">
+          Oturum kodu: <b id="set-code-val" style="color:#6cc4ff">------</b><br>
+          <b>gonder.html</b> sayfasını telefondan açıp bu kodu girerek (veya QR okutarak) resim/PDF gönderebilirsiniz. Kanal olarak iPad 2 Safari uyumlu <b>tmpfiles.org</b> ve <b>ntfy.sh</b> kullanılır.
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn btn-blue btn-sm" id="btn-set-new-code" type="button">Yeni Oturum Kodu Üret</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Görünüm &amp; iPad 2 Tam Ekran</h4>
+        <button class="btn btn-sm" id="btn-wall-toggle" type="button">Duvar Kağıdı: Albüm Rengi</button>
+        <div class="hint">
+          Safari’de <b>Paylaş → Ana Ekrana Ekle</b> yaptığınızda adres çubuğu olmadan tam ekran uygulama olarak açılır.
+        </div>
+        <div id="set-msg"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Alt Dock -->
+<div id="dock">
+  <button class="dock-item open active" id="dock-music" type="button" title="Müzik" aria-label="Müzik">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <i class="dock-dot"></i>
+  </button>
+  <button class="dock-item open" id="dock-media" type="button" title="Medya / Ödev" aria-label="Medya">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6cc4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg>
+    <i class="dock-dot"></i>
+  </button>
+  <button class="dock-item" id="dock-notes" type="button" title="Notlar" aria-label="Notlar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+    <i class="dock-dot"></i>
+  </button>
+  <button class="dock-item" id="dock-timer" type="button" title="Sayaç" aria-label="Sayaç">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#66e0a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+    <i class="dock-dot"></i>
+  </button>
+  <button class="dock-item" id="dock-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8c8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <i class="dock-dot"></i>
+  </button>
+</div>
+
+<div id="err">Sonosphere bağlantı sorunu, tekrar deneniyor…</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var enc = encodeURIComponent;
+  var body = document.body;
+
+  /* ===== güvenli depolama ===== */
+  function lsGet(k, def) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v === null ? def : v;
+    } catch (e) { return def; }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  /* ===== ayarlar ===== */
+  var USER = lsGet('deskos_user', 'hasanbkaylan');
+  var POLL_MS = parseInt(lsGet('deskos_poll', '3000'), 10);
+  if (isNaN(POLL_MS) || POLL_MS < 2000) POLL_MS = 3000;
+  var WALL_ALBUM = lsGet('deskos_wall', 'album') !== 'dark';
+  var API_ROOT = 'https://sonosphere.fm/2.0/';
+  var NOWPLAYING_URL = 'https://sonosphere.fm/api/user/nowplaying';
+  var PLACEHOLDER = '2a96cbd8b46e442fc41c2b86b821562f';
+
+  $('mb-user').textContent = '@' + USER;
+  $('set-user').value = USER;
+
+  function updateWallBtn() {
+    $('btn-wall-toggle').textContent = WALL_ALBUM
+      ? 'Duvar Kağıdı: Albüm Rengi'
+      : 'Duvar Kağıdı: Koyu Sade';
+    $('bg').style.opacity = WALL_ALBUM ? '1' : '0';
+  }
+  updateWallBtn();
+
+  /* ===== saat & tarih ===== */
+  var DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  var MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = new Date();
+    $('mb-clock').textContent = two(d.getHours()) + ':' + two(d.getMinutes());
+    $('mb-date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+  }
+
+  /* ===== pencere yöneticisi ===== */
+  var zTop = 20;
+  var winIds = ['music', 'media', 'notes', 'timer', 'settings'];
+  var desktop = $('desktop');
+  function winEl(name) { return $('win-' + name); }
+  function dockEl(name) { return $('dock-' + name); }
+
+  function updateDock() {
+    var i, w, d, name, open;
+    for (i = 0; i < winIds.length; i++) {
+      name = winIds[i];
+      w = winEl(name);
+      d = dockEl(name);
+      open = w.className.indexOf('hidden') === -1;
+      if (open && d.className.indexOf('open') === -1) d.className += ' open';
+      if (!open) d.className = d.className.replace(/\s*open/g, '');
+      if (w.className.indexOf('focused') > -1 && open) {
+        if (d.className.indexOf('active') === -1) d.className += ' active';
+      } else {
+        d.className = d.className.replace(/\s*active/g, '');
+      }
+    }
+  }
+
+  function focusWin(name) {
+    var i, w;
+    zTop++;
+    for (i = 0; i < winIds.length; i++) {
+      w = winEl(winIds[i]);
+      w.className = w.className.replace(/\s*focused/g, '');
+    }
+    var target = winEl(name);
+    target.className = target.className.replace(/\s*hidden/g, '');
+    if (target.className.indexOf('focused') === -1) target.className += ' focused';
+    target.style.zIndex = '' + zTop;
+    $('mb-active').textContent = target.getAttribute('data-title') || '';
+    updateDock();
+  }
+
+  function hideWin(name) {
+    var target = winEl(name);
+    target.className = target.className.replace(/\s*focused/g, '');
+    if (target.className.indexOf('hidden') === -1) target.className += ' hidden';
+    updateDock();
+  }
+
+  function toggleMax(name) {
+    var target = winEl(name);
+    if (target.className.indexOf('maxed') > -1) {
+      target.className = target.className.replace(/\s*maxed/g, '');
+    } else {
+      target.className += ' maxed';
+    }
+    focusWin(name);
+  }
+
+  function defaultLayout() {
+    var dw = desktop.clientWidth || 1024;
+    var dh = desktop.clientHeight || 662;
+    var isLand = dw >= 780;
+    var m = winEl('music'), md = winEl('media'), nt = winEl('notes'), tm = winEl('timer'), st = winEl('settings');
+    var all = [m, md, nt, tm, st], i;
+    for (i = 0; i < all.length; i++) all[i].className = all[i].className.replace(/\s*maxed/g, '');
+
+    if (isLand) {
+      var pad = 16;
+      var leftW = Math.min(470, Math.round(dw * 0.46));
+      var rightW = dw - leftW - pad * 3;
+      m.style.left = pad + 'px'; m.style.top = '16px'; m.style.width = leftW + 'px'; m.style.height = Math.min(dh - 32, 520) + 'px';
+      md.style.left = (pad * 2 + leftW) + 'px'; md.style.top = '16px'; md.style.width = Math.max(300, rightW) + 'px'; md.style.height = Math.min(dh - 32, 580) + 'px';
+      nt.style.left = '90px'; nt.style.top = '64px'; nt.style.width = '460px'; nt.style.height = '400px';
+      tm.style.left = '260px'; tm.style.top = '90px'; tm.style.width = '360px'; tm.style.height = '290px';
+      st.style.left = '200px'; st.style.top = '54px'; st.style.width = '460px'; st.style.height = '460px';
+    } else {
+      var w = Math.max(290, dw - 24);
+      m.style.left = '12px'; m.style.top = '12px'; m.style.width = w + 'px'; m.style.height = Math.round(dh * 0.45) + 'px';
+      md.style.left = '12px'; md.style.top = (Math.round(dh * 0.45) + 22) + 'px'; md.style.width = w + 'px'; md.style.height = Math.round(dh * 0.50) + 'px';
+      nt.style.left = '12px'; nt.style.top = '20px'; nt.style.width = w + 'px'; nt.style.height = Math.round(dh * 0.62) + 'px';
+      tm.style.left = '12px'; tm.style.top = '40px'; tm.style.width = w + 'px'; tm.style.height = '290px';
+      st.style.left = '12px'; st.style.top = '20px'; st.style.width = w + 'px'; st.style.height = Math.round(dh * 0.72) + 'px';
+    }
+    m.className = m.className.replace(/\s*hidden/g, '');
+    md.className = md.className.replace(/\s*hidden/g, '');
+    focusWin('media');
+    focusWin('music');
+  }
+
+  function bindWindow(name) {
+    var w = winEl(name);
+    var head = w.getElementsByClassName('w-head')[0];
+    var btnClose = w.getElementsByClassName('w-close')[0];
+    var btnMin = w.getElementsByClassName('w-min')[0];
+    var btnMax = w.getElementsByClassName('w-max')[0];
+    var dBtn = dockEl(name);
+
+    w.addEventListener('mousedown', function () { focusWin(name); }, false);
+    w.addEventListener('touchstart', function () { focusWin(name); }, false);
+    btnClose.addEventListener('click', function (e) { e.stopPropagation(); hideWin(name); }, false);
+    btnMin.addEventListener('click', function (e) { e.stopPropagation(); hideWin(name); }, false);
+    btnMax.addEventListener('click', function (e) { e.stopPropagation(); toggleMax(name); }, false);
+
+    dBtn.addEventListener('click', function () {
+      var isHidden = w.className.indexOf('hidden') > -1;
+      var isFocused = w.className.indexOf('focused') > -1;
+      if (isHidden) focusWin(name);
+      else if (isFocused) hideWin(name);
+      else focusWin(name);
+    }, false);
+
+    var dragging = false, startX = 0, startY = 0, origL = 0, origT = 0, lastTap = 0;
+    function isCtrl(t) { return t && t.className && ('' + t.className).indexOf('w-btn') > -1; }
+    function startDrag(x, y, target) {
+      if (isCtrl(target) || w.className.indexOf('maxed') > -1) return;
+      focusWin(name);
+      dragging = true; startX = x; startY = y;
+      origL = parseInt(w.style.left, 10) || w.offsetLeft;
+      origT = parseInt(w.style.top, 10) || w.offsetTop;
+    }
+    function moveDrag(x, y) {
+      if (!dragging) return;
+      var nx = origL + (x - startX), ny = origT + (y - startY);
+      var maxX = (desktop.clientWidth || 1024) - 90;
+      var maxY = (desktop.clientHeight || 662) - 44;
+      if (nx < -w.offsetWidth + 90) nx = -w.offsetWidth + 90;
+      if (nx > maxX) nx = maxX;
+      if (ny < 0) ny = 0;
+      if (ny > maxY) ny = maxY;
+      w.style.left = nx + 'px'; w.style.top = ny + 'px';
+    }
+    function endDrag() { dragging = false; }
+
+    head.addEventListener('mousedown', function (e) { startDrag(e.clientX, e.clientY, e.target); }, false);
+    document.addEventListener('mousemove', function (e) { if (dragging) moveDrag(e.clientX, e.clientY); }, false);
+    document.addEventListener('mouseup', endDrag, false);
+
+    head.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var now = new Date().getTime();
+      if (!isCtrl(e.target) && now - lastTap < 300) { toggleMax(name); lastTap = 0; return; }
+      lastTap = now;
+      startDrag(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, false);
+    head.addEventListener('touchmove', function (e) {
+      if (!dragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, false);
+    head.addEventListener('touchend', endDrag, false);
+    head.addEventListener('touchcancel', endDrag, false);
+    head.addEventListener('dblclick', function (e) { if (!isCtrl(e.target)) toggleMax(name); }, false);
+  }
+
+  var wi;
+  for (wi = 0; wi < winIds.length; wi++) bindWindow(winIds[wi]);
+  $('mb-reset').addEventListener('click', defaultLayout, false);
+
+  /* ===== ağ yardımcıları (saf ES5 XHR) ===== */
+  function xhrText(method, url, bodyData, ok, fail) {
+    var x = new XMLHttpRequest(), done = false;
+    function end(good, resp) {
+      if (done) return;
+      done = true;
+      if (good) ok(resp); else fail();
+    }
+    try {
+      x.open(method, url, true);
+      x.timeout = 12000;
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        if (x.status >= 200 && x.status < 300) end(true, x.responseText);
+        else end(false);
+      };
+      x.ontimeout = function () { end(false); };
+      x.onerror = function () { end(false); };
+      x.send(bodyData || null);
+    } catch (e) { end(false); }
+  }
+
+  function xhrGet(url, ok, fail) {
+    xhrText('GET', url, null, function (text) {
+      try {
+        var d = JSON.parse(text);
+        if (d && d.error && typeof d.error !== 'object') fail(); else ok(d);
+      } catch (e) { fail(); }
+    }, fail);
+  }
+
+  function api(method, extra, ok, fail) {
+    xhrGet(API_ROOT + '?method=' + method + '&user=' + enc(USER) + '&format=json' +
+      (extra || '') + '&_=' + (new Date().getTime()), ok, fail);
+  }
+  function loadNowPlayingFallback(ok, fail) {
+    xhrGet(NOWPLAYING_URL + '?name=' + enc(USER) + '&_=' + (new Date().getTime()), ok, fail);
+  }
+
+  var jid = 0;
+  function jsonp(url, cb) {
+    var name = '__jp' + (jid++), s = document.createElement('script'), done = false, tm;
+    function fin(d) {
+      if (done) return;
+      done = true;
+      clearTimeout(tm);
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      cb(d);
+    }
+    window[name] = function (d) { fin(d); };
+    s.onerror = function () { fin(null); };
+    tm = setTimeout(function () { fin(null); }, 8000);
+    s.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'callback=' + name;
+    document.body.appendChild(s);
+  }
+
+  function preload(url, ok, fail) {
+    var im = new Image(), d = false, tm;
+    function fin(good) {
+      if (d) return;
+      d = true;
+      clearTimeout(tm);
+      im.onload = im.onerror = null;
+      if (good) ok(); else fail();
+    }
+    tm = setTimeout(function () { fin(false); }, 10000);
+    im.onload = function () { fin(im.naturalWidth >= 40); };
+    im.onerror = function () { fin(false); };
+    im.src = url;
+  }
+
+  /* ===== müzik (Sonosphere) ===== */
+  var artL = [$('artA'), $('artB')], bgL = [$('bgA'), $('bgB')];
+  var noteEl = $('note'), haloEl = $('halo');
+  var cur = 1, lastKey = '', curToken = 0, pollCount = 0, playcount = '';
+  $('recentlabel').style.display = 'none';
+
+  function ago(uts) {
+    var s = Math.floor(new Date().getTime() / 1000) - parseInt(uts, 10);
+    if (isNaN(s) || s < 0) s = 0;
+    if (s < 90) return 'az önce';
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + ' dk önce';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + ' sa önce';
+    return Math.floor(h / 24) + ' gün önce';
+  }
+  function thousands(n) { return ('' + n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function txt(o) { return o ? (o['#text'] || o.name || (typeof o === 'string' ? o : '')) : ''; }
+  function cleanTitle(s) {
+    return (s || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+-\s+.*$/, '')
+      .replace(/"/g, '').replace(/^\s+|\s+$/g, '');
+  }
+  function norm(s) { return (s || '').toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]/g, ''); }
+  function nameMatch(a, b) {
+    var x = norm(a), y = norm(b);
+    if (!x || !y) return false;
+    return x.indexOf(y) > -1 || y.indexOf(x) > -1;
+  }
+  function pickImg(images, prefer) {
+    if (!images) return '';
+    if (typeof images === 'string') return images.indexOf(PLACEHOLDER) === -1 ? images : '';
+    if (!images.length) return '';
+    var i, j, u;
+    for (i = 0; i < prefer.length; i++) {
+      for (j = 0; j < images.length; j++) {
+        if (images[j].size === prefer[i]) {
+          u = images[j]['#text'];
+          if (u && u.indexOf(PLACEHOLDER) === -1) return u;
+        }
+      }
+    }
+    for (j = 0; j < images.length; j++) {
+      u = images[j] && images[j]['#text'];
+      if (u && u.indexOf(PLACEHOLDER) === -1) return u;
+    }
+    return '';
+  }
+
+  var BIG = ['mega', 'extralarge', 'large', 'medium'];
+  var SOURCES = [
+    function (t, next) { var u = pickImg(t.image, BIG); next(u ? [u] : []); },
+    function (t, next) {
+      api('track.getinfo', '&autocorrect=1&artist=' + enc(t.a) + '&track=' + enc(t.n), function (d) {
+        var u = pickImg(d && d.track && d.track.album && d.track.album.image, BIG);
+        next(u ? [u] : []);
+      }, function () { next([]); });
+    },
+    function (t, next) {
+      if (!t.al) { next([]); return; }
+      api('album.getinfo', '&autocorrect=1&artist=' + enc(t.a) + '&album=' + enc(t.al), function (d) {
+        var u = pickImg(d && d.album && d.album.image, BIG);
+        next(u ? [u] : []);
+      }, function () { next([]); });
+    },
+    function (t, next) {
+      jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=10&term=' + enc(t.a + ' ' + t.cn), function (d) {
+        var out = [], i, r;
+        if (d && d.results) {
+          for (i = 0; i < d.results.length; i++) {
+            r = d.results[i];
+            if (r.artworkUrl100 && nameMatch(r.artistName, t.a)) out.push(r.artworkUrl100.replace(/\d+x\d+bb/, '600x600bb'));
+          }
+        }
+        next(out.slice(0, 3));
+      });
+    },
+    function (t, next) {
+      function parse(d) {
+        var out = [], i, r;
+        if (d && d.data) {
+          for (i = 0; i < d.data.length; i++) {
+            r = d.data[i];
+            if (r.album && r.album.cover_xl && nameMatch(r.artist && r.artist.name, t.a)) out.push(r.album.cover_xl);
+          }
+        }
+        return out;
+      }
+      jsonp('https://api.deezer.com/search?limit=8&output=jsonp&q=' +
+        enc('artist:"' + t.a + '" track:"' + t.cn + '"'), function (d) {
+        var o = parse(d);
+        if (o.length) { next(o.slice(0, 3)); return; }
+        jsonp('https://api.deezer.com/search?limit=8&output=jsonp&q=' + enc(t.a + ' ' + t.cn), function (d2) {
+          next(parse(d2).slice(0, 3));
+        });
+      });
+    },
+    function (t, next) {
+      var q = 'recording:"' + t.cn + '" AND artist:"' + t.a + '"';
+      xhrGet('https://musicbrainz.org/ws/2/recording/?fmt=json&limit=3&query=' + enc(q), function (d) {
+        var out = [], i, j, rec, rel;
+        if (d && d.recordings) {
+          for (i = 0; i < d.recordings.length; i++) {
+            rec = d.recordings[i];
+            for (j = 0; rec.releases && j < rec.releases.length; j++) {
+              rel = rec.releases[j];
+              if (out.length < 4) out.push('https://coverartarchive.org/release/' + rel.id + '/front-500');
+            }
+          }
+        }
+        next(out);
+      }, function () { next([]); });
+    }
+  ];
+
+  function resolveCover(t, cb) {
+    function tryList(list, i, then) {
+      if (i >= list.length) { then(''); return; }
+      preload(list[i], function () { then(list[i]); }, function () { tryList(list, i + 1, then); });
+    }
+    function run(i) {
+      if (i >= SOURCES.length) { cb(''); return; }
+      SOURCES[i](t, function (list) {
+        if (!list || !list.length) { run(i + 1); return; }
+        tryList(list, 0, function (url) { if (url) cb(url); else run(i + 1); });
+      });
+    }
+    run(0);
+  }
+
+  function rgb2hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if (d > 0) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function hslStr(c, a) { return 'hsla(' + Math.round(c[0]) + ',' + Math.round(c[1] * 100) + '%,' + Math.round(c[2] * 100) + '%,' + a + ')'; }
+  function tune(c) { return [c[0], clamp(c[1] * 1.2, 0, 1), clamp(c[2], 0.18, 0.42)]; }
+  function hashPal(str) {
+    var h = 0, i;
+    for (i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 3600;
+    h = h / 10;
+    return { a: [h, 0.6, 0.34], b: [(h + 50) % 360, 0.55, 0.25], hash: true };
+  }
+  function getPalette(url, cb) {
+    var done = false, im = new Image(), tm;
+    function fin(p) { if (done) return; done = true; clearTimeout(tm); cb(p); }
+    tm = setTimeout(function () { fin(null); }, 5000);
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var N = 20, c = document.createElement('canvas');
+        c.width = N; c.height = N;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(im, 0, 0, N, N);
+        var data = ctx.getImageData(0, 0, N, N).data;
+        var A = [0, 0, 0, 0], B = [0, 0, 0, 0], i, x, y, hs, w, bk;
+        for (i = 0; i < data.length; i += 4) {
+          x = (i / 4) % N; y = Math.floor((i / 4) / N);
+          hs = rgb2hsl(data[i], data[i + 1], data[i + 2]);
+          w = hs[1] * (1 - Math.abs(2 * hs[2] - 1)) + 0.03;
+          bk = (x + y < N) ? A : B;
+          bk[0] += data[i] * w; bk[1] += data[i + 1] * w; bk[2] += data[i + 2] * w; bk[3] += w;
+        }
+        fin({ a: tune(rgb2hsl(A[0] / A[3], A[1] / A[3], A[2] / A[3])), b: tune(rgb2hsl(B[0] / B[3], B[1] / B[3], B[2] / B[3])), hash: false });
+      } catch (e) { fin(null); }
+    };
+    im.onerror = function () { fin(null); };
+    im.src = url;
+  }
+
+  function swapLayers(url, pal, useImg) {
+    var o = cur, n = 1 - cur;
+    cur = n;
+    var art = artL[n], bg = bgL[n];
+    var bgi = bg.getElementsByTagName('div')[0];
+    if (url) { art.style.backgroundImage = 'url("' + url + '")'; noteEl.style.opacity = '0'; }
+    else { art.style.backgroundImage = 'linear-gradient(135deg,' + hslStr(pal.a, 1) + ',' + hslStr(pal.b, 1) + ')'; noteEl.style.opacity = '1'; }
+    bg.style.backgroundColor = hslStr([pal.a[0], pal.a[1] * 0.65, 0.1], 1);
+    bg.style.backgroundImage =
+      'radial-gradient(circle at 18% 12%,' + hslStr(pal.a, 1) + ' 0%,' + hslStr(pal.a, 0) + ' 68%),' +
+      'radial-gradient(circle at 88% 88%,' + hslStr(pal.b, 1) + ' 0%,' + hslStr(pal.b, 0) + ' 62%)';
+    if (useImg && url) { bgi.style.backgroundImage = 'url("' + url + '")'; bgi.style.display = 'block'; }
+    else bgi.style.display = 'none';
+    art.style.zIndex = '2'; artL[o].style.zIndex = '1';
+    bg.style.zIndex = '2'; bgL[o].style.zIndex = '1';
+    setTimeout(function () {
+      art.style.opacity = '1'; bg.style.opacity = '1';
+      setTimeout(function () { if (cur === n) { artL[o].style.opacity = '0'; bgL[o].style.opacity = '0'; } }, 1200);
+    }, 100);
+  }
+
+  var IDLE = 2.5, angle = 0, speed = IDLE, boostUntil = 0, lastT = 0;
+  function spin() {
+    var now = new Date().getTime();
+    var dt = lastT ? Math.min((now - lastT) / 1000, 0.1) : 0;
+    lastT = now;
+    var boosting = now < boostUntil;
+    var target = boosting ? 1100 : IDLE;
+    speed += (target - speed) * Math.min(1, dt * (boosting ? 9 : 2.2));
+    angle = (angle + speed * dt) % 360;
+    var v = 'translateZ(0) rotate(' + angle.toFixed(2) + 'deg)';
+    haloEl.style.webkitTransform = v; haloEl.style.transform = v;
+    window.requestAnimationFrame(spin);
+  }
+  window.requestAnimationFrame = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (f) { return setTimeout(f, 33); };
+  spin();
+
+  function startResolve(t, token) {
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      if (token !== curToken) return;
+      timedOut = true; swapLayers('', hashPal(t.a + t.n), false);
+    }, 7000);
+    resolveCover(t, function (url) {
+      if (token !== curToken) return;
+      clearTimeout(timer);
+      var hp = hashPal(t.a + t.n);
+      if (!url) { if (!timedOut) swapLayers('', hp, false); return; }
+      getPalette(url, function (pal) { if (token !== curToken) return; swapLayers(url, pal || hp, !pal); });
+    });
+  }
+
+  function renderRecent(list) {
+    var ul = $('recent'); ul.innerHTML = '';
+    var i, t, li, th, tx, t1, t2, a, img, hp;
+    for (i = 0; i < list.length; i++) {
+      t = list[i]; li = document.createElement('li');
+      th = document.createElement('div'); th.className = 'th';
+      img = pickImg(t.image, ['medium', 'large', 'small']);
+      if (img) th.style.backgroundImage = 'url("' + img + '")';
+      else { hp = hashPal(txt(t.artist) + (t.name || '')); th.style.backgroundImage = 'linear-gradient(135deg,' + hslStr(hp.a, 1) + ',' + hslStr(hp.b, 1) + ')'; }
+      tx = document.createElement('div'); tx.className = 'tx';
+      t1 = document.createElement('div'); t1.className = 't1'; t1.textContent = t.name || '';
+      t2 = document.createElement('div'); t2.className = 't2'; t2.textContent = txt(t.artist);
+      tx.appendChild(t1); tx.appendChild(t2);
+      a = document.createElement('div'); a.className = 'ago'; a.textContent = t.date ? ago(t.date.uts) : '';
+      li.appendChild(th); li.appendChild(tx); li.appendChild(a); ul.appendChild(li);
+    }
+    $('recentlabel').style.display = list.length ? 'block' : 'none';
+  }
+
+  function render(tracks) {
+    if (!tracks || !tracks.length) { $('stext').textContent = 'HENÜZ PARÇA YOK'; body.className = 'paused'; renderRecent([]); return; }
+    var c = tracks[0], playing = !!(c['@attr'] && c['@attr'].nowplaying === 'true');
+    var t = { n: c.name || '', a: txt(c.artist), al: txt(c.album), image: c.image };
+    t.cn = cleanTitle(t.n) || t.n;
+    body.className = playing ? '' : 'paused';
+    $('stext').textContent = playing ? 'ŞİMDİ ÇALIYOR' : 'SON ÇALINAN' + (c.date ? ' · ' + ago(c.date.uts).toUpperCase() : '');
+    var key = t.n + '|' + t.a + '|' + t.al;
+    if (key !== lastKey) {
+      lastKey = key; curToken++; boostUntil = new Date().getTime() + 1300;
+      $('title').textContent = t.n; $('artist').textContent = t.a; $('album').textContent = t.al;
+      startResolve(t, curToken);
+    }
+    renderRecent(tracks.slice(1, 5));
+    $('meta').textContent = playcount ? thousands(playcount) + ' SCROBBLE' : '';
+  }
+
+  function renderNowPlayingFallback(d) {
+    var np = d && d.nowPlaying;
+    if (!np) {
+      $('stext').textContent = 'ŞU AN ÇALAN YOK'; body.className = 'paused';
+      if (!lastKey) { $('title').textContent = 'Sessiz'; $('artist').textContent = '@' + USER; $('album').textContent = ''; }
+      renderRecent([]); return;
+    }
+    render([{ name: np.title || '', artist: { '#text': np.artist || '' }, album: { '#text': np.album || '' }, image: np.imageUrl || '', '@attr': { nowplaying: 'true' } }]);
+  }
+
+  function showErr(on) { $('err').style.opacity = on ? '1' : '0'; }
+  function loadCount() {
+    api('user.getinfo', '', function (d) { if (d && d.user && d.user.playcount) playcount = d.user.playcount; }, function () {});
+  }
+  function loadMusic() {
+    if (pollCount % 30 === 0) loadCount();
+    pollCount++;
+    api('user.getrecenttracks', '&limit=5', function (d) {
+      showErr(false);
+      var t = d && d.recenttracks && d.recenttracks.track;
+      if (t && !t.length) t = [t];
+      render(t || []);
+    }, function () {
+      loadNowPlayingFallback(function (d) { showErr(false); renderNowPlayingFallback(d); }, function () { showErr(true); });
+    });
+  }
+  $('art').addEventListener('click', loadMusic, false);
+
+  /* ===== MEDYA / ÖDEV + NTFY.SH & TMPFILES.ORG (iPad 2 Saf ES5) ===== */
+  var mediaZoom = 1, mediaRot = 0;
+  var receivedItems = []; // { id, name, url, kind }
+  var activeMediaIdx = -1;
+  var seenMsgIds = {};
+  var pairCode = lsGet('deskos_pair_code', '');
+  var ntfyPollTimer = null;
+  var ntfySince = '12h';
+
+  function genCode() {
+    return '' + Math.floor(100000 + Math.random() * 900000);
+  }
+  function buildSenderUrl(code) {
+    try {
+      var href = window.location.href;
+      var q = href.indexOf('?');
+      if (q > -1) href = href.substring(0, q);
+      var h = href.indexOf('#');
+      if (h > -1) href = href.substring(0, h);
+      var base = href.substring(0, href.lastIndexOf('/') + 1);
+      if (base.indexOf('http') === 0) return base + 'gonder.html?kod=' + code;
+    } catch (e) {}
+    return 'https://hasanbkaylan.github.io/gonder.html?kod=' + code;
+  }
+
+  function renderQR() {
+    var box = $('qr-wrap');
+    box.innerHTML = '';
+    var target = buildSenderUrl(pairCode);
+    $('pair-url').textContent = target;
+    if (typeof window.QRCode !== 'undefined') {
+      try {
+        new window.QRCode(box, {
+          text: target,
+          width: 150,
+          height: 150,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+        return;
+      } catch (e) {}
+    }
+    box.innerHTML = '<div style="color:#111;font-size:12px;padding:24px 8px">QR yüklenemedi.<br>Telefonda <b>gonder.html</b> açıp kodu girin.</div>';
+  }
+
+  function setPairCode(code) {
+    pairCode = code;
+    lsSet('deskos_pair_code', pairCode);
+    $('pair-code').textContent = pairCode;
+    $('set-code-val').textContent = pairCode;
+    $('mb-code').textContent = 'KOD: ' + pairCode;
+    seenMsgIds = {};
+    ntfySince = '10s';
+    $('pair-status').textContent = 'Bekleniyor (ntfy.sh / tmpfiles.org)';
+    renderQR();
+  }
+
+  function applyMediaTransform() {
+    var img = $('media-img');
+    var tr = 'scale(' + mediaZoom.toFixed(2) + ') rotate(' + mediaRot + 'deg)';
+    img.style.webkitTransform = tr;
+    img.style.transform = tr;
+    $('btn-zoom-reset').textContent = Math.round(mediaZoom * 100) + '%';
+  }
+
+  function renderMediaTabs() {
+    var bar = $('media-tabs');
+    if (!receivedItems.length) { bar.style.display = 'none'; return; }
+    bar.style.display = 'block';
+    bar.innerHTML = '';
+    var i, item, btn;
+    for (i = 0; i < receivedItems.length; i++) {
+      (function (idx) {
+        item = receivedItems[idx];
+        btn = document.createElement('span');
+        btn.className = 'm-tab' + (idx === activeMediaIdx ? ' active' : '');
+        btn.textContent = item.name || ('Dosya ' + (idx + 1));
+        btn.addEventListener('click', function () {
+          selectMedia(idx);
+        }, false);
+        bar.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function showPairScreen() {
+    $('media-pair').style.display = 'block';
+    $('media-img').style.display = 'none';
+    $('media-pdf').style.display = 'none';
+    $('media-pdf').src = 'about:blank';
+    $('media-status').textContent = '';
+  }
+
+  function selectMedia(idx) {
+    if (idx < 0 || idx >= receivedItems.length) return;
+    activeMediaIdx = idx;
+    var item = receivedItems[idx];
+    $('media-pair').style.display = 'none';
+    $('media-progress').style.display = 'none';
+    mediaZoom = 1; mediaRot = 0; applyMediaTransform();
+    if (item.kind === 'pdf') {
+      $('media-img').style.display = 'none';
+      $('media-pdf').style.display = 'block';
+      $('media-pdf').src = item.url;
+    } else {
+      $('media-pdf').style.display = 'none';
+      $('media-pdf').src = 'about:blank';
+      $('media-img').style.display = 'block';
+      $('media-img').src = item.url;
+    }
+    $('media-status').textContent = item.name || '';
+    renderMediaTabs();
+  }
+
+  function addMedia(url, kind, name) {
+    receivedItems.push({ url: url, kind: kind, name: name || 'Medya' });
+    if (receivedItems.length > 10) receivedItems.shift();
+    selectMedia(receivedItems.length - 1);
+  }
+
+  function guessKind(mime, name, url) {
+    var m = (mime || '').toLowerCase();
+    var n = (name || '').toLowerCase();
+    var u = (url || '').toLowerCase();
+    if (m === 'application/pdf' || /\.pdf(\?|$)/.test(n) || /\.pdf(\?|$)/.test(u)) return 'pdf';
+    return 'image';
+  }
+
+  function sendNtfyAck() {
+    if (!pairCode) return;
+    xhrText('POST', 'https://ntfy.sh/deskos-out-' + pairCode, JSON.stringify({ type: 'done' }), function () {}, function () {});
+  }
+
+  function handleNtfyLine(line) {
+    if (!line || line.charAt(0) !== '{') return;
+    var w;
+    try { w = JSON.parse(line); } catch (e) { return; }
+    if (!w || w.event !== 'message') return;
+    if (w.id && seenMsgIds[w.id]) return;
+    if (w.id) seenMsgIds[w.id] = true;
+
+    /* 1) Doğrudan ntfy.sh eki */
+    if (w.attachment && w.attachment.url) {
+      var aName = w.attachment.name || 'gelen-dosya';
+      var aKind = guessKind(w.attachment.type, aName, w.attachment.url);
+      addMedia(w.attachment.url, aKind, aName);
+      focusWin('media');
+      sendNtfyAck();
+      $('pair-status').textContent = 'Alındı: ' + aName;
+      return;
+    }
+
+    /* 2) JSON mesajı (tmpfiles.org ilerleme veya hazır bildirimi) */
+    var msg;
+    try { msg = JSON.parse(w.message || ''); } catch (e) { return; }
+    if (!msg || !msg.type) return;
+
+    if (msg.type === 'cloud-progress' || msg.type === 'ntfy-progress') {
+      var pct = Math.max(0, Math.min(100, Math.round(msg.percent || 0)));
+      $('media-progress').style.display = 'block';
+      $('mp-text').textContent = (msg.name || 'Dosya') + ' yükleniyor… %' + pct;
+      $('mp-fill').style.width = pct + '%';
+      focusWin('media');
+    } else if (msg.type === 'cloud-ready' && msg.url) {
+      var cName = msg.name || 'gelen-dosya';
+      var cKind = guessKind(msg.mime, cName, msg.url);
+      addMedia(msg.url, cKind, cName);
+      focusWin('media');
+      sendNtfyAck();
+      $('pair-status').textContent = 'Alındı: ' + cName;
+    }
+  }
+
+  function pollNtfy() {
+    if (!pairCode) return;
+    var url = 'https://ntfy.sh/deskos-in-' + pairCode + '/json?poll=1&since=' + enc(ntfySince) + '&_=' + (new Date().getTime());
+    xhrText('GET', url, null, function (text) {
+      var lines = (text || '').split('\n'), i;
+      for (i = 0; i < lines.length; i++) handleNtfyLine(lines[i]);
+      ntfySince = '1m';
+    }, function () {});
+  }
+
+  $('btn-show-pair').addEventListener('click', function () {
+    if ($('media-pair').style.display === 'none') showPairScreen();
+    else if (receivedItems.length) selectMedia(activeMediaIdx >= 0 ? activeMediaIdx : receivedItems.length - 1);
+  }, false);
+
+  $('btn-new-code').addEventListener('click', function () { setPairCode(genCode()); }, false);
+  $('btn-set-new-code').addEventListener('click', function () {
+    setPairCode(genCode());
+    $('set-msg').className = 'msg-ok';
+    $('set-msg').textContent = 'Yeni kod oluşturuldu: ' + pairCode;
+  }, false);
+
+  $('btn-pick-media').addEventListener('click', function () { $('media-file').click(); }, false);
+  $('media-file').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var isPdf = (f.type === 'application/pdf') || /\.pdf$/i.test(f.name || '');
+    if (isPdf && window.URL && window.URL.createObjectURL) {
+      addMedia(window.URL.createObjectURL(f), 'pdf', f.name || 'PDF');
+      return;
+    }
+    var r = new FileReader();
+    r.onload = function (ev) { addMedia(ev.target.result, isPdf ? 'pdf' : 'image', f.name || 'Medya'); };
+    r.readAsDataURL(f);
+  }, false);
+
+  $('btn-toggle-url').addEventListener('click', function () {
+    var b = $('media-url-box');
+    b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+  }, false);
+  $('btn-load-url').addEventListener('click', function () {
+    var u = ($('media-url-inp').value || '').replace(/^\s+|\s+$/g, '');
+    if (!u) return;
+    addMedia(u, guessKind('', u, u), 'Bağlantı');
+    $('media-url-box').style.display = 'none';
+  }, false);
+
+  $('btn-zoom-in').addEventListener('click', function () { mediaZoom = Math.min(3.5, mediaZoom + 0.25); applyMediaTransform(); }, false);
+  $('btn-zoom-out').addEventListener('click', function () { mediaZoom = Math.max(0.5, mediaZoom - 0.25); applyMediaTransform(); }, false);
+  $('btn-zoom-reset').addEventListener('click', function () { mediaZoom = 1; mediaRot = 0; applyMediaTransform(); }, false);
+  $('btn-rotate').addEventListener('click', function () { mediaRot = (mediaRot + 90) % 360; applyMediaTransform(); }, false);
+
+  /* ===== notlar ===== */
+  var notesArea = $('notes-area');
+  var notesSize = parseInt(lsGet('deskos_notes_size', '16'), 10) || 16;
+  notesArea.value = lsGet('deskos_notes', '');
+  notesArea.style.fontSize = notesSize + 'px';
+  var saveTm;
+  notesArea.addEventListener('input', function () {
+    $('notes-saved').textContent = 'Kaydediliyor…';
+    clearTimeout(saveTm);
+    saveTm = setTimeout(function () { lsSet('deskos_notes', notesArea.value); $('notes-saved').textContent = 'Kaydedildi'; }, 350);
+  }, false);
+  $('btn-font-dec').addEventListener('click', function () {
+    notesSize = Math.max(12, notesSize - 2); notesArea.style.fontSize = notesSize + 'px'; lsSet('deskos_notes_size', '' + notesSize);
+  }, false);
+  $('btn-font-inc').addEventListener('click', function () {
+    notesSize = Math.min(30, notesSize + 2); notesArea.style.fontSize = notesSize + 'px'; lsSet('deskos_notes_size', '' + notesSize);
+  }, false);
+  $('btn-notes-clear').addEventListener('click', function () {
+    notesArea.value = ''; lsSet('deskos_notes', ''); $('notes-saved').textContent = 'Temizlendi';
+  }, false);
+
+  /* ===== sayaç ===== */
+  var tMode = 'down', tSec = 25 * 60, tRunning = false, tInt = null;
+  function renderTimer() {
+    $('timer-display').textContent = two(Math.floor(tSec / 60)) + ':' + two(tSec % 60);
+    $('t-start').textContent = tRunning ? 'Duraklat' : 'Başlat';
+  }
+  function stopTimer() { tRunning = false; if (tInt) { clearInterval(tInt); tInt = null; } renderTimer(); }
+  function setPreset(sec, mode, label) { stopTimer(); tMode = mode; tSec = sec; $('timer-mode').textContent = label; renderTimer(); }
+  $('t-p25').addEventListener('click', function () { setPreset(25 * 60, 'down', 'POMODORO'); }, false);
+  $('t-p5').addEventListener('click', function () { setPreset(5 * 60, 'down', 'MOLA'); }, false);
+  $('t-p45').addEventListener('click', function () { setPreset(45 * 60, 'down', 'DERS'); }, false);
+  $('t-sw').addEventListener('click', function () { setPreset(0, 'up', 'KRONOMETRE'); }, false);
+  $('t-reset').addEventListener('click', function () {
+    if (tMode === 'up') setPreset(0, 'up', 'KRONOMETRE'); else setPreset(25 * 60, 'down', 'POMODORO');
+  }, false);
+  $('t-start').addEventListener('click', function () {
+    if (tRunning) { stopTimer(); return; }
+    tRunning = true; renderTimer();
+    tInt = setInterval(function () {
+      if (tMode === 'up') tSec++;
+      else { if (tSec > 0) tSec--; else { stopTimer(); $('timer-mode').textContent = 'BİTTİ!'; } }
+      renderTimer();
+    }, 1000);
+  }, false);
+  renderTimer();
+
+  /* ===== ayarlar ===== */
+  var musicTimer = null;
+  function restartMusicLoop() { if (musicTimer) clearInterval(musicTimer); musicTimer = setInterval(loadMusic, POLL_MS); }
+  function highlightPoll() {
+    var ids = ['poll-3', 'poll-5', 'poll-10'], vals = [3000, 5000, 10000], i;
+    for (i = 0; i < ids.length; i++) $(ids[i]).className = (POLL_MS === vals[i]) ? 'btn btn-accent btn-sm' : 'btn btn-sm';
+  }
+  highlightPoll();
+  $('poll-3').addEventListener('click', function () { POLL_MS = 3000; lsSet('deskos_poll', '3000'); highlightPoll(); restartMusicLoop(); }, false);
+  $('poll-5').addEventListener('click', function () { POLL_MS = 5000; lsSet('deskos_poll', '5000'); highlightPoll(); restartMusicLoop(); }, false);
+  $('poll-10').addEventListener('click', function () { POLL_MS = 10000; lsSet('deskos_poll', '10000'); highlightPoll(); restartMusicLoop(); }, false);
+
+  $('btn-save-settings').addEventListener('click', function () {
+    var u = ($('set-user').value || '').replace(/^\s+|\s+$/g, '').replace(/^@/, '');
+    if (u) {
+      USER = u; lsSet('deskos_user', USER); $('mb-user').textContent = '@' + USER;
+      lastKey = ''; playcount = ''; loadMusic();
+      $('set-msg').className = 'msg-ok'; $('set-msg').textContent = 'Müzik ayarları kaydedildi.';
+    }
+  }, false);
+  $('btn-wall-toggle').addEventListener('click', function () {
+    WALL_ALBUM = !WALL_ALBUM; lsSet('deskos_wall', WALL_ALBUM ? 'album' : 'dark'); updateWallBtn();
+  }, false);
+
+  /* ===== başlat ===== */
+  if (!pairCode || pairCode.length !== 6) pairCode = genCode();
+  setPairCode(pairCode);
+  defaultLayout();
+  tick();
+  setInterval(tick, 10000);
+  loadMusic();
+  restartMusicLoop();
+  pollNtfy();
+  ntfyPollTimer = setInterval(pollNtfy, 3000);
+  window.addEventListener('resize', function () { if (desktop.clientWidth > 0) updateDock(); }, false);
+})();
+</script>
+</body>
+</html>
