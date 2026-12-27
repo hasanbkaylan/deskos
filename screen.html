@@ -786,7 +786,21 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     return '';
   }
 
-  var coverCache = {}, coverFailAt = {}, thumbInflight = {};
+  var coverCache = {}, coverFailAt = {}, thumbInflight = {}, thumbQueue = [], thumbBusy = false, lastRecentSig = '';
+  try {
+    var _cc = lsGet('deskos_cover_cache_v1', '');
+    if (_cc) coverCache = JSON.parse(_cc) || {};
+  } catch (e) { coverCache = {}; }
+  function saveCoverCache() {
+    try {
+      var ks = [], k;
+      for (k in coverCache) if (coverCache.hasOwnProperty(k)) ks.push(k);
+      if (ks.length > 80) {
+        for (var i = 0; i < ks.length - 80; i++) delete coverCache[ks[i]];
+      }
+      lsSet('deskos_cover_cache_v1', JSON.stringify(coverCache));
+    } catch (e) {}
+  }
   function cacheKey(a, n) { return norm(a) + '|' + norm(cleanTitle(n) || n); }
   function pushUniq(arr, u) { if (u && arr.indexOf(u) === -1) arr.push(u); }
 
@@ -880,7 +894,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
           for (i = 0; i < d.recordings.length; i++) {
             rec = d.recordings[i];
             for (j = 0; rec.releases && j < rec.releases.length; j++) {
-              if (out.length < 4) out.push('https://coverartarchive.org/release/' + rec.releases[j].id + '/front-500');
+              if (out.length < 4) { out.push('https://coverartarchive.org/release/' + rec.releases[j].id + '/front-500'); out.push('https://coverartarchive.org/release/' + rec.releases[j].id + '/front-250'); }
             }
           }
         }
@@ -894,7 +908,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         var out = [], i;
         if (d && d.releases) {
           for (i = 0; i < d.releases.length; i++) {
-            out.push('https://coverartarchive.org/release/' + d.releases[i].id + '/front-500');
+            out.push('https://coverartarchive.org/release/' + d.releases[i].id + '/front-500'); out.push('https://coverartarchive.org/release/' + d.releases[i].id + '/front-250');
           }
         }
         next(out);
@@ -905,8 +919,14 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         if (res.length) { next(res); return; }
         jsonp('https://api.deezer.com/search/artist?limit=2&output=jsonp&q=' + enc(t.a), function (d) {
           var a = d && d.data && d.data[0];
-          var pic = a && (a.picture_xl || a.picture_big || a.picture_medium);
-          next(pic ? [pic] : []);
+          var pic = a && (a.picture_xl || a.picture_big || a.picture_medium || a.picture_small);
+          if (pic) { next([pic]); return; }
+          var adbUrl = 'https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=' + enc(t.a) + (t.al ? '&a=' + enc(t.al) : '');
+          xhrGet(adbUrl, function (ad) {
+            var al = ad && ad.album && ad.album[0];
+            var th = al && (al.strAlbumThumb || al.strAlbumCDart || al.strAlbumThumbBack);
+            next(th ? [th] : []);
+          }, function () { next([]); });
         });
       });
     }
@@ -1021,54 +1041,89 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       if (token !== curToken) return;
       clearTimeout(timer);
       if (!url) { if (!timedOut && !coverCache[ck]) swapLayers('', hp, false); return; }
-      coverCache[ck] = url;
+      coverCache[ck] = url; saveCoverCache();
       getPalette(url, function (pal) { if (token !== curToken) return; swapLayers(url, pal || hp, !pal); });
     });
   }
 
-  function resolveThumb(artist, name, el) {
-    var ck = cacheKey(artist, name);
+  function applyThumbToDom(ck, url) {
+    var nodes = document.getElementsByTagName('div'), i;
+    for (i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-ck') === ck) {
+        nodes[i].style.backgroundImage = 'url("' + url + '")';
+      }
+    }
+  }
+  function processThumbQueue() {
+    if (thumbBusy || !thumbQueue.length) return;
+    thumbBusy = true;
+    var job = thumbQueue.shift();
+    var ck = job.ck, artist = job.artist, cn = cleanTitle(job.name) || job.name;
     if (coverCache[ck]) {
-      el.style.backgroundImage = 'url("' + coverCache[ck] + '")';
+      applyThumbToDom(ck, coverCache[ck]);
+      thumbBusy = false;
+      setTimeout(processThumbQueue, 120);
       return;
     }
-    if (thumbInflight[ck]) return;
-    var now = new Date().getTime();
-    if (coverFailAt[ck] && now - coverFailAt[ck] < 60000) return;
-    thumbInflight[ck] = true;
-    var cn = cleanTitle(name) || name;
-    var done = function (u) {
+    function finish(u) {
       delete thumbInflight[ck];
       if (u) {
         coverCache[ck] = u;
-        var nodes = document.getElementsByTagName('div');
-        for (var i = 0; i < nodes.length; i++) {
-          if (nodes[i].getAttribute('data-ck') === ck) {
-            nodes[i].style.backgroundImage = 'url("' + u + '")';
-          }
-        }
+        saveCoverCache();
+        applyThumbToDom(ck, u);
       } else {
         coverFailAt[ck] = new Date().getTime();
       }
-    };
-    itunesSearch('https://itunes.apple.com/search?country=TR&media=music&entity=song&limit=4&term=' + enc(artist + ' ' + cn), artist, true, function (res) {
-      if (res.length) { done(res[0]); return; }
-      itunesSearch('https://itunes.apple.com/search?media=music&entity=song&limit=4&term=' + enc(artist + ' ' + cn), artist, false, function (res2) {
-        if (res2.length) { done(res2[0]); return; }
-        deezerSearch('https://api.deezer.com/search?limit=4&output=jsonp&q=' + enc(artist + ' ' + cn), artist, false, function (res3) {
-          if (res3.length) { done(res3[0]); return; }
+      thumbBusy = false;
+      setTimeout(processThumbQueue, 260);
+    }
+    /* Deezer first (fast, generous limit), then iTunes TR, iTunes global, Deezer artist photo */
+    deezerSearch('https://api.deezer.com/search?limit=3&output=jsonp&q=' + enc(artist + ' ' + cn), artist, false, function (r1) {
+      if (r1.length) { finish(r1[0]); return; }
+      itunesSearch('https://itunes.apple.com/search?country=TR&media=music&entity=song&limit=3&term=' + enc(artist + ' ' + cn), artist, false, function (r2) {
+        if (r2.length) { finish(r2[0]); return; }
+        itunesSearch('https://itunes.apple.com/search?media=music&entity=song&limit=3&term=' + enc(artist + ' ' + cn), artist, false, function (r3) {
+          if (r3.length) { finish(r3[0]); return; }
           jsonp('https://api.deezer.com/search/artist?limit=1&output=jsonp&q=' + enc(artist), function (d) {
             var a = d && d.data && d.data[0];
-            done((a && (a.picture_small || a.picture_medium)) || '');
+            finish((a && (a.picture_small || a.picture_medium || a.picture_big)) || '');
           });
         }, true);
       }, true);
     }, true);
   }
+  function queueThumb(artist, name, ck) {
+    if (coverCache[ck] || thumbInflight[ck]) return;
+    var now = new Date().getTime();
+    if (coverFailAt[ck] && now - coverFailAt[ck] < 60000) return;
+    thumbInflight[ck] = true;
+    thumbQueue.push({ artist: artist, name: name, ck: ck });
+    processThumbQueue();
+  }
 
   function renderRecent(list) {
-    var ul = $('recent'); ul.innerHTML = '';
-    var i, t, ar, nm, ck, li, th, tx, t1, t2, a, img, hp;
+    var ul = $('recent');
+    var sig = '', i, t, ar, nm;
+    for (i = 0; i < list.length; i++) {
+      t = list[i];
+      sig += (t.name || '') + '|' + txt(t.artist) + '|' + (t.date ? t.date.uts : '') + ';';
+    }
+    if (sig === lastRecentSig) {
+      /* Just refresh covers from cache & update timestamps */
+      var lis = ul.getElementsByTagName('li');
+      for (i = 0; i < list.length && i < lis.length; i++) {
+        t = list[i]; ar = txt(t.artist); nm = t.name || '';
+        var ck0 = cacheKey(ar, nm);
+        var agoEl = lis[i].getElementsByTagName('div')[lis[i].getElementsByTagName('div').length - 1];
+        if (agoEl && agoEl.className === 'ago') agoEl.textContent = t.date ? ago(t.date.uts) : '';
+        if (coverCache[ck0]) applyThumbToDom(ck0, coverCache[ck0]);
+        else queueThumb(ar, nm, ck0);
+      }
+      return;
+    }
+    lastRecentSig = sig;
+    ul.innerHTML = '';
+    var ck, li, th, tx, t1, t2, a, img, hp;
     for (i = 0; i < list.length; i++) {
       t = list[i]; ar = txt(t.artist); nm = t.name || ''; ck = cacheKey(ar, nm);
       li = document.createElement('li');
@@ -1076,12 +1131,12 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       th.setAttribute('data-ck', ck);
       img = pickImg(t.image, ['medium', 'large', 'small']) || coverCache[ck] || '';
       if (img) {
-        coverCache[ck] = img;
+        coverCache[ck] = img; saveCoverCache();
         th.style.backgroundImage = 'url("' + img + '")';
       } else {
         hp = hashPal(ar + nm);
         th.style.backgroundImage = 'linear-gradient(135deg,' + hslStr(hp.a, 1) + ',' + hslStr(hp.b, 1) + ')';
-        resolveThumb(ar, nm, th);
+        queueThumb(ar, nm, ck);
       }
       tx = document.createElement('div'); tx.className = 'tx';
       t1 = document.createElement('div'); t1.className = 't1'; t1.textContent = nm;
@@ -1142,12 +1197,14 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   /* ===== MEDYA / ÖDEV + PAHO MQTT (EMQX & HiveMQ, iPad 2 ES5) ===== */
   var BROKERS = [
     { name: 'EMQX', host: 'broker.emqx.io', port: 8084, path: '/mqtt' },
-    { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' }
+    { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' },
+    { name: 'Mosquitto', host: 'test.mosquitto.org', port: 8081, path: '/mqtt' }
   ];
-  var brokerIdx = 0, mqttClient = null, mqttConnected = false;
+  var mqttClients = [null, null, null];
+  var mqttStates = ['idle', 'idle', 'idle'];
   var mediaZoom = 1, mediaRot = 0, receivedItems = [], activeMediaIdx = -1;
   var pairCode = lsGet('deskos_pair_code', '');
-  var incoming = {};
+  var incoming = {}, doneIds = {};
 
   function genCode() { return '' + Math.floor(100000 + Math.random() * 900000); }
   function buildSenderUrl(code) {
@@ -1184,19 +1241,83 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     box.innerHTML = '<div style="color:#111;font-size:12px;padding:24px 8px">Telefonda <b>gonder.html</b> açıp kodu girin.</div>';
   }
 
+  function updateMqttStatusText() {
+    var okNames = [], trying = 0, i;
+    for (i = 0; i < BROKERS.length; i++) {
+      if (mqttStates[i] === 'ok') okNames.push(BROKERS[i].name);
+      else if (mqttStates[i] === 'connecting') trying++;
+    }
+    if (okNames.length) setPairStatus('Bağlı ✓ (' + okNames.join(', ') + ')', 'ok');
+    else if (trying) setPairStatus('3 sunucuya bağlanılıyor…', '');
+    else setPairStatus('Bağlantı kurulamadı (Yeniden dene)', 'err');
+  }
+
   function mqttSend(obj) {
-    if (!mqttClient || !mqttConnected || !pairCode) return;
-    try {
-      var m = new window.Paho.MQTT.Message(JSON.stringify(obj));
-      m.destinationName = 'deskos/' + pairCode + '/to-phone';
-      m.qos = 0;
-      mqttClient.send(m);
-    } catch (e) {}
+    if (!pairCode) return;
+    var raw = JSON.stringify(obj), i;
+    for (i = 0; i < mqttClients.length; i++) {
+      if (mqttStates[i] === 'ok' && mqttClients[i]) {
+        try {
+          var m = new window.Paho.MQTT.Message(raw);
+          m.destinationName = 'deskos/' + pairCode + '/to-phone';
+          m.qos = 0;
+          mqttClients[i].send(m);
+        } catch (e) {}
+      }
+    }
   }
 
   function disconnectMqtt() {
-    mqttConnected = false;
-    if (mqttClient) { try { mqttClient.disconnect(); } catch (e) {} mqttClient = null; }
+    var i;
+    for (i = 0; i < mqttClients.length; i++) {
+      if (mqttClients[i]) { try { mqttClients[i].disconnect(); } catch (e) {} mqttClients[i] = null; }
+      mqttStates[i] = 'idle';
+    }
+  }
+
+  function connectOneMqtt(idx) {
+    if (mqttClients[idx]) { try { mqttClients[idx].disconnect(); } catch (e) {} mqttClients[idx] = null; }
+    var b = BROKERS[idx];
+    var code = pairCode;
+    mqttStates[idx] = 'connecting';
+    updateMqttStatusText();
+    var cid = 'ipad-' + code + '-' + idx + '-' + (new Date().getTime() % 99999);
+    try {
+      var c = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
+      mqttClients[idx] = c;
+      c.onConnectionLost = function () {
+        if (mqttClients[idx] === c) {
+          mqttStates[idx] = 'err';
+          mqttClients[idx] = null;
+          updateMqttStatusText();
+        }
+      };
+      c.onMessageArrived = function (message) {
+        handleMqttMsg(message.payloadString);
+      };
+      c.connect({
+        useSSL: true,
+        timeout: 8,
+        keepAliveInterval: 30,
+        onSuccess: function () {
+          if (pairCode !== code) { try { c.disconnect(); } catch (e) {} return; }
+          mqttStates[idx] = 'ok';
+          try { c.subscribe('deskos/' + code + '/to-ipad'); } catch (e) {}
+          updateMqttStatusText();
+        },
+        onFailure: function () {
+          if (mqttClients[idx] === c) {
+            mqttStates[idx] = 'err';
+            mqttClients[idx] = null;
+            updateMqttStatusText();
+          }
+        }
+      });
+    } catch (e) {
+      mqttStates[idx] = 'err';
+      mqttClients[idx] = null;
+      updateMqttStatusText();
+    }
   }
 
   function connectMqtt() {
@@ -1205,41 +1326,9 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       setPairStatus('MQTT kütüphanesi yüklenemedi', 'err');
       return;
     }
-    var b = BROKERS[brokerIdx];
-    var cid = 'ipad-' + pairCode + '-' + Math.floor(Math.random() * 10000);
-    setPairStatus(b.name + ' bağlanıyor…', '');
-    try {
-      mqttClient = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
-      mqttClient.onConnectionLost = function () {
-        mqttConnected = false;
-        setPairStatus('Bağlantı koptu, tekrar deneniyor…', 'err');
-      };
-      mqttClient.onMessageArrived = function (message) {
-        handleMqttMsg(message.payloadString);
-      };
-      mqttClient.connect({
-        useSSL: true,
-        timeout: 8,
-        keepAliveInterval: 30,
-        onSuccess: function () {
-          mqttConnected = true;
-          mqttClient.subscribe('deskos/' + pairCode + '/to-ipad');
-          setPairStatus('Bağlı ✓ (' + b.name + ')', 'ok');
-        },
-        onFailure: function () {
-          mqttConnected = false;
-          if (brokerIdx === 0) {
-            brokerIdx = 1;
-            setPairStatus('EMQX yanıt vermedi, HiveMQ deneniyor…', '');
-            setTimeout(connectMqtt, 400);
-          } else {
-            setPairStatus('Bağlantı kurulamadı (Yeniden dene)', 'err');
-          }
-        }
-      });
-    } catch (e) {
-      setPairStatus('Bağlantı hatası', 'err');
-    }
+    connectOneMqtt(0);
+    connectOneMqtt(1);
+    connectOneMqtt(2);
   }
 
   function setPairCode(code) {
@@ -1264,7 +1353,10 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     try { msg = JSON.parse(raw); } catch (e) { return; }
     if (!msg || !msg.type) return;
 
+    if (msg.id && doneIds[msg.id]) return;
+
     if (msg.type === 'cloud-ready' && msg.url) {
+      if (msg.id) doneIds[msg.id] = true;
       addMedia(msg.url, guessKind(msg.mime, msg.name, msg.url), msg.name || 'Dosya');
       focusWin('media');
       mqttSend({ type: 'done', id: msg.id || '' });
@@ -1272,6 +1364,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }
 
     if (msg.type === 'meta' && msg.id) {
+      if (incoming[msg.id]) return;
       incoming[msg.id] = {
         name: msg.name || 'dosya',
         mime: msg.mime || 'application/octet-stream',
@@ -1298,6 +1391,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       if (job.got >= job.total) {
         var b64 = job.chunks.join('');
         var dataUrl = 'data:' + job.mime + ';base64,' + b64;
+        doneIds[msg.id] = true;
         addMedia(dataUrl, guessKind(job.mime, job.name, ''), job.name);
         mqttSend({ type: 'done', id: msg.id });
         delete incoming[msg.id];
@@ -1375,7 +1469,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     $('set-msg').className = 'msg-ok'; $('set-msg').textContent = 'Yeni kod: ' + pairCode;
   }, false);
   $('btn-set-switch-broker').addEventListener('click', function () {
-    brokerIdx = (brokerIdx + 1) % BROKERS.length;
     connectMqtt();
   }, false);
 
