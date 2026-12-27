@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>iPad'e Dosya Gönder</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:#0e1118;color:#f1f3f6;
@@ -23,17 +23,20 @@ h1{font-size:26px;font-weight:800}
 .code-inp{width:100%;height:68px;border-radius:16px;border:2px solid #384257;background:#0f131b;
   color:#6cc4ff;font-size:34px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
 .code-inp:focus{border-color:#6cc4ff}
-.conn-pill{margin:10px 0 12px;text-align:center;font-size:12px;font-weight:700;padding:6px 10px;
-  border-radius:999px;background:#222836;color:#ffd166}
-.conn-pill.ok{background:#123824;color:#66e0a3}
-.conn-pill.err{background:#4b1b1b;color:#ffb4ae}
-.opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:12px;
+.conn-row{margin:12px 0;text-align:center}
+.conn-pill{display:inline-block;min-height:28px;line-height:1.3;font-size:12px;font-weight:700;padding:6px 14px;
+  border-radius:999px;background:#222836;color:#ffd166;border:1px solid #343d52}
+.conn-pill.ok{background:#123824;color:#66e0a3;border-color:#1f5e3b}
+.conn-pill.err{background:#4b1b1b;color:#ffb4ae;border-color:#7a2e2e}
+.retry-btn{display:none;margin-top:8px;padding:6px 14px;border-radius:999px;border:1px solid #3c4760;
+  background:#222836;color:#e8edf5;font-size:12px;font-weight:700;cursor:pointer}
+.opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:14px;
   -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
   font-size:13px;color:#c8d0dc}
 .opt-row input{margin-right:8px;width:18px;height:18px}
 .send-btn{width:100%;height:60px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
-  font-size:17px;font-weight:700;cursor:pointer}
-.send-btn:disabled{opacity:.45}
+  font-size:17px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,0.2)}
+.send-btn:active{background:#0842a0}
 .info-pill{background:#222836;border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .f-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f-size{font-size:13px;color:#9aa3b2}
@@ -50,7 +53,7 @@ input[type="file"]{display:none}
 <body>
 <div class="shell">
   <div class="head">
-    <div class="badge">DeskOS • Canlı MQTT Aktarım</div>
+    <div class="badge">DeskOS • Canlı Aktarım v2</div>
     <h1>iPad'e Gönder</h1>
     <p>iPad'deki 6 haneli kodu girin, resim veya PDF seçin</p>
   </div>
@@ -59,14 +62,17 @@ input[type="file"]{display:none}
     <label class="lbl" for="codeInput">iPad'deki 6 Haneli Kod</label>
     <input id="codeInput" class="code-inp" type="tel" maxlength="6" placeholder="000000" autocomplete="off">
 
-    <div id="connPill" class="conn-pill">6 haneli kodu girin</div>
+    <div class="conn-row">
+      <div id="connPill" class="conn-pill">6 haneli kodu girin</div><br>
+      <button type="button" id="retryBtn" class="retry-btn">Tekrar Bağlan</button>
+    </div>
 
     <label class="opt-row">
       <input type="checkbox" id="optCompress" checked>
       Fotoğrafları hızlı aktarım için optimize et
     </label>
 
-    <button type="button" id="pickBtn" class="send-btn" disabled>Fotoğraf / PDF Seç ve Gönder</button>
+    <button type="button" id="pickBtn" class="send-btn">Fotoğraf / PDF Seç ve Gönder</button>
     <input type="file" id="fileInput" accept="image/*,application/pdf">
   </div>
 
@@ -89,13 +95,15 @@ input[type="file"]{display:none}
   var $ = function (id) { return document.getElementById(id); };
   var codeInput = $('codeInput');
   var pickBtn = $('pickBtn');
+  var retryBtn = $('retryBtn');
   var fileInput = $('fileInput');
 
   var BROKERS = [
     { name: 'EMQX', host: 'broker.emqx.io', port: 8084, path: '/mqtt' },
     { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' }
   ];
-  var brokerIdx = 0, client = null, connected = false, activeCode = '', currentId = '';
+  var brokerIdx = 0, client = null, connected = false, connecting = false;
+  var activeCode = '', currentId = '', pendingFile = null, libRetried = false;
 
   function fmt(b) {
     if (!b) return '0 B';
@@ -103,9 +111,10 @@ input[type="file"]{display:none}
     if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
     return (b / 1048576).toFixed(2) + ' MB';
   }
-  function setConn(text, cls) {
+  function setConn(text, cls, showRetry) {
     $('connPill').textContent = text;
     $('connPill').className = 'conn-pill' + (cls ? ' ' + cls : '');
+    retryBtn.style.display = showRetry ? 'inline-block' : 'none';
   }
   function setProg(pct, text, done) {
     pct = Math.max(0, Math.min(100, Math.round(pct)));
@@ -115,39 +124,55 @@ input[type="file"]{display:none}
     if (text) $('stText').textContent = text;
   }
   function showErr(m) {
+    $('progCard').className = 'card';
     $('errBox').textContent = m;
     $('errBox').style.display = 'block';
     $('stText').textContent = 'Hata';
   }
 
+  function loadBackupPaho(cb) {
+    if (typeof window.Paho !== 'undefined' && window.Paho.MQTT) { cb(true); return; }
+    if (libRetried) { cb(false); return; }
+    libRetried = true;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/paho-mqtt@1.0.1/mqttws31.min.js';
+    s.onload = function () { cb(typeof window.Paho !== 'undefined' && !!window.Paho.MQTT); };
+    s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  }
+
   function disconnect() {
     connected = false;
+    connecting = false;
     if (client) { try { client.disconnect(); } catch (e) {} client = null; }
   }
 
-  function connectForCode(code) {
-    if (activeCode === code && connected) return;
+  function connectForCode(code, force) {
+    if (!force && activeCode === code && (connected || connecting)) return;
     disconnect();
     activeCode = code;
     if (code.length !== 6) {
-      setConn('6 haneli kodu girin', '');
-      pickBtn.disabled = true;
+      setConn('6 haneli kodu girin', '', false);
       return;
     }
     if (typeof window.Paho === 'undefined' || !window.Paho.MQTT) {
-      setConn('Bağlantı kütüphanesi yüklenemedi', 'err');
+      setConn('Bağlantı modülü yükleniyor…', '', false);
+      loadBackupPaho(function (ok) {
+        if (ok) connectForCode(code, true);
+        else setConn('Bağlantı kütüphanesi yüklenemedi', 'err', true);
+      });
       return;
     }
     var b = BROKERS[brokerIdx];
-    setConn(b.name + ' sunucusuna bağlanılıyor…', '');
-    pickBtn.disabled = true;
-    var cid = 'tel-' + code + '-' + Math.floor(Math.random() * 10000);
+    connecting = true;
+    setConn(b.name + ' sunucusuna bağlanılıyor…', '', false);
+    var cid = 'tel-' + code + '-' + (new Date().getTime() % 100000) + '-' + Math.floor(Math.random() * 999);
     try {
       client = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
       client.onConnectionLost = function () {
         connected = false;
-        pickBtn.disabled = true;
-        setConn('Bağlantı koptu', 'err');
+        connecting = false;
+        setConn('Bağlantı koptu', 'err', true);
       };
       client.onMessageArrived = function (msg) {
         try {
@@ -163,22 +188,34 @@ input[type="file"]{display:none}
         keepAliveInterval: 30,
         onSuccess: function () {
           connected = true;
-          client.subscribe('deskos/' + code + '/to-phone');
-          setConn('Hazır ✓ (' + b.name + ')', 'ok');
-          pickBtn.disabled = false;
+          connecting = false;
+          try { client.subscribe('deskos/' + code + '/to-phone'); } catch (e) {}
+          setConn('Hazır ✓ (' + b.name + ')', 'ok', false);
+          if (pendingFile) {
+            var pf = pendingFile;
+            pendingFile = null;
+            prepareAndSend(pf);
+          }
         },
         onFailure: function () {
+          connecting = false;
+          connected = false;
           if (brokerIdx === 0) {
             brokerIdx = 1;
-            setConn('HiveMQ deneniyor…', '');
-            setTimeout(function () { connectForCode(code); }, 400);
+            setConn('HiveMQ deneniyor…', '', false);
+            setTimeout(function () { connectForCode(code, true); }, 400);
           } else {
-            setConn('Bağlantı kurulamadı', 'err');
+            brokerIdx = 0;
+            setConn('Bağlantı kurulamadı', 'err', true);
+            if (pendingFile) {
+              showErr('iPad ile bağlantı kurulamadı. "Tekrar Bağlan"a dokunup yeniden deneyin.');
+            }
           }
         }
       });
     } catch (e) {
-      setConn('Bağlantı hatası', 'err');
+      connecting = false;
+      setConn('Bağlantı hatası', 'err', true);
     }
   }
 
@@ -190,6 +227,10 @@ input[type="file"]{display:none}
   }
 
   function sendBase64(name, mime, b64) {
+    if (!connected || !client) {
+      showErr('Bağlantı hazır değil. "Tekrar Bağlan"a dokunun.');
+      return;
+    }
     var CHUNK = 24000;
     var total = Math.max(1, Math.ceil(b64.length / CHUNK));
     currentId = 'm' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 1000);
@@ -276,16 +317,47 @@ input[type="file"]{display:none}
   function onCodeChange() {
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
     codeInput.value = clean;
-    if (clean.length === 6) connectForCode(clean);
-    else { disconnect(); activeCode = ''; pickBtn.disabled = true; setConn('6 haneli kodu girin', ''); }
+    if (clean.length === 6) connectForCode(clean, false);
+    else { disconnect(); activeCode = ''; pendingFile = null; setConn('6 haneli kodu girin', '', false); }
   }
 
   codeInput.addEventListener('input', onCodeChange, false);
-  pickBtn.addEventListener('click', function () { fileInput.click(); }, false);
+  retryBtn.addEventListener('click', function () {
+    var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+    if (clean.length === 6) {
+      brokerIdx = (brokerIdx + 1) % BROKERS.length;
+      connectForCode(clean, true);
+    }
+  }, false);
+  pickBtn.addEventListener('click', function () {
+    var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+    if (clean.length !== 6) {
+      setConn('Önce 6 haneli kodu girin', 'err', false);
+      codeInput.focus();
+      return;
+    }
+    fileInput.value = '';
+    fileInput.click();
+  }, false);
   fileInput.addEventListener('change', function () {
     var f = this.files && this.files[0];
-    if (!f || !connected) return;
-    prepareAndSend(f);
+    if (!f) return;
+    var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+    if (clean.length !== 6) {
+      showErr('Önce iPad ekranındaki 6 haneli kodu girin.');
+      return;
+    }
+    if (connected) {
+      prepareAndSend(f);
+    } else {
+      pendingFile = f;
+      $('progCard').className = 'card';
+      $('errBox').style.display = 'none';
+      $('fName').textContent = f.name;
+      $('fSize').textContent = fmt(f.size);
+      setProg(0, 'Sunucuya bağlanılıyor…', false);
+      connectForCode(clean, true);
+    }
   }, false);
 
   var m = window.location.search.match(/[?&]kod=(\d{6})/);
