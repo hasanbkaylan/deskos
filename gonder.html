@@ -8,44 +8,49 @@
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:#0e1118;color:#f1f3f6;
-  font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.45}
-body{padding:20px 16px;display:-webkit-box;display:-webkit-flex;display:flex;
+  font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.4}
+body{padding:18px 14px 36px;display:-webkit-box;display:-webkit-flex;display:flex;
   -webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;
-  -webkit-justify-content:center;justify-content:center}
-.shell{width:100%;max-width:420px}
-.head{text-align:center;margin-bottom:18px}
+  -webkit-justify-content:flex-start;justify-content:flex-start}
+.shell{width:100%;max-width:430px}
+.head{text-align:center;margin-bottom:14px}
 .badge{display:inline-block;padding:5px 14px;border-radius:999px;background:#1a2d4d;color:#7ab4ff;
-  font-size:12px;font-weight:700;margin-bottom:8px}
-h1{font-size:26px;font-weight:800}
-.head p{font-size:14px;color:#9aa3b2;margin-top:4px}
-.card{background:#171b24;border:1px solid #2d3545;border-radius:22px;padding:20px;margin-bottom:14px}
-.lbl{display:block;text-align:center;font-size:13px;font-weight:700;color:#b2bac7;margin-bottom:10px}
-.code-inp{width:100%;height:68px;border-radius:16px;border:2px solid #384257;background:#0f131b;
-  color:#6cc4ff;font-size:34px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
+  font-size:12px;font-weight:700;margin-bottom:6px}
+h1{font-size:24px;font-weight:800}
+.head p{font-size:13px;color:#9aa3b2;margin-top:3px}
+.card{background:#171b24;border:1px solid #2d3545;border-radius:20px;padding:16px;margin-bottom:12px}
+.lbl{display:block;text-align:center;font-size:12px;font-weight:700;color:#b2bac7;margin-bottom:8px}
+.code-inp{width:100%;height:62px;border-radius:14px;border:2px solid #384257;background:#0f131b;
+  color:#6cc4ff;font-size:32px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
 .code-inp:focus{border-color:#6cc4ff}
-.conn-row{margin:12px 0;text-align:center}
-.conn-pill{display:inline-block;min-height:28px;line-height:1.3;font-size:12px;font-weight:700;padding:6px 14px;
-  border-radius:999px;background:#222836;color:#ffd166;border:1px solid #343d52}
-.conn-pill.ok{background:#123824;color:#66e0a3;border-color:#1f5e3b}
-.conn-pill.err{background:#4b1b1b;color:#ffb4ae;border-color:#7a2e2e}
-.retry-btn{display:none;margin-top:8px;padding:6px 14px;border-radius:999px;border:1px solid #3c4760;
-  background:#222836;color:#e8edf5;font-size:12px;font-weight:700;cursor:pointer}
-.opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:14px;
+.broker-row{margin:10px 0 8px;text-align:center;font-size:0}
+.b-pill{display:inline-block;margin:3px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  background:#222836;color:#ffd166;border:1px solid #343d52}
+.b-pill.ok{background:#123824;color:#66e0a3;border-color:#1f5e3b}
+.b-pill.err{background:#4b1b1b;color:#ffb4ae;border-color:#7a2e2e}
+.conn-msg{text-align:center;font-size:12px;color:#a8b2c4;margin:4px 0 10px;min-height:17px}
+.opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:12px;
   -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
   font-size:13px;color:#c8d0dc}
 .opt-row input{margin-right:8px;width:18px;height:18px}
-.send-btn{width:100%;height:60px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
-  font-size:17px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,0.2)}
+.send-btn{width:100%;height:56px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
+  font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,0.2)}
 .send-btn:active{background:#0842a0}
-.info-pill{background:#222836;border-radius:12px;padding:12px 14px;margin-bottom:12px}
-.f-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.f-size{font-size:13px;color:#9aa3b2}
+.sub-row{margin-top:10px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+.sub-btn{margin:0 4px;padding:8px 14px;border-radius:999px;border:1px solid #3c4760;
+  background:#222836;color:#e8edf5;font-size:12px;font-weight:700;cursor:pointer}
+.info-pill{background:#222836;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.f-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-size{font-size:12px;color:#9aa3b2}
 .st-row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
-  font-size:13px;font-weight:700;margin-bottom:8px}
-.track{width:100%;height:14px;border-radius:999px;background:#222836;overflow:hidden}
+  font-size:13px;font-weight:700;margin-bottom:6px}
+.track{width:100%;height:12px;border-radius:999px;background:#222836;overflow:hidden}
 .fill{width:0%;height:100%;background:#6cc4ff;border-radius:999px;-webkit-transition:width .15s linear;transition:width .15s linear}
 .fill.done{background:#4cd98d}
-.err{margin-top:12px;padding:10px 12px;border-radius:12px;background:#4b1b1b;color:#ffb4ae;font-size:13px;display:none}
+.err{margin-top:10px;padding:10px 12px;border-radius:12px;background:#4b1b1b;color:#ffb4ae;font-size:12px;display:none}
+.link-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#122a40;border:1px solid #2b5a85;font-size:12px;display:none}
+.link-box a{color:#7ab4ff;word-break:break-all;font-weight:700}
+.copy-btn{margin-top:8px;padding:7px 14px;border:none;border-radius:999px;background:#0b57d0;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
 .hidden{display:none}
 input[type="file"]{display:none}
 </style>
@@ -53,19 +58,21 @@ input[type="file"]{display:none}
 <body>
 <div class="shell">
   <div class="head">
-    <div class="badge">DeskOS • Canlı Aktarım v2</div>
+    <div class="badge">DeskOS • Çoklu Kanal v3</div>
     <h1>iPad'e Gönder</h1>
-    <p>iPad'deki 6 haneli kodu girin, resim veya PDF seçin</p>
+    <p>3 canlı sunucu + yedek link modu aynı anda hazır</p>
   </div>
 
   <div class="card">
     <label class="lbl" for="codeInput">iPad'deki 6 Haneli Kod</label>
     <input id="codeInput" class="code-inp" type="tel" maxlength="6" placeholder="000000" autocomplete="off">
 
-    <div class="conn-row">
-      <div id="connPill" class="conn-pill">6 haneli kodu girin</div><br>
-      <button type="button" id="retryBtn" class="retry-btn">Tekrar Bağlan</button>
+    <div class="broker-row">
+      <span id="bp-0" class="b-pill">EMQX …</span>
+      <span id="bp-1" class="b-pill">HiveMQ …</span>
+      <span id="bp-2" class="b-pill">Mosquitto …</span>
     </div>
+    <div id="connMsg" class="conn-msg">6 haneli kodu girin</div>
 
     <label class="opt-row">
       <input type="checkbox" id="optCompress" checked>
@@ -74,6 +81,11 @@ input[type="file"]{display:none}
 
     <button type="button" id="pickBtn" class="send-btn">Fotoğraf / PDF Seç ve Gönder</button>
     <input type="file" id="fileInput" accept="image/*,application/pdf">
+
+    <div class="sub-row">
+      <button type="button" id="retryBtn" class="sub-btn">Sunucuları Yenile</button>
+      <button type="button" id="tmpBtn" class="sub-btn">Yedek: Link Üret</button>
+    </div>
   </div>
 
   <div id="progCard" class="card hidden">
@@ -87,23 +99,28 @@ input[type="file"]{display:none}
     </div>
     <div class="track"><div id="pFill" class="fill"></div></div>
     <div id="errBox" class="err"></div>
+    <div id="linkBox" class="link-box">
+      <div style="color:#a8d4ff;margin-bottom:4px">Yedek bağlantı hazır! iPad'de <b>Medya / Ödev → URL</b> kısmına yapıştırın:</div>
+      <a id="tmpLink" href="#" target="_blank">-</a><br>
+      <button type="button" id="copyBtn" class="copy-btn">Linki Kopyala</button>
+    </div>
   </div>
 </div>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var codeInput = $('codeInput');
-  var pickBtn = $('pickBtn');
-  var retryBtn = $('retryBtn');
-  var fileInput = $('fileInput');
+  var codeInput = $('codeInput'), pickBtn = $('pickBtn'), retryBtn = $('retryBtn'), tmpBtn = $('tmpBtn'), fileInput = $('fileInput');
 
   var BROKERS = [
     { name: 'EMQX', host: 'broker.emqx.io', port: 8084, path: '/mqtt' },
-    { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' }
+    { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' },
+    { name: 'Mosquitto', host: 'test.mosquitto.org', port: 8081, path: '/mqtt' }
   ];
-  var brokerIdx = 0, client = null, connected = false, connecting = false;
-  var activeCode = '', currentId = '', pendingFile = null, libRetried = false;
+  var clients = [null, null, null];
+  var states = ['idle', 'idle', 'idle']; /* idle | connecting | ok | err */
+  var activeCode = '', currentId = '', pendingFile = null, pendingMode = 'auto', libRetried = false;
+  var lastTmpUrl = '';
 
   function fmt(b) {
     if (!b) return '0 B';
@@ -111,10 +128,24 @@ input[type="file"]{display:none}
     if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
     return (b / 1048576).toFixed(2) + ' MB';
   }
-  function setConn(text, cls, showRetry) {
-    $('connPill').textContent = text;
-    $('connPill').className = 'conn-pill' + (cls ? ' ' + cls : '');
-    retryBtn.style.display = showRetry ? 'inline-block' : 'none';
+  function connectedCount() {
+    var c = 0, i;
+    for (i = 0; i < states.length; i++) if (states[i] === 'ok' && clients[i]) c++;
+    return c;
+  }
+  function renderBrokerBadges() {
+    var i, el, okNames = [], trying = 0;
+    for (i = 0; i < BROKERS.length; i++) {
+      el = $('bp-' + i);
+      if (states[i] === 'ok') { el.className = 'b-pill ok'; el.textContent = BROKERS[i].name + ' ✓'; okNames.push(BROKERS[i].name); }
+      else if (states[i] === 'err') { el.className = 'b-pill err'; el.textContent = BROKERS[i].name + ' ✕'; }
+      else if (states[i] === 'connecting') { el.className = 'b-pill'; el.textContent = BROKERS[i].name + ' …'; trying++; }
+      else { el.className = 'b-pill'; el.textContent = BROKERS[i].name; }
+    }
+    if (activeCode.length !== 6) $('connMsg').textContent = '6 haneli kodu girin';
+    else if (okNames.length) $('connMsg').textContent = 'Hazır: ' + okNames.join(', ');
+    else if (trying) $('connMsg').textContent = '3 sunucuya aynı anda bağlanılıyor…';
+    else $('connMsg').textContent = 'Canlı sunucular yanıt vermedi — "Yedek: Link Üret" kullanabilirsiniz';
   }
   function setProg(pct, text, done) {
     pct = Math.max(0, Math.min(100, Math.round(pct)));
@@ -141,40 +172,32 @@ input[type="file"]{display:none}
     document.head.appendChild(s);
   }
 
-  function disconnect() {
-    connected = false;
-    connecting = false;
-    if (client) { try { client.disconnect(); } catch (e) {} client = null; }
+  function disconnectAll() {
+    var i;
+    for (i = 0; i < clients.length; i++) {
+      if (clients[i]) { try { clients[i].disconnect(); } catch (e) {} clients[i] = null; }
+      states[i] = 'idle';
+    }
+    renderBrokerBadges();
   }
 
-  function connectForCode(code, force) {
-    if (!force && activeCode === code && (connected || connecting)) return;
-    disconnect();
-    activeCode = code;
-    if (code.length !== 6) {
-      setConn('6 haneli kodu girin', '', false);
-      return;
-    }
-    if (typeof window.Paho === 'undefined' || !window.Paho.MQTT) {
-      setConn('Bağlantı modülü yükleniyor…', '', false);
-      loadBackupPaho(function (ok) {
-        if (ok) connectForCode(code, true);
-        else setConn('Bağlantı kütüphanesi yüklenemedi', 'err', true);
-      });
-      return;
-    }
-    var b = BROKERS[brokerIdx];
-    connecting = true;
-    setConn(b.name + ' sunucusuna bağlanılıyor…', '', false);
-    var cid = 'tel-' + code + '-' + (new Date().getTime() % 100000) + '-' + Math.floor(Math.random() * 999);
+  function connectOne(idx, code) {
+    if (clients[idx]) { try { clients[idx].disconnect(); } catch (e) {} clients[idx] = null; }
+    var b = BROKERS[idx];
+    states[idx] = 'connecting';
+    renderBrokerBadges();
+    var cid = 'tel-' + code + '-' + idx + '-' + (new Date().getTime() % 99999);
     try {
-      client = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
-      client.onConnectionLost = function () {
-        connected = false;
-        connecting = false;
-        setConn('Bağlantı koptu', 'err', true);
+      var c = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
+      clients[idx] = c;
+      c.onConnectionLost = function () {
+        if (clients[idx] === c) {
+          states[idx] = 'err';
+          clients[idx] = null;
+          renderBrokerBadges();
+        }
       };
-      client.onMessageArrived = function (msg) {
+      c.onMessageArrived = function (msg) {
         try {
           var d = JSON.parse(msg.payloadString);
           if (d && d.type === 'done' && (!currentId || d.id === currentId)) {
@@ -182,114 +205,153 @@ input[type="file"]{display:none}
           }
         } catch (e) {}
       };
-      client.connect({
+      c.connect({
         useSSL: true,
-        timeout: 8,
+        timeout: 7,
         keepAliveInterval: 30,
         onSuccess: function () {
-          connected = true;
-          connecting = false;
-          try { client.subscribe('deskos/' + code + '/to-phone'); } catch (e) {}
-          setConn('Hazır ✓ (' + b.name + ')', 'ok', false);
-          if (pendingFile) {
+          if (activeCode !== code) { try { c.disconnect(); } catch (e) {} return; }
+          states[idx] = 'ok';
+          try { c.subscribe('deskos/' + code + '/to-phone'); } catch (e) {}
+          renderBrokerBadges();
+          if (pendingFile && pendingMode === 'auto') {
             var pf = pendingFile;
             pendingFile = null;
             prepareAndSend(pf);
           }
         },
         onFailure: function () {
-          connecting = false;
-          connected = false;
-          if (brokerIdx === 0) {
-            brokerIdx = 1;
-            setConn('HiveMQ deneniyor…', '', false);
-            setTimeout(function () { connectForCode(code, true); }, 400);
-          } else {
-            brokerIdx = 0;
-            setConn('Bağlantı kurulamadı', 'err', true);
-            if (pendingFile) {
-              showErr('iPad ile bağlantı kurulamadı. "Tekrar Bağlan"a dokunup yeniden deneyin.');
-            }
+          if (clients[idx] === c) {
+            states[idx] = 'err';
+            clients[idx] = null;
+            renderBrokerBadges();
+            checkAllFailed(code);
           }
         }
       });
     } catch (e) {
-      connecting = false;
-      setConn('Bağlantı hatası', 'err', true);
+      states[idx] = 'err';
+      clients[idx] = null;
+      renderBrokerBadges();
+      checkAllFailed(code);
     }
   }
 
-  function sendJson(obj) {
-    var m = new window.Paho.MQTT.Message(JSON.stringify(obj));
-    m.destinationName = 'deskos/' + activeCode + '/to-ipad';
-    m.qos = 0;
-    client.send(m);
+  function checkAllFailed(code) {
+    if (activeCode !== code) return;
+    var i, anyOpen = false;
+    for (i = 0; i < states.length; i++) if (states[i] === 'ok' || states[i] === 'connecting') anyOpen = true;
+    if (!anyOpen && pendingFile && pendingMode === 'auto') {
+      var pf = pendingFile;
+      pendingFile = null;
+      uploadTmpfiles(pf, true);
+    }
   }
 
-  function sendBase64(name, mime, b64) {
-    if (!connected || !client) {
-      showErr('Bağlantı hazır değil. "Tekrar Bağlan"a dokunun.');
+  function connectAll(code) {
+    disconnectAll();
+    activeCode = code;
+    if (code.length !== 6) { renderBrokerBadges(); return; }
+    if (typeof window.Paho === 'undefined' || !window.Paho.MQTT) {
+      $('connMsg').textContent = 'Bağlantı modülü yükleniyor…';
+      loadBackupPaho(function (ok) {
+        if (ok) connectAll(code);
+        else {
+          for (var i = 0; i < states.length; i++) states[i] = 'err';
+          renderBrokerBadges();
+          if (pendingFile && pendingMode === 'auto') {
+            var pf = pendingFile; pendingFile = null;
+            uploadTmpfiles(pf, true);
+          }
+        }
+      });
       return;
     }
-    var CHUNK = 24000;
+    connectOne(0, code);
+    connectOne(1, code);
+    connectOne(2, code);
+  }
+
+  function broadcastJson(obj) {
+    var raw = JSON.stringify(obj), sent = 0, i;
+    for (i = 0; i < clients.length; i++) {
+      if (states[i] === 'ok' && clients[i]) {
+        try {
+          var m = new window.Paho.MQTT.Message(raw);
+          m.destinationName = 'deskos/' + activeCode + '/to-ipad';
+          m.qos = 0;
+          clients[i].send(m);
+          sent++;
+        } catch (e) {}
+      }
+    }
+    return sent;
+  }
+
+  function sendBase64(name, mime, b64, rawFile) {
+    if (connectedCount() === 0) {
+      if (rawFile) uploadTmpfiles(rawFile, true);
+      else showErr('Canlı bağlantı kurulamadı. "Yedek: Link Üret"i deneyin.');
+      return;
+    }
+    var CHUNK = 16000;
     var total = Math.max(1, Math.ceil(b64.length / CHUNK));
     currentId = 'm' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 1000);
     setProg(0, 'iPad’e aktarılıyor…', false);
 
-    try {
-      sendJson({ type: 'meta', id: currentId, name: name, mime: mime, totalChunks: total });
-    } catch (e) {
-      showErr('Gönderim başlatılamadı.');
+    if (!broadcastJson({ type: 'meta', id: currentId, name: name, mime: mime, totalChunks: total })) {
+      if (rawFile) uploadTmpfiles(rawFile, true);
+      else showErr('Gönderim başlatılamadı.');
       return;
     }
 
     var idx = 0;
     function sendNext() {
-      if (!connected) { showErr('Bağlantı kesildi.'); return; }
+      if (connectedCount() === 0) {
+        if (rawFile) uploadTmpfiles(rawFile, true);
+        else showErr('Bağlantı kesildi.');
+        return;
+      }
       if (idx >= total) {
         setProg(100, 'iPad onayı bekleniyor…', false);
         return;
       }
       var part = b64.substring(idx * CHUNK, (idx + 1) * CHUNK);
-      try {
-        sendJson({ type: 'chunk', id: currentId, idx: idx, data: part });
-      } catch (e) {
-        showErr('Aktarım sırasında hata oluştu.');
-        return;
-      }
+      broadcastJson({ type: 'chunk', id: currentId, idx: idx, data: part });
       idx++;
-      setProg((idx / total) * 100, 'Gönderiliyor…', false);
-      setTimeout(sendNext, 45);
+      setProg((idx / total) * 100, 'Gönderiliyor (' + connectedCount() + ' kanal)…', false);
+      setTimeout(sendNext, 35);
     }
-    setTimeout(sendNext, 80);
+    setTimeout(sendNext, 70);
   }
 
   function prepareAndSend(file) {
     $('progCard').className = 'card';
     $('errBox').style.display = 'none';
+    $('linkBox').style.display = 'none';
     $('fName').textContent = file.name;
     $('fSize').textContent = fmt(file.size);
     setProg(0, 'Hazırlanıyor…', false);
 
     var isImg = (file.type || '').indexOf('image/') === 0;
-    var compress = $('optCompress').checked && isImg && file.size > 120 * 1024;
+    var compress = $('optCompress').checked && isImg && file.size > 100 * 1024;
 
     if (compress) {
       var r = new FileReader();
       r.onload = function (ev) {
         var im = new Image();
         im.onload = function () {
-          var maxDim = 1500, w = im.width, h = im.height;
+          var maxDim = 1400, w = im.width, h = im.height;
           if (w > maxDim || h > maxDim) {
             if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
             else { w = Math.round(w * maxDim / h); h = maxDim; }
           }
           var c = document.createElement('canvas'); c.width = w; c.height = h;
           var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
-          var dataUrl = c.toDataURL('image/jpeg', 0.80);
+          var dataUrl = c.toDataURL('image/jpeg', 0.78);
           var b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
           $('fSize').textContent = fmt(file.size) + ' → ~' + fmt(Math.round(b64.length * 0.75));
-          sendBase64(file.name, 'image/jpeg', b64);
+          sendBase64(file.name, 'image/jpeg', b64, file);
         };
         im.onerror = function () { readRaw(file); };
         im.src = ev.target.result;
@@ -306,57 +368,107 @@ input[type="file"]{display:none}
       var res = ev.target.result || '';
       var comma = res.indexOf(',');
       if (comma === -1) { showErr('Dosya okunamadı.'); return; }
-      var mime = file.type || 'application/octet-stream';
-      var b64 = res.substring(comma + 1);
-      sendBase64(file.name, mime, b64);
+      sendBase64(file.name, file.type || 'application/octet-stream', res.substring(comma + 1), file);
     };
     r.onerror = function () { showErr('Dosya okunamadı.'); };
     r.readAsDataURL(file);
   }
 
+  function uploadTmpfiles(file, wasFallback) {
+    $('progCard').className = 'card';
+    $('errBox').style.display = 'none';
+    $('linkBox').style.display = 'none';
+    $('fName').textContent = file.name;
+    $('fSize').textContent = fmt(file.size);
+    setProg(10, wasFallback ? 'Canlı sunucu yok, yedek servise yükleniyor…' : 'Yedek servise yükleniyor…', false);
+
+    try {
+      var fd = new FormData();
+      fd.append('file', file);
+      var x = new XMLHttpRequest();
+      x.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
+      x.upload.onprogress = function (e) {
+        if (e.lengthComputable) setProg(Math.round((e.loaded / e.total) * 95), 'Yükleniyor…', false);
+      };
+      x.onload = function () {
+        if (x.status === 200) {
+          try {
+            var d = JSON.parse(x.responseText);
+            var url = d && d.data && d.data.url;
+            if (url) {
+              var dl = url.replace('tmpfiles.org/', 'tmpfiles.org/dl/').replace(/^http:/, 'https:');
+              lastTmpUrl = dl;
+              $('tmpLink').href = dl;
+              $('tmpLink').textContent = dl;
+              $('linkBox').style.display = 'block';
+              setProg(100, 'Yedek link hazır ✓', true);
+              if (connectedCount() > 0) {
+                broadcastJson({ type: 'cloud-ready', id: 'c' + (new Date().getTime()), name: file.name, mime: file.type || '', url: dl });
+              }
+              return;
+            }
+          } catch (e) {}
+        }
+        showErr('Yedek yükleme de başarısız oldu (' + x.status + '). İnternet bağlantınızı kontrol edin.');
+      };
+      x.onerror = function () { showErr('Yedek servise erişilemedi.'); };
+      x.send(fd);
+    } catch (e) {
+      showErr('Tarayıcı dosya yüklemeyi desteklemiyor.');
+    }
+  }
+
   function onCodeChange() {
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
     codeInput.value = clean;
-    if (clean.length === 6) connectForCode(clean, false);
-    else { disconnect(); activeCode = ''; pendingFile = null; setConn('6 haneli kodu girin', '', false); }
+    if (clean.length === 6) { if (clean !== activeCode) connectAll(clean); }
+    else { disconnectAll(); activeCode = ''; pendingFile = null; renderBrokerBadges(); }
   }
 
   codeInput.addEventListener('input', onCodeChange, false);
   retryBtn.addEventListener('click', function () {
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
-    if (clean.length === 6) {
-      brokerIdx = (brokerIdx + 1) % BROKERS.length;
-      connectForCode(clean, true);
-    }
+    if (clean.length === 6) connectAll(clean);
   }, false);
   pickBtn.addEventListener('click', function () {
+    pendingMode = 'auto';
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
-    if (clean.length !== 6) {
-      setConn('Önce 6 haneli kodu girin', 'err', false);
-      codeInput.focus();
-      return;
-    }
+    if (clean.length !== 6) { $('connMsg').textContent = 'Önce 6 haneli kodu girin'; codeInput.focus(); return; }
+    fileInput.value = '';
+    fileInput.click();
+  }, false);
+  tmpBtn.addEventListener('click', function () {
+    pendingMode = 'tmp';
     fileInput.value = '';
     fileInput.click();
   }, false);
   fileInput.addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
+    if (pendingMode === 'tmp') { uploadTmpfiles(f, false); return; }
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
-    if (clean.length !== 6) {
-      showErr('Önce iPad ekranındaki 6 haneli kodu girin.');
-      return;
-    }
-    if (connected) {
-      prepareAndSend(f);
-    } else {
+    if (clean.length !== 6) { showErr('Önce iPad ekranındaki 6 haneli kodu girin.'); return; }
+    if (connectedCount() > 0) prepareAndSend(f);
+    else {
       pendingFile = f;
       $('progCard').className = 'card';
       $('errBox').style.display = 'none';
+      $('linkBox').style.display = 'none';
       $('fName').textContent = f.name;
       $('fSize').textContent = fmt(f.size);
-      setProg(0, 'Sunucuya bağlanılıyor…', false);
-      connectForCode(clean, true);
+      setProg(0, 'Sunuculara bağlanılıyor…', false);
+      connectAll(clean);
+    }
+  }, false);
+  $('copyBtn').addEventListener('click', function () {
+    if (!lastTmpUrl) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastTmpUrl).then(function () { $('copyBtn').textContent = 'Kopyalandı ✓'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = lastTmpUrl;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); $('copyBtn').textContent = 'Kopyalandı ✓'; } catch (e) {}
+      document.body.removeChild(ta);
     }
   }, false);
 
