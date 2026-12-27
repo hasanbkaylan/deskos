@@ -9,7 +9,7 @@
 *{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:#0e1118;color:#f1f3f6;
   font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.4}
-body{padding:18px 14px 36px;display:-webkit-box;display:-webkit-flex;display:flex;
+body{padding:18px 14px 40px;display:-webkit-box;display:-webkit-flex;display:flex;
   -webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;
   -webkit-justify-content:flex-start;justify-content:flex-start}
 .shell{width:100%;max-width:430px}
@@ -23,11 +23,12 @@ h1{font-size:24px;font-weight:800}
 .code-inp{width:100%;height:62px;border-radius:14px;border:2px solid #384257;background:#0f131b;
   color:#6cc4ff;font-size:32px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
 .code-inp:focus{border-color:#6cc4ff}
-.broker-row{margin:10px 0 8px;text-align:center;font-size:0}
-.b-pill{display:inline-block;margin:3px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+.broker-row{margin:10px 0 6px;display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center}
+.b-tag{display:inline-block;margin:3px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;
   background:#222836;color:#ffd166;border:1px solid #343d52}
-.b-pill.ok{background:#123824;color:#66e0a3;border-color:#1f5e3b}
-.b-pill.err{background:#4b1b1b;color:#ffb4ae;border-color:#7a2e2e}
+.b-tag.ok{background:#123824;color:#66e0a3;border-color:#1f5e3b}
+.b-tag.err{background:#4b1b1b;color:#ffb4ae;border-color:#7a2e2e}
 .conn-msg{text-align:center;font-size:12px;color:#a8b2c4;margin:4px 0 10px;min-height:17px}
 .opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:12px;
   -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
@@ -36,8 +37,9 @@ h1{font-size:24px;font-weight:800}
 .send-btn{width:100%;height:56px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
   font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,0.2)}
 .send-btn:active{background:#0842a0}
-.sub-row{margin-top:10px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
-.sub-btn{margin:0 4px;padding:8px 14px;border-radius:999px;border:1px solid #3c4760;
+.sub-row{margin-top:10px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap}
+.sub-btn{margin:3px;padding:8px 12px;border-radius:999px;border:1px solid #3c4760;
   background:#222836;color:#e8edf5;font-size:12px;font-weight:700;cursor:pointer}
 .info-pill{background:#222836;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .f-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -48,9 +50,14 @@ h1{font-size:24px;font-weight:800}
 .fill{width:0%;height:100%;background:#6cc4ff;border-radius:999px;-webkit-transition:width .15s linear;transition:width .15s linear}
 .fill.done{background:#4cd98d}
 .err{margin-top:10px;padding:10px 12px;border-radius:12px;background:#4b1b1b;color:#ffb4ae;font-size:12px;display:none}
-.link-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#122a40;border:1px solid #2b5a85;font-size:12px;display:none}
-.link-box a{color:#7ab4ff;word-break:break-all;font-weight:700}
-.copy-btn{margin-top:8px;padding:7px 14px;border:none;border-radius:999px;background:#0b57d0;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.code-box{margin-top:10px;padding:14px 12px;border-radius:14px;background:#102b20;border:1px solid #24684b;
+  text-align:center;display:none}
+.code-box .cb-title{font-size:12px;color:#9be7c4;margin-bottom:4px}
+.code-box .cb-code{font-size:24px;font-weight:800;color:#fff;letter-spacing:1px;word-break:break-all;margin:4px 0}
+.code-box .cb-url{font-size:11px;color:#7ab4ff;word-break:break-all;display:block;margin:6px 0}
+.copy-btn{margin:4px 3px 0;padding:8px 14px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
+  font-size:12px;font-weight:700;cursor:pointer}
+.diag{margin-top:8px;font-size:11px;color:#7b8699;text-align:center;word-break:break-word}
 .hidden{display:none}
 input[type="file"]{display:none}
 </style>
@@ -58,9 +65,9 @@ input[type="file"]{display:none}
 <body>
 <div class="shell">
   <div class="head">
-    <div class="badge">DeskOS • Çoklu Kanal v3</div>
+    <div class="badge">DeskOS • 4'lü Garanti Aktarım v4</div>
     <h1>iPad'e Gönder</h1>
-    <p>3 canlı sunucu + yedek link modu aynı anda hazır</p>
+    <p>Canlı gönderim + kısa kod yedekleri (Uguu, tmpfiles, Gofile)</p>
   </div>
 
   <div class="card">
@@ -68,9 +75,9 @@ input[type="file"]{display:none}
     <input id="codeInput" class="code-inp" type="tel" maxlength="6" placeholder="000000" autocomplete="off">
 
     <div class="broker-row">
-      <span id="bp-0" class="b-pill">EMQX …</span>
-      <span id="bp-1" class="b-pill">HiveMQ …</span>
-      <span id="bp-2" class="b-pill">Mosquitto …</span>
+      <span id="bp-0" class="b-tag">EMQX …</span>
+      <span id="bp-1" class="b-tag">HiveMQ …</span>
+      <span id="bp-2" class="b-tag">Mosquitto …</span>
     </div>
     <div id="connMsg" class="conn-msg">6 haneli kodu girin</div>
 
@@ -84,8 +91,9 @@ input[type="file"]{display:none}
 
     <div class="sub-row">
       <button type="button" id="retryBtn" class="sub-btn">Sunucuları Yenile</button>
-      <button type="button" id="tmpBtn" class="sub-btn">Yedek: Link Üret</button>
+      <button type="button" id="cloudBtn" class="sub-btn">Direkt Kısa Kod Üret</button>
     </div>
+    <div id="diag" class="diag"></div>
   </div>
 
   <div id="progCard" class="card hidden">
@@ -99,10 +107,12 @@ input[type="file"]{display:none}
     </div>
     <div class="track"><div id="pFill" class="fill"></div></div>
     <div id="errBox" class="err"></div>
-    <div id="linkBox" class="link-box">
-      <div style="color:#a8d4ff;margin-bottom:4px">Yedek bağlantı hazır! iPad'de <b>Medya / Ödev → URL</b> kısmına yapıştırın:</div>
-      <a id="tmpLink" href="#" target="_blank">-</a><br>
-      <button type="button" id="copyBtn" class="copy-btn">Linki Kopyala</button>
+    <div id="codeBox" class="code-box">
+      <div class="cb-title">iPad'de <b>Medya / Ödev → Kısa Kod / URL</b> kutusuna yazın:</div>
+      <div id="shortCodeOut" class="cb-code">-</div>
+      <a id="shortUrlOut" class="cb-url" href="#" target="_blank">-</a>
+      <button type="button" id="copyCodeBtn" class="copy-btn">Kodu Kopyala</button>
+      <button type="button" id="copyUrlBtn" class="copy-btn">Linki Kopyala</button>
     </div>
   </div>
 </div>
@@ -110,7 +120,7 @@ input[type="file"]{display:none}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var codeInput = $('codeInput'), pickBtn = $('pickBtn'), retryBtn = $('retryBtn'), tmpBtn = $('tmpBtn'), fileInput = $('fileInput');
+  var codeInput = $('codeInput'), pickBtn = $('pickBtn'), retryBtn = $('retryBtn'), cloudBtn = $('cloudBtn'), fileInput = $('fileInput');
 
   var BROKERS = [
     { name: 'EMQX', host: 'broker.emqx.io', port: 8084, path: '/mqtt' },
@@ -118,10 +128,16 @@ input[type="file"]{display:none}
     { name: 'Mosquitto', host: 'test.mosquitto.org', port: 8081, path: '/mqtt' }
   ];
   var clients = [null, null, null];
-  var states = ['idle', 'idle', 'idle']; /* idle | connecting | ok | err */
-  var activeCode = '', currentId = '', pendingFile = null, pendingMode = 'auto', libRetried = false;
-  var lastTmpUrl = '';
+  var states = ['idle', 'idle', 'idle'];
+  var diagLog = [];
+  var activeCode = '', currentId = '', pendingFile = null, pendingMode = 'auto', libRetried = 0;
+  var lastShortCode = '', lastShortUrl = '';
 
+  function addDiag(txt) {
+    diagLog.push(txt);
+    if (diagLog.length > 6) diagLog.shift();
+    $('diag').textContent = diagLog.join(' | ');
+  }
   function fmt(b) {
     if (!b) return '0 B';
     if (b < 1024) return b + ' B';
@@ -137,15 +153,15 @@ input[type="file"]{display:none}
     var i, el, okNames = [], trying = 0;
     for (i = 0; i < BROKERS.length; i++) {
       el = $('bp-' + i);
-      if (states[i] === 'ok') { el.className = 'b-pill ok'; el.textContent = BROKERS[i].name + ' ✓'; okNames.push(BROKERS[i].name); }
-      else if (states[i] === 'err') { el.className = 'b-pill err'; el.textContent = BROKERS[i].name + ' ✕'; }
-      else if (states[i] === 'connecting') { el.className = 'b-pill'; el.textContent = BROKERS[i].name + ' …'; trying++; }
-      else { el.className = 'b-pill'; el.textContent = BROKERS[i].name; }
+      if (states[i] === 'ok') { el.className = 'b-tag ok'; el.textContent = BROKERS[i].name + ' ✓'; okNames.push(BROKERS[i].name); }
+      else if (states[i] === 'err') { el.className = 'b-tag err'; el.textContent = BROKERS[i].name + ' ✕'; }
+      else if (states[i] === 'connecting') { el.className = 'b-tag'; el.textContent = BROKERS[i].name + ' …'; trying++; }
+      else { el.className = 'b-tag'; el.textContent = BROKERS[i].name; }
     }
     if (activeCode.length !== 6) $('connMsg').textContent = '6 haneli kodu girin';
-    else if (okNames.length) $('connMsg').textContent = 'Hazır: ' + okNames.join(', ');
-    else if (trying) $('connMsg').textContent = '3 sunucuya aynı anda bağlanılıyor…';
-    else $('connMsg').textContent = 'Canlı sunucular yanıt vermedi — "Yedek: Link Üret" kullanabilirsiniz';
+    else if (okNames.length) $('connMsg').textContent = 'Canlı hazır: ' + okNames.join(', ');
+    else if (trying) $('connMsg').textContent = '3 canlı sunucu deneniyor…';
+    else $('connMsg').textContent = 'Canlı yok — "Direkt Kısa Kod Üret" veya fotoğraf seçin (otomatik yükler)';
   }
   function setProg(pct, text, done) {
     pct = Math.max(0, Math.min(100, Math.round(pct)));
@@ -160,15 +176,39 @@ input[type="file"]{display:none}
     $('errBox').style.display = 'block';
     $('stText').textContent = 'Hata';
   }
+  function showShortResult(code, url, serviceName) {
+    lastShortCode = code;
+    lastShortUrl = url;
+    $('shortCodeOut').textContent = code;
+    $('shortUrlOut').href = url;
+    $('shortUrlOut').textContent = url;
+    $('codeBox').style.display = 'block';
+    setProg(100, 'Hazır (' + serviceName + ') ✓', true);
+  }
+  function copyText(t, btn, label) {
+    if (!t) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { btn.textContent = label; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = t;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); btn.textContent = label; } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
 
   function loadBackupPaho(cb) {
     if (typeof window.Paho !== 'undefined' && window.Paho.MQTT) { cb(true); return; }
-    if (libRetried) { cb(false); return; }
-    libRetried = true;
+    var cdns = [
+      'https://cdn.jsdelivr.net/npm/paho-mqtt@1.0.1/mqttws31.min.js',
+      'https://unpkg.com/paho-mqtt@1.0.1/mqttws31.min.js'
+    ];
+    if (libRetried >= cdns.length) { cb(false); return; }
+    var url = cdns[libRetried++];
     var s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/paho-mqtt@1.0.1/mqttws31.min.js';
+    s.src = url;
     s.onload = function () { cb(typeof window.Paho !== 'undefined' && !!window.Paho.MQTT); };
-    s.onerror = function () { cb(false); };
+    s.onerror = function () { loadBackupPaho(cb); };
     document.head.appendChild(s);
   }
 
@@ -190,10 +230,11 @@ input[type="file"]{display:none}
     try {
       var c = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
       clients[idx] = c;
-      c.onConnectionLost = function () {
+      c.onConnectionLost = function (resp) {
         if (clients[idx] === c) {
           states[idx] = 'err';
           clients[idx] = null;
+          addDiag(b.name + ': koptu');
           renderBrokerBadges();
         }
       };
@@ -213,17 +254,19 @@ input[type="file"]{display:none}
           if (activeCode !== code) { try { c.disconnect(); } catch (e) {} return; }
           states[idx] = 'ok';
           try { c.subscribe('deskos/' + code + '/to-phone'); } catch (e) {}
+          addDiag(b.name + ': OK');
           renderBrokerBadges();
           if (pendingFile && pendingMode === 'auto') {
             var pf = pendingFile;
             pendingFile = null;
-            prepareAndSend(pf);
+            prepareAndSend(pf, 'mqtt');
           }
         },
-        onFailure: function () {
+        onFailure: function (err) {
           if (clients[idx] === c) {
             states[idx] = 'err';
             clients[idx] = null;
+            addDiag(b.name + ': ' + ((err && err.errorCode) ? 'err' + err.errorCode : 'fail'));
             renderBrokerBadges();
             checkAllFailed(code);
           }
@@ -232,6 +275,7 @@ input[type="file"]{display:none}
     } catch (e) {
       states[idx] = 'err';
       clients[idx] = null;
+      addDiag(b.name + ': ex');
       renderBrokerBadges();
       checkAllFailed(code);
     }
@@ -244,7 +288,7 @@ input[type="file"]{display:none}
     if (!anyOpen && pendingFile && pendingMode === 'auto') {
       var pf = pendingFile;
       pendingFile = null;
-      uploadTmpfiles(pf, true);
+      uploadCascade(pf, 0);
     }
   }
 
@@ -257,11 +301,12 @@ input[type="file"]{display:none}
       loadBackupPaho(function (ok) {
         if (ok) connectAll(code);
         else {
+          addDiag('Paho: yuklenemedi');
           for (var i = 0; i < states.length; i++) states[i] = 'err';
           renderBrokerBadges();
           if (pendingFile && pendingMode === 'auto') {
             var pf = pendingFile; pendingFile = null;
-            uploadTmpfiles(pf, true);
+            uploadCascade(pf, 0);
           }
         }
       });
@@ -290,32 +335,23 @@ input[type="file"]{display:none}
 
   function sendBase64(name, mime, b64, rawFile) {
     if (connectedCount() === 0) {
-      if (rawFile) uploadTmpfiles(rawFile, true);
-      else showErr('Canlı bağlantı kurulamadı. "Yedek: Link Üret"i deneyin.');
+      uploadCascade(rawFile, 0);
       return;
     }
     var CHUNK = 16000;
     var total = Math.max(1, Math.ceil(b64.length / CHUNK));
     currentId = 'm' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 1000);
-    setProg(0, 'iPad’e aktarılıyor…', false);
+    setProg(0, 'iPad’e canlı aktarılıyor…', false);
 
     if (!broadcastJson({ type: 'meta', id: currentId, name: name, mime: mime, totalChunks: total })) {
-      if (rawFile) uploadTmpfiles(rawFile, true);
-      else showErr('Gönderim başlatılamadı.');
+      uploadCascade(rawFile, 0);
       return;
     }
 
     var idx = 0;
     function sendNext() {
-      if (connectedCount() === 0) {
-        if (rawFile) uploadTmpfiles(rawFile, true);
-        else showErr('Bağlantı kesildi.');
-        return;
-      }
-      if (idx >= total) {
-        setProg(100, 'iPad onayı bekleniyor…', false);
-        return;
-      }
+      if (connectedCount() === 0) { uploadCascade(rawFile, 0); return; }
+      if (idx >= total) { setProg(100, 'iPad onayı bekleniyor…', false); return; }
       var part = b64.substring(idx * CHUNK, (idx + 1) * CHUNK);
       broadcastJson({ type: 'chunk', id: currentId, idx: idx, data: part });
       idx++;
@@ -325,97 +361,164 @@ input[type="file"]{display:none}
     setTimeout(sendNext, 70);
   }
 
-  function prepareAndSend(file) {
+  /* ===== Otomatik Çoklu Bulut Yükleme Zinciri: Uguu.se → tmpfiles.org → Gofile ===== */
+  function uploadUguu(file, fail) {
+    setProg(15, 'Uguu.se deneniyor…', false);
+    var fd = new FormData();
+    fd.append('files[]', file);
+    var x = new XMLHttpRequest();
+    x.open('POST', 'https://uguu.se/upload', true);
+    x.timeout = 25000;
+    x.upload.onprogress = function (e) { if (e.lengthComputable) setProg(15 + Math.round((e.loaded / e.total) * 75), 'Uguu.se yükleniyor…', false); };
+    x.onload = function () {
+      if (x.status === 200) {
+        try {
+          var d = JSON.parse(x.responseText);
+          var u = d && d.files && d.files[0] && d.files[0].url;
+          if (u) {
+            var id = u.substring(u.lastIndexOf('/') + 1);
+            addDiag('Uguu: OK');
+            showShortResult('u:' + id, u, 'Uguu.se');
+            if (connectedCount() > 0) broadcastJson({ type: 'cloud-ready', id: 'u' + (new Date().getTime()), name: file.name, mime: file.type || '', url: u });
+            return;
+          }
+        } catch (e) {}
+      }
+      addDiag('Uguu: ' + (x.status || 'CORS'));
+      fail();
+    };
+    x.onerror = function () { addDiag('Uguu: ag'); fail(); };
+    x.ontimeout = function () { addDiag('Uguu: timeout'); fail(); };
+    try { x.send(fd); } catch (e) { addDiag('Uguu: ex'); fail(); }
+  }
+
+  function uploadTmpfiles(file, fail) {
+    setProg(20, 'tmpfiles.org deneniyor…', false);
+    var fd = new FormData();
+    fd.append('file', file);
+    var x = new XMLHttpRequest();
+    x.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
+    x.timeout = 25000;
+    x.upload.onprogress = function (e) { if (e.lengthComputable) setProg(20 + Math.round((e.loaded / e.total) * 70), 'tmpfiles.org yükleniyor…', false); };
+    x.onload = function () {
+      if (x.status === 200) {
+        try {
+          var d = JSON.parse(x.responseText);
+          var u = d && d.data && d.data.url;
+          if (u) {
+            var dl = u.replace('tmpfiles.org/', 'tmpfiles.org/dl/').replace(/^http:/, 'https:');
+            var m = dl.match(/tmpfiles\.org\/dl\/(\d+\/[^?#]+)/);
+            var shortCode = m ? ('t:' + m[1]) : dl;
+            addDiag('tmpfiles: OK');
+            showShortResult(shortCode, dl, 'tmpfiles.org');
+            if (connectedCount() > 0) broadcastJson({ type: 'cloud-ready', id: 't' + (new Date().getTime()), name: file.name, mime: file.type || '', url: dl });
+            return;
+          }
+        } catch (e) {}
+      }
+      addDiag('tmpfiles: ' + (x.status || 'CORS'));
+      fail();
+    };
+    x.onerror = function () { addDiag('tmpfiles: ag'); fail(); };
+    x.ontimeout = function () { addDiag('tmpfiles: timeout'); fail(); };
+    try { x.send(fd); } catch (e) { addDiag('tmpfiles: ex'); fail(); }
+  }
+
+  function uploadGofile(file, fail) {
+    setProg(25, 'Gofile.io deneniyor…', false);
+    var fd = new FormData();
+    fd.append('file', file);
+    var x = new XMLHttpRequest();
+    x.open('POST', 'https://upload.gofile.io/uploadfile', true);
+    x.timeout = 25000;
+    x.upload.onprogress = function (e) { if (e.lengthComputable) setProg(25 + Math.round((e.loaded / e.total) * 70), 'Gofile yükleniyor…', false); };
+    x.onload = function () {
+      if (x.status === 200) {
+        try {
+          var d = JSON.parse(x.responseText);
+          if (d && d.status === 'ok' && d.data) {
+            var page = d.data.downloadPage || ('https://gofile.io/d/' + d.data.code);
+            var shortCode = d.data.code ? ('g:' + d.data.code) : page;
+            addDiag('Gofile: OK');
+            showShortResult(shortCode, page, 'Gofile.io');
+            return;
+          }
+        } catch (e) {}
+      }
+      addDiag('Gofile: ' + (x.status || 'CORS'));
+      fail();
+    };
+    x.onerror = function () { addDiag('Gofile: ag'); fail(); };
+    x.ontimeout = function () { addDiag('Gofile: timeout'); fail(); };
+    try { x.send(fd); } catch (e) { addDiag('Gofile: ex'); fail(); }
+  }
+
+  var UPLOADERS = [uploadUguu, uploadTmpfiles, uploadGofile];
+  function uploadCascade(file, step) {
     $('progCard').className = 'card';
     $('errBox').style.display = 'none';
-    $('linkBox').style.display = 'none';
+    $('codeBox').style.display = 'none';
+    $('fName').textContent = file.name;
+    $('fSize').textContent = fmt(file.size);
+    if (step >= UPLOADERS.length) {
+      showErr('Hiçbir servise ulaşılamadı. Telefonunuzda Uçak Modu/Wi-Fi DNS/VPN engelini kontrol edin (mobil veriyi deneyin).');
+      return;
+    }
+    UPLOADERS[step](file, function () { uploadCascade(file, step + 1); });
+  }
+
+  function optimizeIfNeeded(file, cb) {
+    var isImg = (file.type || '').indexOf('image/') === 0;
+    var compress = $('optCompress').checked && isImg && file.size > 100 * 1024;
+    if (!compress) { cb(file, null); return; }
+    var r = new FileReader();
+    r.onload = function (ev) {
+      var im = new Image();
+      im.onload = function () {
+        var maxDim = 1400, w = im.width, h = im.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
+        var dataUrl = c.toDataURL('image/jpeg', 0.78);
+        cb(file, dataUrl);
+      };
+      im.onerror = function () { cb(file, null); };
+      im.src = ev.target.result;
+    };
+    r.onerror = function () { cb(file, null); };
+    r.readAsDataURL(file);
+  }
+
+  function prepareAndSend(file, mode) {
+    $('progCard').className = 'card';
+    $('errBox').style.display = 'none';
+    $('codeBox').style.display = 'none';
     $('fName').textContent = file.name;
     $('fSize').textContent = fmt(file.size);
     setProg(0, 'Hazırlanıyor…', false);
 
-    var isImg = (file.type || '').indexOf('image/') === 0;
-    var compress = $('optCompress').checked && isImg && file.size > 100 * 1024;
+    if (mode === 'cloud') { uploadCascade(file, 0); return; }
 
-    if (compress) {
-      var r = new FileReader();
-      r.onload = function (ev) {
-        var im = new Image();
-        im.onload = function () {
-          var maxDim = 1400, w = im.width, h = im.height;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          var c = document.createElement('canvas'); c.width = w; c.height = h;
-          var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
-          var dataUrl = c.toDataURL('image/jpeg', 0.78);
-          var b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
-          $('fSize').textContent = fmt(file.size) + ' → ~' + fmt(Math.round(b64.length * 0.75));
-          sendBase64(file.name, 'image/jpeg', b64, file);
+    optimizeIfNeeded(file, function (orig, dataUrl) {
+      if (dataUrl) {
+        var b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
+        $('fSize').textContent = fmt(orig.size) + ' → ~' + fmt(Math.round(b64.length * 0.75));
+        sendBase64(orig.name, 'image/jpeg', b64, orig);
+      } else {
+        var r = new FileReader();
+        r.onload = function (ev) {
+          var res = ev.target.result || '';
+          var comma = res.indexOf(',');
+          if (comma === -1) { uploadCascade(orig, 0); return; }
+          sendBase64(orig.name, orig.type || 'application/octet-stream', res.substring(comma + 1), orig);
         };
-        im.onerror = function () { readRaw(file); };
-        im.src = ev.target.result;
-      };
-      r.readAsDataURL(file);
-    } else {
-      readRaw(file);
-    }
-  }
-
-  function readRaw(file) {
-    var r = new FileReader();
-    r.onload = function (ev) {
-      var res = ev.target.result || '';
-      var comma = res.indexOf(',');
-      if (comma === -1) { showErr('Dosya okunamadı.'); return; }
-      sendBase64(file.name, file.type || 'application/octet-stream', res.substring(comma + 1), file);
-    };
-    r.onerror = function () { showErr('Dosya okunamadı.'); };
-    r.readAsDataURL(file);
-  }
-
-  function uploadTmpfiles(file, wasFallback) {
-    $('progCard').className = 'card';
-    $('errBox').style.display = 'none';
-    $('linkBox').style.display = 'none';
-    $('fName').textContent = file.name;
-    $('fSize').textContent = fmt(file.size);
-    setProg(10, wasFallback ? 'Canlı sunucu yok, yedek servise yükleniyor…' : 'Yedek servise yükleniyor…', false);
-
-    try {
-      var fd = new FormData();
-      fd.append('file', file);
-      var x = new XMLHttpRequest();
-      x.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
-      x.upload.onprogress = function (e) {
-        if (e.lengthComputable) setProg(Math.round((e.loaded / e.total) * 95), 'Yükleniyor…', false);
-      };
-      x.onload = function () {
-        if (x.status === 200) {
-          try {
-            var d = JSON.parse(x.responseText);
-            var url = d && d.data && d.data.url;
-            if (url) {
-              var dl = url.replace('tmpfiles.org/', 'tmpfiles.org/dl/').replace(/^http:/, 'https:');
-              lastTmpUrl = dl;
-              $('tmpLink').href = dl;
-              $('tmpLink').textContent = dl;
-              $('linkBox').style.display = 'block';
-              setProg(100, 'Yedek link hazır ✓', true);
-              if (connectedCount() > 0) {
-                broadcastJson({ type: 'cloud-ready', id: 'c' + (new Date().getTime()), name: file.name, mime: file.type || '', url: dl });
-              }
-              return;
-            }
-          } catch (e) {}
-        }
-        showErr('Yedek yükleme de başarısız oldu (' + x.status + '). İnternet bağlantınızı kontrol edin.');
-      };
-      x.onerror = function () { showErr('Yedek servise erişilemedi.'); };
-      x.send(fd);
-    } catch (e) {
-      showErr('Tarayıcı dosya yüklemeyi desteklemiyor.');
-    }
+        r.onerror = function () { uploadCascade(orig, 0); };
+        r.readAsDataURL(orig);
+      }
+    });
   }
 
   function onCodeChange() {
@@ -428,49 +531,41 @@ input[type="file"]{display:none}
   codeInput.addEventListener('input', onCodeChange, false);
   retryBtn.addEventListener('click', function () {
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+    diagLog = []; $('diag').textContent = '';
     if (clean.length === 6) connectAll(clean);
   }, false);
   pickBtn.addEventListener('click', function () {
     pendingMode = 'auto';
-    var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
-    if (clean.length !== 6) { $('connMsg').textContent = 'Önce 6 haneli kodu girin'; codeInput.focus(); return; }
     fileInput.value = '';
     fileInput.click();
   }, false);
-  tmpBtn.addEventListener('click', function () {
-    pendingMode = 'tmp';
+  cloudBtn.addEventListener('click', function () {
+    pendingMode = 'cloud';
     fileInput.value = '';
     fileInput.click();
   }, false);
   fileInput.addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
-    if (pendingMode === 'tmp') { uploadTmpfiles(f, false); return; }
+    if (pendingMode === 'cloud') { prepareAndSend(f, 'cloud'); return; }
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
-    if (clean.length !== 6) { showErr('Önce iPad ekranındaki 6 haneli kodu girin.'); return; }
-    if (connectedCount() > 0) prepareAndSend(f);
-    else {
+    if (connectedCount() > 0) prepareAndSend(f, 'mqtt');
+    else if (clean.length === 6) {
       pendingFile = f;
       $('progCard').className = 'card';
       $('errBox').style.display = 'none';
-      $('linkBox').style.display = 'none';
+      $('codeBox').style.display = 'none';
       $('fName').textContent = f.name;
       $('fSize').textContent = fmt(f.size);
-      setProg(0, 'Sunuculara bağlanılıyor…', false);
+      setProg(5, 'Canlı sunucular deneniyor…', false);
       connectAll(clean);
-    }
-  }, false);
-  $('copyBtn').addEventListener('click', function () {
-    if (!lastTmpUrl) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastTmpUrl).then(function () { $('copyBtn').textContent = 'Kopyalandı ✓'; });
     } else {
-      var ta = document.createElement('textarea'); ta.value = lastTmpUrl;
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); $('copyBtn').textContent = 'Kopyalandı ✓'; } catch (e) {}
-      document.body.removeChild(ta);
+      prepareAndSend(f, 'cloud');
     }
   }, false);
+
+  $('copyCodeBtn').addEventListener('click', function () { copyText(lastShortCode, $('copyCodeBtn'), 'Kod Kopyalandı ✓'); }, false);
+  $('copyUrlBtn').addEventListener('click', function () { copyText(lastShortUrl, $('copyUrlBtn'), 'Link Kopyalandı ✓'); }, false);
 
   var m = window.location.search.match(/[?&]kod=(\d{6})/);
   if (m && m[1]) codeInput.value = m[1];
