@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>iPad'e Dosya Gönder</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#0e1118;color:#f1f3f6;
+  font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.45}
+body{padding:20px 16px;display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center}
+.shell{width:100%;max-width:420px}
+.head{text-align:center;margin-bottom:18px}
+.badge{display:inline-block;padding:5px 14px;border-radius:999px;background:#1a2d4d;color:#7ab4ff;
+  font-size:12px;font-weight:700;margin-bottom:8px}
+h1{font-size:26px;font-weight:800}
+.head p{font-size:14px;color:#9aa3b2;margin-top:4px}
+.card{background:#171b24;border:1px solid #2d3545;border-radius:22px;padding:20px;margin-bottom:14px}
+.lbl{display:block;text-align:center;font-size:13px;font-weight:700;color:#b2bac7;margin-bottom:10px}
+.code-inp{width:100%;height:68px;border-radius:16px;border:2px solid #384257;background:#0f131b;
+  color:#6cc4ff;font-size:34px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
+.code-inp:focus{border-color:#6cc4ff}
+.ch-row{display:-webkit-box;display:-webkit-flex;display:flex;margin:14px 0}
+.ch-btn{-webkit-flex:1;flex:1;padding:10px 8px;border-radius:12px;border:1px solid #384257;
+  background:#222836;color:#c8d0dc;font-size:12px;font-weight:700;cursor:pointer;margin:0 4px}
+.ch-btn.active{background:#0b57d0;border-color:#5a9aff;color:#fff}
+.send-btn{width:100%;height:60px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
+  font-size:17px;font-weight:700;cursor:pointer}
+.send-btn:disabled{opacity:.45}
+.info-pill{background:#222836;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.f-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-size{font-size:13px;color:#9aa3b2}
+.st-row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  font-size:13px;font-weight:700;margin-bottom:8px}
+.track{width:100%;height:14px;border-radius:999px;background:#222836;overflow:hidden}
+.fill{width:0%;height:100%;background:#6cc4ff;border-radius:999px;-webkit-transition:width .15s linear;transition:width .15s linear}
+.fill.done{background:#4cd98d}
+.err{margin-top:12px;padding:10px 12px;border-radius:12px;background:#4b1b1b;color:#ffb4ae;font-size:13px;display:none}
+.hidden{display:none}
+input[type="file"]{display:none}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <div class="badge">DeskOS • Sunucusuz Aktarım</div>
+    <h1>iPad'e Gönder</h1>
+    <p>iPad'deki 6 haneli kodu girin, resim veya PDF seçin</p>
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="codeInput">iPad'deki 6 Haneli Kod</label>
+    <input id="codeInput" class="code-inp" type="tel" maxlength="6" placeholder="000000" autocomplete="off">
+
+    <div class="ch-row">
+      <button type="button" id="ch-tmp" class="ch-btn active">tmpfiles.org (Büyük)</button>
+      <button type="button" id="ch-ntfy" class="ch-btn">ntfy.sh (≤15 MB)</button>
+    </div>
+
+    <button type="button" id="pickBtn" class="send-btn" disabled>Fotoğraf / PDF Seç ve Gönder</button>
+    <input type="file" id="fileInput" accept="image/*,application/pdf">
+  </div>
+
+  <div id="progCard" class="card hidden">
+    <div class="info-pill">
+      <div id="fName" class="f-name">-</div>
+      <div id="fSize" class="f-size">-</div>
+    </div>
+    <div class="st-row">
+      <span id="stText">Hazırlanıyor…</span>
+      <span id="pctText">%0</span>
+    </div>
+    <div class="track"><div id="pFill" class="fill"></div></div>
+    <div id="errBox" class="err"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var codeInput = $('codeInput');
+  var pickBtn = $('pickBtn');
+  var fileInput = $('fileInput');
+  var channel = 'tmp';
+
+  function fmt(b) {
+    if (!b) return '0 B';
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+  function setProg(pct, text, done) {
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    $('pFill').style.width = pct + '%';
+    $('pFill').className = done ? 'fill done' : 'fill';
+    $('pctText').textContent = '%' + pct;
+    if (text) $('stText').textContent = text;
+  }
+  function showErr(m) {
+    $('errBox').textContent = m;
+    $('errBox').style.display = 'block';
+    $('stText').textContent = 'Hata';
+  }
+  function notifyNtfy(code, obj) {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', 'https://ntfy.sh/deskos-in-' + code, true);
+      x.send(JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function sendViaTmpfiles(code, file, fallbackAllowed) {
+    setProg(0, 'tmpfiles.org sunucusuna yükleniyor…', false);
+    var fd = new FormData();
+    fd.append('file', file);
+    var x = new XMLHttpRequest();
+    var last = -10;
+    x.upload.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      var pct = Math.round((e.loaded / e.total) * 100);
+      setProg(pct, 'Buluta yükleniyor…', false);
+      if (pct - last >= 10 || pct === 100) {
+        last = pct;
+        notifyNtfy(code, { type: 'cloud-progress', name: file.name, size: file.size, percent: pct });
+      }
+    };
+    x.onload = function () {
+      if (x.status < 200 || x.status >= 300) {
+        if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
+        else showErr('tmpfiles.org yüklemesi başarısız oldu.');
+        return;
+      }
+      try {
+        var res = JSON.parse(x.responseText);
+        var dlUrl = res.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+        notifyNtfy(code, {
+          type: 'cloud-ready',
+          name: file.name,
+          size: file.size,
+          mime: file.type || 'application/octet-stream',
+          url: dlUrl
+        });
+        setProg(100, 'iPad’e gönderildi ✓', true);
+      } catch (e) {
+        if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
+        else showErr('Sunucu yanıtı okunamadı.');
+      }
+    };
+    x.onerror = function () {
+      if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
+      else showErr('Bağlantı hatası.');
+    };
+    x.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
+    x.send(fd);
+  }
+
+  function sendViaNtfyDirect(code, file, fallbackAllowed) {
+    if (file.size > 15 * 1024 * 1024) {
+      if (fallbackAllowed) sendViaTmpfiles(code, file, false);
+      else showErr('ntfy.sh en fazla 15 MB destekler. tmpfiles.org seçin.');
+      return;
+    }
+    setProg(0, 'ntfy.sh ile doğrudan gönderiliyor…', false);
+    var x = new XMLHttpRequest();
+    var last = -10;
+    x.upload.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      var pct = Math.round((e.loaded / e.total) * 100);
+      setProg(pct, 'Gönderiliyor…', false);
+      if (pct - last >= 10 || pct === 100) {
+        last = pct;
+        notifyNtfy(code, { type: 'ntfy-progress', name: file.name, size: file.size, percent: pct });
+      }
+    };
+    x.onload = function () {
+      if (x.status >= 200 && x.status < 300) {
+        setProg(100, 'iPad’e gönderildi ✓', true);
+      } else if (fallbackAllowed) {
+        sendViaTmpfiles(code, file, false);
+      } else {
+        showErr('Gönderim başarısız oldu.');
+      }
+    };
+    x.onerror = function () {
+      if (fallbackAllowed) sendViaTmpfiles(code, file, false);
+      else showErr('Ağ hatası.');
+    };
+    x.open('PUT', 'https://ntfy.sh/deskos-in-' + code, true);
+    x.setRequestHeader('Filename', encodeURIComponent(file.name));
+    x.send(file);
+  }
+
+  function updateBtn() {
+    var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+    codeInput.value = clean;
+    pickBtn.disabled = clean.length !== 6;
+  }
+
+  $('ch-tmp').addEventListener('click', function () {
+    channel = 'tmp';
+    $('ch-tmp').className = 'ch-btn active';
+    $('ch-ntfy').className = 'ch-btn';
+  }, false);
+  $('ch-ntfy').addEventListener('click', function () {
+    channel = 'ntfy';
+    $('ch-ntfy').className = 'ch-btn active';
+    $('ch-tmp').className = 'ch-btn';
+  }, false);
+
+  codeInput.addEventListener('input', updateBtn, false);
+  pickBtn.addEventListener('click', function () { fileInput.click(); }, false);
+  fileInput.addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    var code = (codeInput.value || '').replace(/\D/g, '');
+    if (!f || code.length !== 6) return;
+    $('progCard').className = 'card';
+    $('errBox').style.display = 'none';
+    $('fName').textContent = f.name;
+    $('fSize').textContent = fmt(f.size);
+    if (channel === 'tmp') sendViaTmpfiles(code, f, true);
+    else sendViaNtfyDirect(code, f, true);
+  }, false);
+
+  /* URL ?kod=XXXXXX okuma (ES5 uyumlu) */
+  var m = window.location.search.match(/[?&]kod=(\d{6})/);
+  if (m && m[1]) codeInput.value = m[1];
+  updateBtn();
+})();
+</script>
+</body>
+</html>
