@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>iPad'e Dosya Gönder</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js" crossorigin="anonymous"></script>
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:#0e1118;color:#f1f3f6;
@@ -22,10 +23,14 @@ h1{font-size:26px;font-weight:800}
 .code-inp{width:100%;height:68px;border-radius:16px;border:2px solid #384257;background:#0f131b;
   color:#6cc4ff;font-size:34px;font-weight:800;text-align:center;letter-spacing:8px;padding-left:8px;outline:none}
 .code-inp:focus{border-color:#6cc4ff}
-.ch-row{display:-webkit-box;display:-webkit-flex;display:flex;margin:14px 0}
-.ch-btn{-webkit-flex:1;flex:1;padding:10px 8px;border-radius:12px;border:1px solid #384257;
-  background:#222836;color:#c8d0dc;font-size:12px;font-weight:700;cursor:pointer;margin:0 4px}
-.ch-btn.active{background:#0b57d0;border-color:#5a9aff;color:#fff}
+.conn-pill{margin:10px 0 12px;text-align:center;font-size:12px;font-weight:700;padding:6px 10px;
+  border-radius:999px;background:#222836;color:#ffd166}
+.conn-pill.ok{background:#123824;color:#66e0a3}
+.conn-pill.err{background:#4b1b1b;color:#ffb4ae}
+.opt-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:12px;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  font-size:13px;color:#c8d0dc}
+.opt-row input{margin-right:8px;width:18px;height:18px}
 .send-btn{width:100%;height:60px;border:none;border-radius:999px;background:#0b57d0;color:#fff;
   font-size:17px;font-weight:700;cursor:pointer}
 .send-btn:disabled{opacity:.45}
@@ -45,7 +50,7 @@ input[type="file"]{display:none}
 <body>
 <div class="shell">
   <div class="head">
-    <div class="badge">DeskOS • Sunucusuz Aktarım</div>
+    <div class="badge">DeskOS • Canlı MQTT Aktarım</div>
     <h1>iPad'e Gönder</h1>
     <p>iPad'deki 6 haneli kodu girin, resim veya PDF seçin</p>
   </div>
@@ -54,10 +59,12 @@ input[type="file"]{display:none}
     <label class="lbl" for="codeInput">iPad'deki 6 Haneli Kod</label>
     <input id="codeInput" class="code-inp" type="tel" maxlength="6" placeholder="000000" autocomplete="off">
 
-    <div class="ch-row">
-      <button type="button" id="ch-tmp" class="ch-btn active">tmpfiles.org (Büyük)</button>
-      <button type="button" id="ch-ntfy" class="ch-btn">ntfy.sh (≤15 MB)</button>
-    </div>
+    <div id="connPill" class="conn-pill">6 haneli kodu girin</div>
+
+    <label class="opt-row">
+      <input type="checkbox" id="optCompress" checked>
+      Fotoğrafları hızlı aktarım için optimize et
+    </label>
 
     <button type="button" id="pickBtn" class="send-btn" disabled>Fotoğraf / PDF Seç ve Gönder</button>
     <input type="file" id="fileInput" accept="image/*,application/pdf">
@@ -83,13 +90,22 @@ input[type="file"]{display:none}
   var codeInput = $('codeInput');
   var pickBtn = $('pickBtn');
   var fileInput = $('fileInput');
-  var channel = 'tmp';
+
+  var BROKERS = [
+    { name: 'EMQX', host: 'broker.emqx.io', port: 8084, path: '/mqtt' },
+    { name: 'HiveMQ', host: 'broker.hivemq.com', port: 8884, path: '/mqtt' }
+  ];
+  var brokerIdx = 0, client = null, connected = false, activeCode = '', currentId = '';
 
   function fmt(b) {
     if (!b) return '0 B';
     if (b < 1024) return b + ' B';
     if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
     return (b / 1048576).toFixed(2) + ' MB';
+  }
+  function setConn(text, cls) {
+    $('connPill').textContent = text;
+    $('connPill').className = 'conn-pill' + (cls ? ' ' + cls : '');
   }
   function setProg(pct, text, done) {
     pct = Math.max(0, Math.min(100, Math.round(pct)));
@@ -103,130 +119,178 @@ input[type="file"]{display:none}
     $('errBox').style.display = 'block';
     $('stText').textContent = 'Hata';
   }
-  function notifyNtfy(code, obj) {
-    try {
-      var x = new XMLHttpRequest();
-      x.open('POST', 'https://ntfy.sh/deskos-in-' + code, true);
-      x.send(JSON.stringify(obj));
-    } catch (e) {}
+
+  function disconnect() {
+    connected = false;
+    if (client) { try { client.disconnect(); } catch (e) {} client = null; }
   }
 
-  function sendViaTmpfiles(code, file, fallbackAllowed) {
-    setProg(0, 'tmpfiles.org sunucusuna yükleniyor…', false);
-    var fd = new FormData();
-    fd.append('file', file);
-    var x = new XMLHttpRequest();
-    var last = -10;
-    x.upload.onprogress = function (e) {
-      if (!e.lengthComputable) return;
-      var pct = Math.round((e.loaded / e.total) * 100);
-      setProg(pct, 'Buluta yükleniyor…', false);
-      if (pct - last >= 10 || pct === 100) {
-        last = pct;
-        notifyNtfy(code, { type: 'cloud-progress', name: file.name, size: file.size, percent: pct });
-      }
-    };
-    x.onload = function () {
-      if (x.status < 200 || x.status >= 300) {
-        if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
-        else showErr('tmpfiles.org yüklemesi başarısız oldu.');
-        return;
-      }
-      try {
-        var res = JSON.parse(x.responseText);
-        var dlUrl = res.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
-        notifyNtfy(code, {
-          type: 'cloud-ready',
-          name: file.name,
-          size: file.size,
-          mime: file.type || 'application/octet-stream',
-          url: dlUrl
-        });
-        setProg(100, 'iPad’e gönderildi ✓', true);
-      } catch (e) {
-        if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
-        else showErr('Sunucu yanıtı okunamadı.');
-      }
-    };
-    x.onerror = function () {
-      if (fallbackAllowed) sendViaNtfyDirect(code, file, false);
-      else showErr('Bağlantı hatası.');
-    };
-    x.open('POST', 'https://tmpfiles.org/api/v1/upload', true);
-    x.send(fd);
-  }
-
-  function sendViaNtfyDirect(code, file, fallbackAllowed) {
-    if (file.size > 15 * 1024 * 1024) {
-      if (fallbackAllowed) sendViaTmpfiles(code, file, false);
-      else showErr('ntfy.sh en fazla 15 MB destekler. tmpfiles.org seçin.');
+  function connectForCode(code) {
+    if (activeCode === code && connected) return;
+    disconnect();
+    activeCode = code;
+    if (code.length !== 6) {
+      setConn('6 haneli kodu girin', '');
+      pickBtn.disabled = true;
       return;
     }
-    setProg(0, 'ntfy.sh ile doğrudan gönderiliyor…', false);
-    var x = new XMLHttpRequest();
-    var last = -10;
-    x.upload.onprogress = function (e) {
-      if (!e.lengthComputable) return;
-      var pct = Math.round((e.loaded / e.total) * 100);
-      setProg(pct, 'Gönderiliyor…', false);
-      if (pct - last >= 10 || pct === 100) {
-        last = pct;
-        notifyNtfy(code, { type: 'ntfy-progress', name: file.name, size: file.size, percent: pct });
-      }
-    };
-    x.onload = function () {
-      if (x.status >= 200 && x.status < 300) {
-        setProg(100, 'iPad’e gönderildi ✓', true);
-      } else if (fallbackAllowed) {
-        sendViaTmpfiles(code, file, false);
-      } else {
-        showErr('Gönderim başarısız oldu.');
-      }
-    };
-    x.onerror = function () {
-      if (fallbackAllowed) sendViaTmpfiles(code, file, false);
-      else showErr('Ağ hatası.');
-    };
-    x.open('PUT', 'https://ntfy.sh/deskos-in-' + code, true);
-    x.setRequestHeader('Filename', encodeURIComponent(file.name));
-    x.send(file);
+    if (typeof window.Paho === 'undefined' || !window.Paho.MQTT) {
+      setConn('Bağlantı kütüphanesi yüklenemedi', 'err');
+      return;
+    }
+    var b = BROKERS[brokerIdx];
+    setConn(b.name + ' sunucusuna bağlanılıyor…', '');
+    pickBtn.disabled = true;
+    var cid = 'tel-' + code + '-' + Math.floor(Math.random() * 10000);
+    try {
+      client = new window.Paho.MQTT.Client(b.host, b.port, b.path, cid);
+      client.onConnectionLost = function () {
+        connected = false;
+        pickBtn.disabled = true;
+        setConn('Bağlantı koptu', 'err');
+      };
+      client.onMessageArrived = function (msg) {
+        try {
+          var d = JSON.parse(msg.payloadString);
+          if (d && d.type === 'done' && (!currentId || d.id === currentId)) {
+            setProg(100, 'iPad ekranında açıldı ✓', true);
+          }
+        } catch (e) {}
+      };
+      client.connect({
+        useSSL: true,
+        timeout: 8,
+        keepAliveInterval: 30,
+        onSuccess: function () {
+          connected = true;
+          client.subscribe('deskos/' + code + '/to-phone');
+          setConn('Hazır ✓ (' + b.name + ')', 'ok');
+          pickBtn.disabled = false;
+        },
+        onFailure: function () {
+          if (brokerIdx === 0) {
+            brokerIdx = 1;
+            setConn('HiveMQ deneniyor…', '');
+            setTimeout(function () { connectForCode(code); }, 400);
+          } else {
+            setConn('Bağlantı kurulamadı', 'err');
+          }
+        }
+      });
+    } catch (e) {
+      setConn('Bağlantı hatası', 'err');
+    }
   }
 
-  function updateBtn() {
+  function sendJson(obj) {
+    var m = new window.Paho.MQTT.Message(JSON.stringify(obj));
+    m.destinationName = 'deskos/' + activeCode + '/to-ipad';
+    m.qos = 0;
+    client.send(m);
+  }
+
+  function sendBase64(name, mime, b64) {
+    var CHUNK = 24000;
+    var total = Math.max(1, Math.ceil(b64.length / CHUNK));
+    currentId = 'm' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 1000);
+    setProg(0, 'iPad’e aktarılıyor…', false);
+
+    try {
+      sendJson({ type: 'meta', id: currentId, name: name, mime: mime, totalChunks: total });
+    } catch (e) {
+      showErr('Gönderim başlatılamadı.');
+      return;
+    }
+
+    var idx = 0;
+    function sendNext() {
+      if (!connected) { showErr('Bağlantı kesildi.'); return; }
+      if (idx >= total) {
+        setProg(100, 'iPad onayı bekleniyor…', false);
+        return;
+      }
+      var part = b64.substring(idx * CHUNK, (idx + 1) * CHUNK);
+      try {
+        sendJson({ type: 'chunk', id: currentId, idx: idx, data: part });
+      } catch (e) {
+        showErr('Aktarım sırasında hata oluştu.');
+        return;
+      }
+      idx++;
+      setProg((idx / total) * 100, 'Gönderiliyor…', false);
+      setTimeout(sendNext, 45);
+    }
+    setTimeout(sendNext, 80);
+  }
+
+  function prepareAndSend(file) {
+    $('progCard').className = 'card';
+    $('errBox').style.display = 'none';
+    $('fName').textContent = file.name;
+    $('fSize').textContent = fmt(file.size);
+    setProg(0, 'Hazırlanıyor…', false);
+
+    var isImg = (file.type || '').indexOf('image/') === 0;
+    var compress = $('optCompress').checked && isImg && file.size > 120 * 1024;
+
+    if (compress) {
+      var r = new FileReader();
+      r.onload = function (ev) {
+        var im = new Image();
+        im.onload = function () {
+          var maxDim = 1500, w = im.width, h = im.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, w, h);
+          var dataUrl = c.toDataURL('image/jpeg', 0.80);
+          var b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
+          $('fSize').textContent = fmt(file.size) + ' → ~' + fmt(Math.round(b64.length * 0.75));
+          sendBase64(file.name, 'image/jpeg', b64);
+        };
+        im.onerror = function () { readRaw(file); };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    } else {
+      readRaw(file);
+    }
+  }
+
+  function readRaw(file) {
+    var r = new FileReader();
+    r.onload = function (ev) {
+      var res = ev.target.result || '';
+      var comma = res.indexOf(',');
+      if (comma === -1) { showErr('Dosya okunamadı.'); return; }
+      var mime = file.type || 'application/octet-stream';
+      var b64 = res.substring(comma + 1);
+      sendBase64(file.name, mime, b64);
+    };
+    r.onerror = function () { showErr('Dosya okunamadı.'); };
+    r.readAsDataURL(file);
+  }
+
+  function onCodeChange() {
     var clean = (codeInput.value || '').replace(/\D/g, '').slice(0, 6);
     codeInput.value = clean;
-    pickBtn.disabled = clean.length !== 6;
+    if (clean.length === 6) connectForCode(clean);
+    else { disconnect(); activeCode = ''; pickBtn.disabled = true; setConn('6 haneli kodu girin', ''); }
   }
 
-  $('ch-tmp').addEventListener('click', function () {
-    channel = 'tmp';
-    $('ch-tmp').className = 'ch-btn active';
-    $('ch-ntfy').className = 'ch-btn';
-  }, false);
-  $('ch-ntfy').addEventListener('click', function () {
-    channel = 'ntfy';
-    $('ch-ntfy').className = 'ch-btn active';
-    $('ch-tmp').className = 'ch-btn';
-  }, false);
-
-  codeInput.addEventListener('input', updateBtn, false);
+  codeInput.addEventListener('input', onCodeChange, false);
   pickBtn.addEventListener('click', function () { fileInput.click(); }, false);
   fileInput.addEventListener('change', function () {
     var f = this.files && this.files[0];
-    var code = (codeInput.value || '').replace(/\D/g, '');
-    if (!f || code.length !== 6) return;
-    $('progCard').className = 'card';
-    $('errBox').style.display = 'none';
-    $('fName').textContent = f.name;
-    $('fSize').textContent = fmt(f.size);
-    if (channel === 'tmp') sendViaTmpfiles(code, f, true);
-    else sendViaNtfyDirect(code, f, true);
+    if (!f || !connected) return;
+    prepareAndSend(f);
   }, false);
 
-  /* URL ?kod=XXXXXX okuma (ES5 uyumlu) */
   var m = window.location.search.match(/[?&]kod=(\d{6})/);
   if (m && m[1]) codeInput.value = m[1];
-  updateBtn();
+  onCodeChange();
 })();
 </script>
 </body>
