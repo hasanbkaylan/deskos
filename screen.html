@@ -342,7 +342,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       </div>
       <div id="media-url-box">
         <div class="row" style="margin-bottom:0">
-          <input id="media-url-inp" class="inp" type="text" placeholder="Resim veya PDF bağlantısı (https://...)">
+          <input id="media-url-inp" class="inp" type="text" placeholder="Kısa kod (u:..., t:..., g:...) veya link (https://...)">
           <button class="btn btn-accent btn-sm" id="btn-load-url" type="button" style="margin:0">Aç</button>
         </div>
       </div>
@@ -1485,9 +1485,34 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('btn-toggle-url').addEventListener('click', function () {
     var b = $('media-url-box'); b.style.display = (b.style.display === 'block') ? 'none' : 'block';
   }, false);
+  function resolveShortCode(raw) {
+    var s = (raw || '').replace(/^\s+|\s+$/g, '');
+    if (!s) return { url: '', label: '', kind: 'image' };
+    if (/^u:/i.test(s)) {
+      var uid = s.substring(2).replace(/^\/+/, '');
+      var uurl = 'https://n.uguu.se/' + uid;
+      return { url: uurl, label: uid, kind: guessKind('', uid, uurl) };
+    }
+    if (/^t:/i.test(s)) {
+      var tid = s.substring(2).replace(/^\/+/, '');
+      var turl = 'https://tmpfiles.org/dl/' + tid;
+      return { url: turl, label: tid, kind: guessKind('', tid, turl) };
+    }
+    if (/^g:/i.test(s)) {
+      var gid = s.substring(2).replace(/^\/+/, '');
+      return { url: 'https://gofile.io/d/' + gid, label: 'Gofile ' + gid, kind: 'pdf' };
+    }
+    if (/tmpfiles\.org\/(?!dl\/)/i.test(s)) {
+      s = s.replace('tmpfiles.org/', 'tmpfiles.org/dl/').replace(/^http:/, 'https:');
+    }
+    return { url: s, label: 'Bağlantı', kind: guessKind('', s, s) };
+  }
   $('btn-load-url').addEventListener('click', function () {
-    var u = ($('media-url-inp').value || '').replace(/^\s+|\s+$/g, ''); if (!u) return;
-    addMedia(u, guessKind('', u, u), 'Bağlantı'); $('media-url-box').style.display = 'none';
+    var r = resolveShortCode($('media-url-inp').value);
+    if (!r.url) return;
+    addMedia(r.url, r.kind, r.label);
+    $('media-url-box').style.display = 'none';
+    $('media-url-inp').value = '';
   }, false);
   $('btn-zoom-in').addEventListener('click', function () { mediaZoom = Math.min(3.5, mediaZoom + 0.25); applyMediaTransform(); }, false);
   $('btn-zoom-out').addEventListener('click', function () { mediaZoom = Math.max(0.5, mediaZoom - 0.25); applyMediaTransform(); }, false);
