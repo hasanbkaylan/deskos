@@ -248,7 +248,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 .msg-ok{color:#66e0a3;font-size:11px;margin-top:4px}
 
 /* ===== dock (iOS 9 Safari'de milimetrik ortalı) ===== */
-#dock{position:fixed;bottom:10px;left:0;right:0;margin:0 auto;width:302px;z-index:950;height:60px;padding:6px 10px;
+#dock{position:fixed;bottom:10px;left:0;right:0;margin:0 auto;width:358px;z-index:950;height:60px;padding:6px 10px;
   background:#14141f;border:1px solid rgba(255,255,255,.20);border-radius:18px;
   white-space:nowrap;text-align:center;font-size:0;line-height:0;overflow:hidden}
 .dock-item{display:inline-block;vertical-align:top;position:relative;
@@ -383,6 +383,43 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #mm-artist{font-size:11px;color:#9aa6c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 #mm-eq{font-size:9px;letter-spacing:1.2px;color:#66e0a3;font-weight:700;margin-bottom:1px;text-transform:uppercase}
 
+
+/* ===== BİLDİRİM MERKEZİ (NOTIFYHOOK + CLOUDFLARE WORKER) ===== */
+#notif-badge{display:none;position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;
+  padding:0 4px;border-radius:9px;background:#ff4d55;color:#fff;font-size:10px;font-weight:700;
+  line-height:16px;text-align:center;border:1px solid #0b0d16}
+#notif-badge.show{display:block}
+#mb-notif{display:none;margin-right:10px;padding:1px 8px;border-radius:10px;
+  background:rgba(255,77,85,.22);border:1px solid rgba(255,77,85,.55);
+  color:#ffb3b6;font-size:11px;font-weight:700;cursor:pointer}
+#mb-notif.show{display:inline-block}
+#notif-toast{position:fixed;top:44px;right:14px;z-index:1100;width:292px;max-width:86%;
+  padding:10px 12px;border-radius:12px;background:rgba(16,18,28,.95);
+  border:1px solid rgba(108,196,255,.55);
+  -webkit-box-shadow:0 14px 36px rgba(0,0,0,.62);box-shadow:0 14px 36px rgba(0,0,0,.62);
+  opacity:0;pointer-events:none;cursor:pointer;
+  -webkit-transform:translate3d(24px,-10px,0);transform:translate3d(24px,-10px,0);
+  -webkit-transition:-webkit-transform .34s cubic-bezier(.16,.9,.28,1),opacity .28s ease;
+  transition:transform .34s cubic-bezier(.16,.9,.28,1),opacity .28s ease}
+#notif-toast.show{opacity:1;pointer-events:auto;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+#nt-app{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#6cc4ff}
+#nt-title{font-size:13px;font-weight:700;color:#fff;margin-top:2px}
+#nt-text{font-size:12px;color:#cfd6ea;margin-top:2px;line-height:1.35;max-height:52px;overflow:hidden}
+#win-notif .w-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.notif-cfg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px;margin-bottom:8px}
+.notif-item{padding:8px 10px;margin-bottom:6px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  border-left:3px solid #6cc4ff}
+.notif-item.wa{border-left-color:#66e0a3}
+.notif-item.ig{border-left-color:#ff6b72}
+.notif-item.dc{border-left-color:#a78bfa}
+.notif-top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  font-size:10px;color:#9aa4c4;margin-bottom:2px}
+.notif-top b{color:#e2e8f0;font-size:11px}
+.notif-title{font-size:12px;font-weight:700;color:#fff}
+.notif-text{font-size:12px;color:#c9d1e8;margin-top:2px;line-height:1.35;word-wrap:break-word}
+.notif-acts{margin-top:5px}
+
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
   #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
@@ -409,6 +446,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     <span id="mb-active">Müzik</span>
   </div>
   <div id="mb-right">
+    <span id="mb-notif" title="Bildirimleri aç">● 0</span>
     <span id="mb-timer" title="Tam ekran Pomodoro">25:00</span>
     <span id="mb-code"></span>
     <span id="mb-date"></span>
@@ -586,6 +624,34 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     </div>
   </div>
 
+  <!-- 4.5) BİLDİRİM MERKEZİ PENCERESİ -->
+  <div class="win hidden" id="win-notif" data-title="Bildirimler">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" title="Kapat" aria-label="Kapat">&times;</button>
+        <button class="w-btn w-min" type="button" title="Küçült" aria-label="Küçült">&minus;</button>
+        <button class="w-btn w-max" type="button" title="Büyüt" aria-label="Büyüt">+</button>
+      </div>
+      <div class="w-title">Bildirim Merkezi</div>
+    </div>
+    <div class="w-body">
+      <div class="notif-cfg">
+        <label class="label" style="margin-top:0">Cloudflare Worker URL</label>
+        <input id="nf-url" class="inp" type="text" placeholder="https://senin-worker.workers.dev">
+        <label class="label">API Key</label>
+        <input id="nf-key" class="inp" type="password" placeholder="API_KEY şifren">
+        <div style="margin-top:6px">
+          <button class="btn btn-accent btn-sm" id="btn-nf-save" type="button">Kaydet &amp; Bağlan</button>
+          <button class="btn btn-sm" id="btn-nf-refresh" type="button">Yenile</button>
+          <button class="btn btn-sm" id="btn-nf-mute" type="button">Odakta Sessiz: Açık</button>
+          <button class="btn btn-sm" id="btn-nf-clear" type="button">Temizle</button>
+        </div>
+        <div id="nf-status" class="hint" style="margin-top:5px">Worker URL &amp; API Key girince bildirimler 5 sn'de bir kontrol edilir (telefondaki kumanda.html'den de gönderebilirsin).</div>
+      </div>
+      <div id="nf-list"></div>
+    </div>
+  </div>
+
   <!-- 5) AYARLAR PENCERESİ -->
   <div class="win hidden" id="win-settings" data-title="Ayarlar">
     <div class="w-head">
@@ -682,12 +748,13 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   </button><button class="dock-item" id="dock-timer" type="button" title="Sayaç" aria-label="Sayaç">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#66e0a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
     <i class="dock-dot"></i>
-  </button><button class="dock-item" id="dock-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+  </button><button class="dock-item" id="dock-notif" type="button" title="Bildirimler" aria-label="Bildirimler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9f43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notif-badge">0</span><i class="dock-dot"></i></button><button class="dock-item" id="dock-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8c8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     <i class="dock-dot"></i>
   </button>
 </div>
 
+<div id="notif-toast"><div id="nt-app">BİLDİRİM</div><div id="nt-title"></div><div id="nt-text"></div></div>
 <div id="pomo-fs">
   <div id="pf-aura"></div>
   <button class="btn btn-sm" id="pf-close" type="button">Çıkış &times;</button>
@@ -771,6 +838,11 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var musicHidden = winEl('music').className.indexOf('hidden') > -1;
     var shouldShow = MINI_MUSIC && musicHidden && lastMmTitle && lastMmTitle !== '-';
     if (shouldShow) {
+      var mma = $('mm-art');
+      if (mma) {
+        var curBg = lastMmArt || (artL && artL[cur] ? artL[cur].style.backgroundImage : '');
+        if (curBg && mma.style.backgroundImage !== curBg) mma.style.backgroundImage = curBg;
+      }
       if (el.className.indexOf('show') === -1) el.className = 'show';
     } else {
       el.className = '';
@@ -805,7 +877,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
   /* ===== pencere yöneticisi ===== */
   var zTop = 20;
-  var winIds = ['music', 'media', 'notes', 'timer', 'settings'];
+  var winIds = ['music', 'media', 'notes', 'timer', 'notif', 'settings'];
   var desktop = $('desktop');
   function winEl(name) { return $('win-' + name); }
   function dockEl(name) { return $('dock-' + name); }
@@ -893,6 +965,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     if (target.className.indexOf('focused') === -1) target.className += ' focused';
     target.style.zIndex = '' + zTop;
     $('mb-active').textContent = target.getAttribute('data-title') || '';
+    if (name === 'notif' && typeof window.__deskosClearUnread === 'function') window.__deskosClearUnread();
     if (wasHidden || fromDock) {
       var dl = getDockDelta(name);
       target.className += ' no-anim';
@@ -1456,8 +1529,18 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   function swapLayers(url, pal, useImg) {
     var o = cur, n = 1 - cur; cur = n;
     var art = artL[n], bg = bgL[n], bgi = bg.getElementsByTagName('div')[0];
-    if (url) { art.style.backgroundImage = 'url("' + url + '")'; noteEl.style.opacity = '0'; }
-    else { art.style.backgroundImage = 'linear-gradient(135deg,' + hslStr(pal.a, 1) + ',' + hslStr(pal.b, 1) + ')'; noteEl.style.opacity = '1'; }
+    if (url) {
+      art.style.backgroundImage = 'url("' + url + '")';
+      noteEl.style.opacity = '0';
+      lastMmArt = 'url("' + url + '")';
+      if ($('mm-art')) $('mm-art').style.backgroundImage = lastMmArt;
+    } else {
+      var grad = 'linear-gradient(135deg,' + hslStr(pal.a, 1) + ',' + hslStr(pal.b, 1) + ')';
+      art.style.backgroundImage = grad;
+      noteEl.style.opacity = '1';
+      lastMmArt = grad;
+      if ($('mm-art')) $('mm-art').style.backgroundImage = grad;
+    }
     bg.style.backgroundColor = hslStr([pal.a[0], pal.a[1] * 0.65, 0.1], 1);
     bg.style.backgroundImage =
       'radial-gradient(circle at 18% 12%,' + hslStr(pal.a, 1) + ' 0%,' + hslStr(pal.a, 0) + ' 68%),' +
@@ -1555,7 +1638,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   function queueThumb(artist, name, ck) {
     if (coverCache[ck] || thumbInflight[ck]) return;
     var now = new Date().getTime();
-    if (coverFailAt[ck] && now - coverFailAt[ck] < 60000) return;
+    if (coverFailAt[ck] && now - coverFailAt[ck] < 12000) return;
     thumbInflight[ck] = true;
     thumbQueue.push({ artist: artist, name: name, ck: ck });
     processThumbQueue();
@@ -1878,6 +1961,11 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }
     if (msg.type === 'cmd_study_del' && typeof window.__deskosDelStudy === 'function') {
       window.__deskosDelStudy(msg.id);
+      return;
+    }
+    if (msg.type === 'cmd_notif_cfg' && typeof window.__deskosSetNotifCfg === 'function') {
+      window.__deskosSetNotifCfg(msg.url || '', msg.key || '', msg.quiet);
+      pulseAmbilight('108,196,255', 1000);
       return;
     }
     if (msg.type === 'cmd_settings') {
@@ -2621,6 +2709,171 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }
     highlightTz();
   })();
+
+  /* ===== BİLDİRİM MERKEZİ (CLOUDFLARE WORKER + NOTIFYHOOK) ===== */
+  var NF_URL = lsGet('deskos_nf_url', '');
+  var NF_KEY = lsGet('deskos_nf_key', '');
+  var NF_QUIET = lsGet('deskos_nf_quiet', '1') !== '0';
+  var nfItems = [], nfSeen = {}, nfUnread = 0, nfTimer = null, nfToastTm = null, nfFirstLoad = true;
+  $('nf-url').value = NF_URL;
+  $('nf-key').value = NF_KEY;
+
+  function nfUpdateMuteBtn() {
+    $('btn-nf-mute').textContent = 'Odakta Sessiz: ' + (NF_QUIET ? 'Açık' : 'Kapalı');
+  }
+  function nfUpdateBadge() {
+    var b = $('notif-badge'), p = $('mb-notif');
+    if (nfUnread > 0) {
+      var lbl = nfUnread > 99 ? '99+' : ('' + nfUnread);
+      b.textContent = lbl; b.className = 'show';
+      p.textContent = '● ' + lbl; p.className = 'show';
+    } else {
+      b.className = '';
+      p.className = '';
+    }
+  }
+  window.__deskosClearUnread = function () { nfUnread = 0; nfUpdateBadge(); };
+
+  function nfAppColor(app) {
+    var a = (app || '').toLowerCase();
+    if (a.indexOf('whatsapp') > -1) return { cls: 'wa', rgb: '102,224,163' };
+    if (a.indexOf('instagram') > -1 || a.indexOf('youtube') > -1) return { cls: 'ig', rgb: '255,107,114' };
+    if (a.indexOf('discord') > -1 || a.indexOf('slack') > -1) return { cls: 'dc', rgb: '167,139,250' };
+    return { cls: '', rgb: '108,196,255' };
+  }
+  function nfShowToast(it) {
+    var c = nfAppColor(it.app);
+    pulseAmbilight(c.rgb, 1800);
+    var t = $('notif-toast');
+    $('nt-app').textContent = it.app || 'BİLDİRİM';
+    $('nt-title').textContent = it.title || '';
+    $('nt-text').textContent = it.text || '';
+    t.style.borderColor = 'rgba(' + c.rgb + ',.75)';
+    if (nfToastTm) clearTimeout(nfToastTm);
+    t.className = 'show';
+    nfToastTm = setTimeout(function () { t.className = ''; nfToastTm = null; }, 4500);
+  }
+  $('notif-toast').addEventListener('click', function () {
+    this.className = '';
+    focusWin('notif', true);
+  }, false);
+  $('mb-notif').addEventListener('click', function () { focusWin('notif', true); }, false);
+
+  function nfFmtTime(ts) {
+    if (!ts) return '';
+    var d = new Date(ts + TZ_OFFSET_H * 3600000);
+    return two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+  function renderNotifs() {
+    var box = $('nf-list');
+    if (!nfItems.length) {
+      box.innerHTML = '<div class="hint" style="text-align:center;padding:18px 8px">Henüz bildirim yok.</div>';
+      return;
+    }
+    var h = '', i, it, c;
+    for (i = 0; i < nfItems.length; i++) {
+      it = nfItems[i];
+      c = nfAppColor(it.app);
+      h += '<div class="notif-item ' + c.cls + '">'
+         + '<div class="notif-top"><b>' + escHtml(it.app || 'Bildirim') + '</b><span>' + escHtml(nfFmtTime(it.ts)) + '</span></div>'
+         + (it.title ? '<div class="notif-title">' + escHtml(it.title) + '</div>' : '')
+         + (it.text ? '<div class="notif-text">' + escHtml(it.text) + '</div>' : '')
+         + '<div class="notif-acts"><button class="btn btn-sm" data-nf-note="' + i + '" type="button">+ Notlara Ekle</button></div>'
+         + '</div>';
+    }
+    box.innerHTML = h;
+    var btns = box.getElementsByTagName('button');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var idx = parseInt(this.getAttribute('data-nf-note'), 10);
+        var rec = nfItems[idx];
+        if (!rec) return;
+        var line = '[' + (rec.app || 'Bildirim') + '] ' + (rec.title ? rec.title + ': ' : '') + (rec.text || '');
+        var na = $('notes-area');
+        na.value = (na.value ? na.value + '\n' : '') + line;
+        lsSet('deskos_notes', na.value);
+        $('notes-saved').textContent = 'Bildirimden eklendi';
+        focusWin('notes', true);
+        pulseAmbilight('255,209,102', 1100);
+      }, false);
+    }
+  }
+  function nfBaseUrl() {
+    var u = (NF_URL || '').replace(/^\s+|\s+$/g, '');
+    while (u.length && u.charAt(u.length - 1) === '/') u = u.substring(0, u.length - 1);
+    return u;
+  }
+  function pollNotifs() {
+    var base = nfBaseUrl();
+    if (!base || !NF_KEY) return;
+    var url = base + '/list?key=' + encodeURIComponent(NF_KEY);
+    xhrGet(url, function (raw) {
+      var data;
+      try { data = JSON.parse(raw); } catch (e) { $('nf-status').textContent = 'Yanıt okunamadı.'; return; }
+      if (!data || !data.ok) { $('nf-status').textContent = 'Yetki / API Key hatası.'; return; }
+      var arr = data.items || [];
+      $('nf-status').textContent = 'Bağlı ✓ · ' + arr.length + ' bildirim (5 sn\'de bir)';
+      var newOnes = [], i, it;
+      for (i = 0; i < arr.length; i++) {
+        it = arr[i];
+        if (!nfSeen[it.id]) {
+          nfSeen[it.id] = true;
+          if (!nfFirstLoad) newOnes.push(it);
+        }
+      }
+      nfItems = arr;
+      renderNotifs();
+      if (!nfFirstLoad && newOnes.length) {
+        var notifOpen = winEl('notif').className.indexOf('hidden') === -1;
+        if (!notifOpen) { nfUnread += newOnes.length; nfUpdateBadge(); }
+        var inFocus = NF_QUIET && tRunning && tLabel !== 'MOLA';
+        if (!inFocus) nfShowToast(newOnes[0]);
+      }
+      nfFirstLoad = false;
+    }, function () {
+      $('nf-status').textContent = 'Worker bağlantı hatası.';
+    });
+  }
+  function restartNotifLoop() {
+    if (nfTimer) { clearInterval(nfTimer); nfTimer = null; }
+    if (nfBaseUrl() && NF_KEY) {
+      nfFirstLoad = true;
+      pollNotifs();
+      nfTimer = setInterval(pollNotifs, 5000);
+    }
+  }
+  window.__deskosSetNotifCfg = function (url, key, quiet) {
+    if (url !== undefined && url !== '') { NF_URL = url; lsSet('deskos_nf_url', NF_URL); $('nf-url').value = NF_URL; }
+    if (key !== undefined && key !== '') { NF_KEY = key; lsSet('deskos_nf_key', NF_KEY); $('nf-key').value = NF_KEY; }
+    if (typeof quiet === 'boolean') { NF_QUIET = quiet; lsSet('deskos_nf_quiet', NF_QUIET ? '1' : '0'); nfUpdateMuteBtn(); }
+    restartNotifLoop();
+  };
+  $('btn-nf-save').addEventListener('click', function () {
+    NF_URL = ($('nf-url').value || '').replace(/^\s+|\s+$/g, '');
+    NF_KEY = ($('nf-key').value || '').replace(/^\s+|\s+$/g, '');
+    lsSet('deskos_nf_url', NF_URL); lsSet('deskos_nf_key', NF_KEY);
+    $('nf-status').textContent = 'Kaydedildi, bağlanıyor…';
+    restartNotifLoop();
+  }, false);
+  $('btn-nf-refresh').addEventListener('click', pollNotifs, false);
+  $('btn-nf-mute').addEventListener('click', function () {
+    NF_QUIET = !NF_QUIET; lsSet('deskos_nf_quiet', NF_QUIET ? '1' : '0'); nfUpdateMuteBtn();
+  }, false);
+  $('btn-nf-clear').addEventListener('click', function () {
+    var base = nfBaseUrl();
+    if (!base || !NF_KEY) return;
+    try {
+      var x = new XMLHttpRequest();
+      x.open('POST', base + '/clear?key=' + encodeURIComponent(NF_KEY), true);
+      x.onreadystatechange = function () {
+        if (x.readyState === 4) { nfItems = []; nfUnread = 0; nfUpdateBadge(); renderNotifs(); }
+      };
+      x.send('');
+    } catch (e) {}
+  }, false);
+  nfUpdateMuteBtn();
+  renderNotifs();
+  restartNotifLoop();
 
   /* ===== başlat ===== */
   if (!pairCode || pairCode.length !== 6) pairCode = genCode();

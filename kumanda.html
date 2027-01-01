@@ -193,6 +193,7 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
       <button class="btn btn-sm" data-win="media" type="button">Medya</button>
       <button class="btn btn-sm" data-win="notes" type="button">Notlar</button>
       <button class="btn btn-sm" data-win="timer" type="button">Sayaç</button>
+      <button class="btn btn-sm" data-win="notif" type="button">Bildirimler</button>
       <button class="btn btn-sm" data-win="settings" type="button">Ayarlar</button>
     </div>
     <div class="row">
@@ -228,6 +229,15 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
       <input id="sono-user" class="inp" type="text" placeholder="hasanbkaylan">
       <button id="btn-sono-save" class="btn btn-accent btn-sm" type="button" style="flex:none">Kaydet</button>
     </div>
+  </div>
+  <div class="card">
+    <h3>Bildirim Worker Ayarı (iPad'e Gönder)</h3>
+    <input id="nf-url-inp" class="inp" type="text" placeholder="https://senin-worker.workers.dev" style="margin-bottom:6px">
+    <input id="nf-key-inp" class="inp" type="password" placeholder="API_KEY şifren">
+    <div class="row">
+      <button class="btn btn-accent" id="btn-send-nf" type="button">iPad'e Kaydet &amp; Bağla</button>
+    </div>
+    <div class="hint">Uzun Worker adresini iPad klavyesinde yazmak yerine buradan tek tıkla gönderebilirsin.</div>
   </div>
 </div>
 
@@ -560,6 +570,15 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
     if (u) mqttSend({ type: 'cmd_settings', user: u });
   });
 
+  $('btn-send-nf').addEventListener('click', function () {
+    var u = ($('nf-url-inp').value || '').trim();
+    var p = ($('nf-key-inp').value || '').trim();
+    if (!u || !p) { toast('URL ve API Key gir'); return; }
+    mqttSend({ type: 'cmd_notif_cfg', url: u, key: p });
+    lsSet('deskos_nf_url_last', u);
+    toast('Worker ayarı iPad\'e gönderildi');
+  });
+  $('nf-url-inp').value = lsGet('deskos_nf_url_last', '');
   $('btn-new-subj').addEventListener('click', function () {
     var nm = ($('new-subj-inp').value || '').trim();
     if (!nm) return;
