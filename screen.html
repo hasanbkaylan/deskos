@@ -419,6 +419,10 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 .notif-title{font-size:12px;font-weight:700;color:#fff}
 .notif-text{font-size:12px;color:#c9d1e8;margin-top:2px;line-height:1.35;word-wrap:break-word}
 .notif-acts{margin-top:5px}
+.notif-item{position:relative;-webkit-transition:-webkit-transform .22s ease,opacity .22s ease;transition:transform .22s ease,opacity .22s ease;touch-action:pan-y}
+.notif-item.swiping{-webkit-transition:none;transition:none}
+.notif-del-btn{background:none;border:0;color:#ff8a80;font-size:15px;line-height:1;padding:0 3px;cursor:pointer;margin-left:6px}
+
 
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
@@ -644,9 +648,10 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
           <button class="btn btn-accent btn-sm" id="btn-nf-save" type="button">Kaydet &amp; Bağlan</button>
           <button class="btn btn-sm" id="btn-nf-refresh" type="button">Yenile</button>
           <button class="btn btn-sm" id="btn-nf-mute" type="button">Odakta Sessiz: Açık</button>
+          <button class="btn btn-sm" id="btn-nf-badge" type="button">Rozet: Açık</button>
           <button class="btn btn-sm" id="btn-nf-clear" type="button">Temizle</button>
         </div>
-        <div id="nf-status" class="hint" style="margin-top:5px">Worker URL &amp; API Key girince bildirimler 5 sn'de bir kontrol edilir (telefondaki kumanda.html'den de gönderebilirsin).</div>
+        <div id="nf-status" class="hint" style="margin-top:5px">Worker URL &amp; API Key girince bildirimler 1.5 sn'de bir anlık kontrol edilir (telefondaki kumanda.html'den de gönderebilirsin).</div>
       </div>
       <div id="nf-list"></div>
     </div>
@@ -2710,20 +2715,25 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     highlightTz();
   })();
 
-  /* ===== BİLDİRİM MERKEZİ (CLOUDFLARE WORKER + NOTIFYHOOK) ===== */
+  /* ===== BİLDİRİM MERKEZİ (CLOUDFLARE WORKER + ANLIK WEBSOCKET) ===== */
   var NF_URL = lsGet('deskos_nf_url', '');
   var NF_KEY = lsGet('deskos_nf_key', '');
   var NF_QUIET = lsGet('deskos_nf_quiet', '1') !== '0';
-  var nfItems = [], nfSeen = {}, nfUnread = 0, nfTimer = null, nfToastTm = null, nfFirstLoad = true;
+  var NF_BADGE = lsGet('deskos_nf_badge', '1') !== '0';
+  var nfItems = [], nfSeen = {}, nfDeleted = {}, nfUnread = 0, nfTimer = null, nfToastTm = null, nfFirstLoad = true, nfBusy = false;
+  var nfWs = null, nfWsOk = false, nfWsReconn = null, nfTopic = '';
   $('nf-url').value = NF_URL;
   $('nf-key').value = NF_KEY;
 
   function nfUpdateMuteBtn() {
     $('btn-nf-mute').textContent = 'Odakta Sessiz: ' + (NF_QUIET ? 'Açık' : 'Kapalı');
   }
+  function nfUpdateBadgeBtn() {
+    $('btn-nf-badge').textContent = 'Rozet: ' + (NF_BADGE ? 'Açık' : 'Kapalı');
+  }
   function nfUpdateBadge() {
     var b = $('notif-badge'), p = $('mb-notif');
-    if (nfUnread > 0) {
+    if (NF_BADGE && nfUnread > 0) {
       var lbl = nfUnread > 99 ? '99+' : ('' + nfUnread);
       b.textContent = lbl; b.className = 'show';
       p.textContent = '● ' + lbl; p.className = 'show';
@@ -2764,6 +2774,75 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var d = new Date(ts + TZ_OFFSET_H * 3600000);
     return two(d.getHours()) + ':' + two(d.getMinutes());
   }
+  function nfBaseUrl() {
+    var u = (NF_URL || '').replace(/^\s+|\s+$/g, '');
+    while (u.length && u.charAt(u.length - 1) === '/') u = u.substring(0, u.length - 1);
+    return u;
+  }
+  function deleteNotifById(id, el) {
+    if (!id) return;
+    nfDeleted[id] = true;
+    if (el) {
+      el.style.opacity = '0';
+      el.style.webkitTransform = 'translate3d(260px,0,0)';
+      el.style.transform = 'translate3d(260px,0,0)';
+    }
+    var out = [], i;
+    for (i = 0; i < nfItems.length; i++) {
+      if (nfItems[i].id !== id) out.push(nfItems[i]);
+    }
+    nfItems = out;
+    setTimeout(function () { renderNotifs(); }, 200);
+    var base = nfBaseUrl();
+    if (base && NF_KEY) {
+      try {
+        var x = new XMLHttpRequest();
+        x.open('POST', base + '/del?key=' + encodeURIComponent(NF_KEY) + '&id=' + encodeURIComponent(id), true);
+        x.send('');
+      } catch (e) {}
+    }
+  }
+  function bindSwipeDelete(el, id) {
+    var sx = 0, sy = 0, dx = 0, swiping = false, locked = false;
+    el.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      dx = 0; swiping = false; locked = false;
+    }, false);
+    el.addEventListener('touchmove', function (e) {
+      if (e.touches.length !== 1 || locked) return;
+      var mx = e.touches[0].clientX - sx;
+      var my = e.touches[0].clientY - sy;
+      if (!swiping) {
+        if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { locked = true; return; }
+        if (Math.abs(mx) > 8) { swiping = true; if (el.className.indexOf('swiping') === -1) el.className += ' swiping'; }
+      }
+      if (swiping) {
+        e.preventDefault();
+        dx = mx;
+        el.style.webkitTransform = 'translate3d(' + dx + 'px,0,0)';
+        el.style.transform = 'translate3d(' + dx + 'px,0,0)';
+        el.style.opacity = '' + Math.max(0.2, 1 - Math.abs(dx) / 180);
+      }
+    }, false);
+    function finishSwipe() {
+      el.className = el.className.replace(/\s*swiping/g, '');
+      if (swiping && Math.abs(dx) > 72) {
+        el.style.opacity = '0';
+        var dir = dx < 0 ? -280 : 280;
+        el.style.webkitTransform = 'translate3d(' + dir + 'px,0,0)';
+        el.style.transform = 'translate3d(' + dir + 'px,0,0)';
+        deleteNotifById(id, null);
+      } else {
+        el.style.opacity = '1';
+        el.style.webkitTransform = 'translate3d(0,0,0)';
+        el.style.transform = 'translate3d(0,0,0)';
+      }
+      swiping = false;
+    }
+    el.addEventListener('touchend', finishSwipe, false);
+    el.addEventListener('touchcancel', finishSwipe, false);
+  }
   function renderNotifs() {
     var box = $('nf-list');
     if (!nfItems.length) {
@@ -2774,48 +2853,101 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     for (i = 0; i < nfItems.length; i++) {
       it = nfItems[i];
       c = nfAppColor(it.app);
-      h += '<div class="notif-item ' + c.cls + '">'
-         + '<div class="notif-top"><b>' + escHtml(it.app || 'Bildirim') + '</b><span>' + escHtml(nfFmtTime(it.ts)) + '</span></div>'
+      h += '<div class="notif-item ' + c.cls + '" data-nf-idx="' + i + '" data-nf-id="' + escHtml(it.id) + '">'
+         + '<div class="notif-top"><b>' + escHtml(it.app || 'Bildirim') + '</b>'
+         + '<span>' + escHtml(nfFmtTime(it.ts)) + '<button class="notif-del-btn" data-nf-del="' + escHtml(it.id) + '" type="button" title="Sil">&times;</button></span></div>'
          + (it.title ? '<div class="notif-title">' + escHtml(it.title) + '</div>' : '')
          + (it.text ? '<div class="notif-text">' + escHtml(it.text) + '</div>' : '')
          + '<div class="notif-acts"><button class="btn btn-sm" data-nf-note="' + i + '" type="button">+ Notlara Ekle</button></div>'
          + '</div>';
     }
     box.innerHTML = h;
+    var cards = box.getElementsByTagName('div');
+    for (i = 0; i < cards.length; i++) {
+      if (cards[i].className && cards[i].className.indexOf('notif-item') > -1) {
+        bindSwipeDelete(cards[i], cards[i].getAttribute('data-nf-id'));
+      }
+    }
     var btns = box.getElementsByTagName('button');
     for (i = 0; i < btns.length; i++) {
-      btns[i].addEventListener('click', function () {
-        var idx = parseInt(this.getAttribute('data-nf-note'), 10);
-        var rec = nfItems[idx];
-        if (!rec) return;
-        var line = '[' + (rec.app || 'Bildirim') + '] ' + (rec.title ? rec.title + ': ' : '') + (rec.text || '');
-        var na = $('notes-area');
-        na.value = (na.value ? na.value + '\n' : '') + line;
-        lsSet('deskos_notes', na.value);
-        $('notes-saved').textContent = 'Bildirimden eklendi';
-        focusWin('notes', true);
-        pulseAmbilight('255,209,102', 1100);
-      }, false);
+      if (btns[i].getAttribute('data-nf-del')) {
+        btns[i].addEventListener('click', function () {
+          var did = this.getAttribute('data-nf-del');
+          deleteNotifById(did, this.parentNode.parentNode.parentNode);
+        }, false);
+      } else if (btns[i].getAttribute('data-nf-note') !== null) {
+        btns[i].addEventListener('click', function () {
+          var idx = parseInt(this.getAttribute('data-nf-note'), 10);
+          var rec = nfItems[idx];
+          if (!rec) return;
+          var line = '[' + (rec.app || 'Bildirim') + '] ' + (rec.title ? rec.title + ': ' : '') + (rec.text || '');
+          var na = $('notes-area');
+          na.value = (na.value ? na.value + '\n' : '') + line;
+          lsSet('deskos_notes', na.value);
+          $('notes-saved').textContent = 'Bildirimden eklendi';
+          focusWin('notes', true);
+          pulseAmbilight('255,209,102', 1100);
+        }, false);
+      }
     }
   }
-  function nfBaseUrl() {
-    var u = (NF_URL || '').replace(/^\s+|\s+$/g, '');
-    while (u.length && u.charAt(u.length - 1) === '/') u = u.substring(0, u.length - 1);
-    return u;
+  function closeNotifWs() {
+    if (nfWsReconn) { clearTimeout(nfWsReconn); nfWsReconn = null; }
+    if (nfWs) { try { nfWs.close(); } catch (e) {} nfWs = null; }
+    nfWsOk = false;
+  }
+  function connectPingWs(topic) {
+    if (!topic || typeof window.WebSocket === 'undefined') return;
+    if (nfWs && nfWsOk && nfTopic === topic) return;
+    closeNotifWs();
+    nfTopic = topic;
+    try {
+      var ws = new window.WebSocket('wss://ntfy.sh/' + encodeURIComponent(topic) + '/ws');
+      nfWs = ws;
+      ws.onopen = function () {
+        if (nfWs !== ws) return;
+        nfWsOk = true;
+        $('nf-status').textContent = 'Anlık WS ✓ · ' + nfItems.length + ' bildirim';
+      };
+      ws.onmessage = function (ev) {
+        if (!ev || !ev.data) return;
+        var m;
+        try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m && m.event === 'message') {
+          pollNotifs();
+        }
+      };
+      ws.onclose = function () {
+        if (nfWs !== ws) return;
+        nfWsOk = false;
+        if (nfTopic && nfBaseUrl() && NF_KEY) {
+          nfWsReconn = setTimeout(function () { connectPingWs(nfTopic); }, 3000);
+        }
+      };
+      ws.onerror = function () { nfWsOk = false; };
+    } catch (e) {
+      nfWsOk = false;
+    }
   }
   function pollNotifs() {
     var base = nfBaseUrl();
-    if (!base || !NF_KEY) return;
-    var url = base + '/list?key=' + encodeURIComponent(NF_KEY);
+    if (!base || !NF_KEY || nfBusy) return;
+    nfBusy = true;
+    var url = base + '/list?key=' + encodeURIComponent(NF_KEY) + '&_=' + (new Date().getTime());
     xhrGet(url, function (raw) {
+      nfBusy = false;
       var data = raw;
       if (typeof raw === 'string') {
         try { data = JSON.parse(raw); } catch (e) { $('nf-status').textContent = 'Yanıt okunamadı.'; return; }
       }
       if (!data || !data.ok) { $('nf-status').textContent = 'Yetki / API Key hatası.'; return; }
-      var arr = data.items || [];
-      $('nf-status').textContent = 'Bağlı ✓ · ' + arr.length + ' bildirim (5 sn\'de bir)';
-      var newOnes = [], i, it;
+      if (data.topic && (!nfWsOk || nfTopic !== data.topic)) connectPingWs(data.topic);
+      var rawArr = data.items || [], arr = [], i, it;
+      for (i = 0; i < rawArr.length; i++) {
+        if (!nfDeleted[rawArr[i].id]) arr.push(rawArr[i]);
+      }
+      $('nf-status').textContent = (nfWsOk ? 'Anlık WS ✓ · ' : 'Canlı yedek · ') + arr.length + ' bildirim';
+      var newOnes = [];
       for (i = 0; i < arr.length; i++) {
         it = arr[i];
         if (!nfSeen[it.id]) {
@@ -2823,8 +2955,9 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
           if (!nfFirstLoad) newOnes.push(it);
         }
       }
+      var sigChanged = (arr.length !== nfItems.length) || (arr.length && nfItems.length && arr[0].id !== nfItems[0].id);
       nfItems = arr;
-      renderNotifs();
+      if (nfFirstLoad || sigChanged) renderNotifs();
       if (!nfFirstLoad && newOnes.length) {
         var notifOpen = winEl('notif').className.indexOf('hidden') === -1;
         if (!notifOpen) { nfUnread += newOnes.length; nfUpdateBadge(); }
@@ -2833,15 +2966,21 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       }
       nfFirstLoad = false;
     }, function () {
+      nfBusy = false;
       $('nf-status').textContent = 'Worker bağlantı hatası.';
     });
   }
   function restartNotifLoop() {
     if (nfTimer) { clearInterval(nfTimer); nfTimer = null; }
+    closeNotifWs();
+    nfTopic = '';
+    nfBusy = false;
     if (nfBaseUrl() && NF_KEY) {
       nfFirstLoad = true;
       pollNotifs();
-      nfTimer = setInterval(pollNotifs, 5000);
+      nfTimer = setInterval(function () {
+        if (!nfWsOk) pollNotifs();
+      }, 2500);
     }
   }
   window.__deskosSetNotifCfg = function (url, key, quiet) {
@@ -2861,6 +3000,9 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('btn-nf-mute').addEventListener('click', function () {
     NF_QUIET = !NF_QUIET; lsSet('deskos_nf_quiet', NF_QUIET ? '1' : '0'); nfUpdateMuteBtn();
   }, false);
+  $('btn-nf-badge').addEventListener('click', function () {
+    NF_BADGE = !NF_BADGE; lsSet('deskos_nf_badge', NF_BADGE ? '1' : '0'); nfUpdateBadgeBtn(); nfUpdateBadge();
+  }, false);
   $('btn-nf-clear').addEventListener('click', function () {
     var base = nfBaseUrl();
     if (!base || !NF_KEY) return;
@@ -2874,6 +3016,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     } catch (e) {}
   }, false);
   nfUpdateMuteBtn();
+  nfUpdateBadgeBtn();
+  nfUpdateBadge();
   renderNotifs();
   restartNotifLoop();
 
