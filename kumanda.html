@@ -54,6 +54,9 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
 .timer-sub{text-align:center;font-size:12px;color:#9aa4c4;letter-spacing:1.4px;text-transform:uppercase}
 .amb-dot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;flex:none}
 .hint{font-size:11px;color:#8e98b8;margin-top:6px;line-height:1.4}
+.subj-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.subj-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:14px;background:rgba(108,196,255,.16);border:1px solid rgba(108,196,255,.4);color:#eef2ff;font-size:12px;font-weight:600}
+.subj-tag button{background:none;border:0;color:#ff9ba0;font-size:15px;line-height:1;padding:0;cursor:pointer}
 .toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1c2136;border:1px solid #6cc4ff;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 </style>
@@ -106,6 +109,16 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
     <div class="row">
       <button id="btn-add-study" class="btn btn-green" type="button">+ iPad &amp; Telefona Kaydet</button>
     </div>
+  </div>
+
+  <div class="card">
+    <h3>Ders Listesini Düzenle (Kalıcı)</h3>
+    <div class="subj-wrap" id="subj-mgr-list"></div>
+    <div class="code-row">
+      <input id="new-subj-inp" class="inp" type="text" placeholder="Yeni ders adı (ör. Biyoloji)">
+      <button id="btn-new-subj" class="btn btn-accent btn-sm" type="button" style="white-space:nowrap">+ Ekle</button>
+    </div>
+    <div class="hint">Ekleyip çıkardığın dersler iPad'e anında gider ve kalıcı kaydedilir.</div>
   </div>
 
   <div class="card">
@@ -193,6 +206,10 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
       <button class="btn btn-sm" id="btn-wall-album" type="button">Duvar: Albüm Rengi</button>
       <button class="btn btn-sm" id="btn-wall-dark" type="button">Duvar: Koyu Sade</button>
     </div>
+    <div class="row">
+      <button class="btn btn-sm" id="btn-mm-on" type="button">Mini Müzik: Açık</button>
+      <button class="btn btn-sm" id="btn-mm-off" type="button">Mini Müzik: Kapalı</button>
+    </div>
     <div class="hint" style="margin-top:10px">iPad Saat Düzeltme (saat)</div>
     <div class="row" id="tz-row">
       <button class="btn btn-sm" data-tz="-1" type="button">-1</button>
@@ -276,8 +293,29 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
     }
   }
 
+  var lastSyncId = '';
+  var localSubjects = ['Matematik', 'Fizik', 'Kimya', 'Türkçe', 'İngilizce', 'Genel'];
+  function renderSubjectsMgr() {
+    var box = $('subj-mgr-list');
+    if (!box) return;
+    var h = '';
+    for (var i = 0; i < localSubjects.length; i++) {
+      var nm = localSubjects[i];
+      h += '<span class="subj-tag">' + esc(nm) + '<button data-del-subj="' + esc(nm) + '" type="button" title="Sil">&times;</button></span>';
+    }
+    box.innerHTML = h || '<div class="hint">Ders yok.</div>';
+    var bs = box.querySelectorAll('button[data-del-subj]');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener('click', function () {
+        var name = this.getAttribute('data-del-subj');
+        mqttSend({ type: 'cmd_subjects', action: 'del', name: name });
+        toast(name + ' silindi');
+      });
+    }
+  }
   function mqttSend(obj) {
     if (!pairCode) { toast('Önce 6 haneli kodu gir'); return; }
+    if (!obj.id) obj.id = 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
     var raw = JSON.stringify(obj), sent = 0;
     for (var i = 0; i < clients.length; i++) {
       if (states[i] === 'ok' && clients[i]) {
@@ -350,6 +388,12 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
     var msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
     if (!msg || msg.type !== 'study_sync') return;
+    if (msg.id && msg.id === lastSyncId) return;
+    if (msg.id) lastSyncId = msg.id;
+    if (msg.subjects && msg.subjects.length) {
+      localSubjects = msg.subjects;
+      renderSubjectsMgr();
+    }
     renderLogs(msg.logs || [], msg.todayMins, msg.todayCount, msg.totalMins);
     if (msg.timer) {
       var t = msg.timer;
@@ -515,6 +559,17 @@ body{padding:14px 12px 40px;max-width:520px;margin:0 auto}
     var u = ($('sono-user').value || '').trim();
     if (u) mqttSend({ type: 'cmd_settings', user: u });
   });
+
+  $('btn-new-subj').addEventListener('click', function () {
+    var nm = ($('new-subj-inp').value || '').trim();
+    if (!nm) return;
+    mqttSend({ type: 'cmd_subjects', action: 'add', name: nm });
+    $('new-subj-inp').value = '';
+    toast(nm + ' eklendi');
+  });
+  $('btn-mm-on').addEventListener('click', function () { mqttSend({ type: 'cmd_settings', miniMusic: true }); toast('Mini müzik açıldı'); });
+  $('btn-mm-off').addEventListener('click', function () { mqttSend({ type: 'cmd_settings', miniMusic: false }); toast('Mini müzik kapatıldı'); });
+  renderSubjectsMgr();
 
   /* Initial render from cache + auto connect from URL ?kod= */
   renderLogs(localLogs);

@@ -349,6 +349,40 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #pf-stats{margin-top:18px;font-size:13px;color:rgba(255,255,255,.62)}
 #pf-close{position:absolute;top:18px;right:20px;z-index:5}
 
+
+/* ===== PENCERE SICAK NOKTA (EDGE SNAP) ÖNİZLEME ===== */
+#snap-preview{display:none;position:fixed;z-index:940;pointer-events:none;
+  border-radius:14px;border:2px solid rgba(108,196,255,.85);
+  background:rgba(108,196,255,.16);
+  -webkit-box-shadow:0 0 28px rgba(108,196,255,.35);
+  box-shadow:0 0 28px rgba(108,196,255,.35)}
+#snap-preview.show{display:block}
+
+/* ===== SOL ALT MİNİ MÜZİK KARTI ===== */
+#mini-music{position:fixed;left:14px;bottom:82px;z-index:945;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  max-width:268px;padding:7px 12px 7px 7px;border-radius:14px;
+  background:rgba(18,20,30,.92);border:1px solid rgba(255,255,255,.22);
+  -webkit-box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 18px rgba(108,196,255,.18);
+  box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 18px rgba(108,196,255,.18);
+  cursor:pointer;
+  opacity:0;pointer-events:none;
+  -webkit-transform:translate3d(-18px,20px,0) scale(0.92);
+  transform:translate3d(-18px,20px,0) scale(0.92);
+  -webkit-transition:-webkit-transform .42s cubic-bezier(.16,.92,.28,1),opacity .34s ease;
+  transition:transform .42s cubic-bezier(.16,.92,.28,1),opacity .34s ease}
+#mini-music.show{opacity:1;pointer-events:auto;
+  -webkit-transform:translate3d(0,0,0) scale(1);
+  transform:translate3d(0,0,0) scale(1)}
+#mm-art{width:44px;height:44px;border-radius:9px;margin-right:10px;
+  background:#1c1f2e;background-size:cover;background-position:center;
+  -webkit-flex:none;flex:none;border:1px solid rgba(255,255,255,.18)}
+#mm-info{min-width:0;overflow:hidden}
+#mm-title{font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mm-artist{font-size:11px;color:#9aa6c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#mm-eq{font-size:9px;letter-spacing:1.2px;color:#66e0a3;font-weight:700;margin-bottom:1px;text-transform:uppercase}
+
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
   #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
@@ -364,6 +398,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 </div>
 <div id="shade"></div>
 <div id="ambilight"></div>
+<div id="snap-preview"></div>
+<div id="mini-music" title="Müzik penceresini aç"><div id="mm-art"></div><div id="mm-info"><div id="mm-eq">ŞİMDİ ÇALIYOR</div><div id="mm-title">-</div><div id="mm-artist"></div></div></div>
 
 <!-- Üst Menü Çubuğu -->
 <div id="menubar">
@@ -621,6 +657,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         <div id="set-kumanda-url" style="font-size:11px;color:#6cc4ff;word-break:break-all;margin-top:4px"></div>
       </div>
       <button class="btn btn-sm" id="btn-wall-toggle" type="button">Duvar Kağıdı: Albüm Rengi</button>
+      <button class="btn btn-sm" id="btn-mm-toggle" type="button" style="margin-top:6px">Mini Müzik Kartı: Açık</button>
         <div class="hint">
           Safari’de <b>Paylaş → Ana Ekrana Ekle</b> yaptığınızda üst durum çubuğu için boşluk otomatik bırakılır.
         </div>
@@ -722,6 +759,30 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     el.className = 'pulse';
     ambTimer = setTimeout(function () { el.className = ''; ambTimer = null; }, dur || 1400);
   }
+
+  /* ===== sol alt mini müzik kartı ===== */
+  var MINI_MUSIC = lsGet('deskos_mini_music', '1') !== '0';
+  var lastMmTitle = '', lastMmArtist = '', lastMmArt = '';
+  function updateMiniMusic() {
+    var el = $('mini-music');
+    var btn = $('btn-mm-toggle');
+    if (btn) btn.textContent = 'Mini Müzik Kartı: ' + (MINI_MUSIC ? 'Açık' : 'Kapalı');
+    if (!el) return;
+    var musicHidden = winEl('music').className.indexOf('hidden') > -1;
+    var shouldShow = MINI_MUSIC && musicHidden && lastMmTitle && lastMmTitle !== '-';
+    if (shouldShow) {
+      if (el.className.indexOf('show') === -1) el.className = 'show';
+    } else {
+      el.className = '';
+    }
+  }
+  window.__deskosUpdateMiniMusic = updateMiniMusic;
+  $('mini-music').addEventListener('click', function () { focusWin('music', true); }, false);
+  $('btn-mm-toggle').addEventListener('click', function () {
+    MINI_MUSIC = !MINI_MUSIC;
+    lsSet('deskos_mini_music', MINI_MUSIC ? '1' : '0');
+    updateMiniMusic();
+  }, false);
 
   /* ===== saat & tarih (ofset destekli) ===== */
   var TZ_OFFSET_H = parseInt(lsGet('deskos_tz_offset', '0'), 10);
@@ -849,6 +910,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }
     updateDock();
     saveLayout();
+    if (typeof updateMiniMusic === 'function') updateMiniMusic();
   }
 
   function hideWin(name) {
@@ -868,6 +930,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       target.style.transform = 'translate3d(0,0,0) scale(1)';
       updateDock();
       saveLayout();
+      if (typeof updateMiniMusic === 'function') updateMiniMusic();
     }, 360);
     updateDock();
   }
@@ -938,18 +1001,67 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       origL = parseInt(w.style.left, 10) || w.offsetLeft;
       origT = parseInt(w.style.top, 10) || w.offsetTop;
     }
+    var snapZone = '';
+    function showSnap(zone) {
+      var sp = $('snap-preview');
+      if (!sp) return;
+      var dw = desktop.clientWidth || window.innerWidth || 1024;
+      var dh = desktop.clientHeight || (window.innerHeight - 36) || 654;
+      var dt = desktop.offsetTop || 36;
+      snapZone = zone || '';
+      if (!zone) { sp.className = ''; return; }
+      if (zone === 'left') {
+        sp.style.left = '6px'; sp.style.top = (dt + 6) + 'px';
+        sp.style.width = (Math.floor(dw / 2) - 9) + 'px'; sp.style.height = (dh - 90) + 'px';
+      } else if (zone === 'right') {
+        sp.style.left = (Math.floor(dw / 2) + 3) + 'px'; sp.style.top = (dt + 6) + 'px';
+        sp.style.width = (Math.floor(dw / 2) - 9) + 'px'; sp.style.height = (dh - 90) + 'px';
+      } else if (zone === 'max') {
+        sp.style.left = '6px'; sp.style.top = (dt + 6) + 'px';
+        sp.style.width = (dw - 12) + 'px'; sp.style.height = (dh - 90) + 'px';
+      }
+      sp.className = 'show';
+    }
     function moveDrag(x, y) {
       if (!dragging) return;
       var nx = origL + (x - startX), ny = origT + (y - startY);
-      var maxX = (desktop.clientWidth || 1024) - 90;
-      var maxY = (desktop.clientHeight || 654) - 44;
+      var dw = desktop.clientWidth || 1024;
+      var dh = desktop.clientHeight || 654;
+      var maxX = dw - 90;
+      var maxY = dh - 44;
       if (nx < -w.offsetWidth + 90) nx = -w.offsetWidth + 90;
       if (nx > maxX) nx = maxX;
       if (ny < 0) ny = 0;
       if (ny > maxY) ny = maxY;
       w.style.left = nx + 'px'; w.style.top = ny + 'px';
+      var dt = desktop.offsetTop || 36;
+      if (x < 34) showSnap('left');
+      else if (x > dw - 34) showSnap('right');
+      else if (y < dt + 22) showSnap('max');
+      else showSnap('');
     }
-    function endDrag() { if (dragging) { dragging = false; saveLayout(); } }
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      var dw = desktop.clientWidth || 1024;
+      var dh = desktop.clientHeight || 654;
+      var zone = snapZone;
+      showSnap('');
+      if (zone === 'left') {
+        w.className = w.className.replace(/\s*maxed/g, '');
+        w.style.left = '6px'; w.style.top = '6px';
+        w.style.width = (Math.floor(dw / 2) - 9) + 'px'; w.style.height = (dh - 90) + 'px';
+      } else if (zone === 'right') {
+        w.className = w.className.replace(/\s*maxed/g, '');
+        w.style.left = (Math.floor(dw / 2) + 3) + 'px'; w.style.top = '6px';
+        w.style.width = (Math.floor(dw / 2) - 9) + 'px'; w.style.height = (dh - 90) + 'px';
+      } else if (zone === 'max') {
+        w.className = w.className.replace(/\s*maxed/g, '');
+        w.style.left = '6px'; w.style.top = '6px';
+        w.style.width = (dw - 12) + 'px'; w.style.height = (dh - 90) + 'px';
+      }
+      saveLayout();
+    }
 
     head.addEventListener('mousedown', function (e) { startDrag(e.clientX, e.clientY, e.target); }, false);
     document.addEventListener('mousemove', function (e) { if (dragging) moveDrag(e.clientX, e.clientY); }, false);
@@ -1507,6 +1619,11 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     if (key !== lastKey) {
       lastKey = key; curToken++; boostUntil = new Date().getTime() + 1300;
       $('title').textContent = t.n; $('artist').textContent = t.a; $('album').textContent = t.al;
+      lastMmTitle = t.n; lastMmArtist = t.a;
+      if ($('mm-title')) $('mm-title').textContent = t.n;
+      if ($('mm-artist')) $('mm-artist').textContent = t.a;
+      if ($('mm-eq')) $('mm-eq').textContent = playing ? 'ŞİMDİ ÇALIYOR' : 'SON ÇALINAN';
+      if (typeof updateMiniMusic === 'function') updateMiniMusic();
       startResolve(t, curToken);
     }
     renderRecent(tracks.slice(1, 5));
@@ -1703,6 +1820,9 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     if (!msg || !msg.type) return;
 
     if (msg.id && doneIds[msg.id]) return;
+    if (msg.id && msg.type !== 'meta' && msg.type !== 'chunk') {
+      doneIds[msg.id] = true;
+    }
 
     if (msg.type === 'req_sync') {
       if (typeof window.__deskosSendSync === 'function') window.__deskosSendSync();
@@ -1752,11 +1872,19 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       pulseAmbilight('102,224,163', 1200);
       return;
     }
+    if (msg.type === 'cmd_subjects' && typeof window.__deskosSubjectsCmd === 'function') {
+      window.__deskosSubjectsCmd(msg);
+      return;
+    }
     if (msg.type === 'cmd_study_del' && typeof window.__deskosDelStudy === 'function') {
       window.__deskosDelStudy(msg.id);
       return;
     }
     if (msg.type === 'cmd_settings') {
+      if (typeof msg.miniMusic === 'boolean') {
+        MINI_MUSIC = msg.miniMusic; lsSet('deskos_mini_music', MINI_MUSIC ? '1' : '0');
+        if (typeof window.__deskosUpdateMiniMusic === 'function') window.__deskosUpdateMiniMusic();
+      }
       if (msg.wall === 'album' || msg.wall === 'dark') {
         WALL_ALBUM = (msg.wall === 'album'); lsSet('deskos_wall', msg.wall); updateWallBtn();
       }
@@ -2140,7 +2268,61 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
   /* ===== sayaç, tam ekran pomodoro & ders kayıtları ===== */
   var tMode = 'down', tSec = 25 * 60, tTotalSec = 25 * 60, tLabel = 'POMODORO', tRunning = false, tInt = null;
-  var activeSubject = lsGet('deskos_subject', 'Matematik') || 'Matematik';
+  var DEFAULT_SUBJECTS = ['Matematik', 'Fizik', 'Kimya', 'Türkçe', 'İngilizce', 'Genel'];
+  var subjectsList = DEFAULT_SUBJECTS.slice();
+  try {
+    var rawSubjs = lsGet('deskos_subjects_v1', '');
+    if (rawSubjs) {
+      var parsedSubjs = JSON.parse(rawSubjs);
+      if (parsedSubjs && parsedSubjs.length) subjectsList = parsedSubjs;
+    }
+  } catch (e) {}
+  function saveSubjectsList() {
+    lsSet('deskos_subjects_v1', JSON.stringify(subjectsList));
+  }
+  function renderSubjectsChips() {
+    var box = $('subj-chips');
+    if (!box) return;
+    var oldCustom = $('subj-custom') ? $('subj-custom').value : '';
+    var html = '', i, nm, cls;
+    for (i = 0; i < subjectsList.length; i++) {
+      nm = subjectsList[i];
+      cls = (nm === activeSubject) ? 'subj-chip active' : 'subj-chip';
+      html += '<span class="' + cls + '" data-subj="' + escHtml(nm) + '">' + escHtml(nm) + '</span>';
+    }
+    html += '<br><input class="subj-custom" id="subj-custom" type="text" placeholder="Özel ders...">';
+    box.innerHTML = html;
+    var chips = box.getElementsByTagName('span');
+    for (i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        $('subj-custom').value = '';
+        setSubject(this.getAttribute('data-subj'));
+        sendSyncToPhone();
+      }, false);
+    }
+    var ci = $('subj-custom');
+    ci.value = oldCustom;
+    ci.addEventListener('input', function () {
+      var v = (this.value || '').replace(/^\s+|\s+$/g, '');
+      if (v) { activeSubject = v; lsSet('deskos_subject', activeSubject); $('pf-badge').textContent = activeSubject; }
+    }, false);
+  }
+  window.__deskosSubjectsCmd = function (msg) {
+    var nm = ('' + (msg.name || '')).replace(/^\s+|\s+$/g, ''), i, out;
+    if (msg.action === 'add' && nm) {
+      var exists = false;
+      for (i = 0; i < subjectsList.length; i++) if (subjectsList[i] === nm) exists = true;
+      if (!exists) subjectsList.push(nm);
+      saveSubjectsList(); renderSubjectsChips(); setSubject(nm); sendSyncToPhone();
+    } else if (msg.action === 'del' && nm) {
+      out = [];
+      for (i = 0; i < subjectsList.length; i++) if (subjectsList[i] !== nm) out.push(subjectsList[i]);
+      subjectsList = out.length ? out : ['Genel'];
+      if (activeSubject === nm) activeSubject = subjectsList[0];
+      saveSubjectsList(); renderSubjectsChips(); setSubject(activeSubject); sendSyncToPhone();
+    }
+  };
+  var activeSubject = lsGet('deskos_subject', subjectsList[0]) || subjectsList[0];
   var studyLogs = [];
   try {
     var rawLogs = lsGet('deskos_study_log', '[]');
@@ -2210,13 +2392,15 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       winsOpen[winIds[i]] = winEl(winIds[i]).className.indexOf('hidden') === -1;
     }
     mqttSend({
+      id: 'sync-' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 9999),
       type: 'study_sync',
+      subjects: subjectsList,
       logs: studyLogs.slice(0, 60),
       todayMins: st.todayMins,
       todayCount: st.todayCount,
       totalMins: st.totalMins,
       timer: { mode: tMode, sec: tSec, total: tTotalSec, label: tLabel, running: tRunning, subject: activeSubject, fs: $('pomo-fs').className.indexOf('show') > -1 },
-      settings: { wall: WALL_ALBUM ? 'album' : 'dark', tz: TZ_OFFSET_H, sonoTz: SONO_OFFSET_H, user: USER, notesSize: notesSize },
+      settings: { wall: WALL_ALBUM ? 'album' : 'dark', tz: TZ_OFFSET_H, sonoTz: SONO_OFFSET_H, user: USER, notesSize: notesSize, miniMusic: MINI_MUSIC },
       notes: $('notes-area').value || '',
       wins: winsOpen
     });
@@ -2266,21 +2450,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }
     $('pf-badge').textContent = activeSubject;
   }
-  (function initSubj() {
-    var chips = $('subj-chips').getElementsByTagName('span');
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].addEventListener('click', function () {
-        $('subj-custom').value = '';
-        setSubject(this.getAttribute('data-subj'));
-        sendSyncToPhone();
-      }, false);
-    }
-    $('subj-custom').addEventListener('input', function () {
-      var v = (this.value || '').replace(/^\s+|\s+$/g, '');
-      if (v) { activeSubject = v; lsSet('deskos_subject', activeSubject); $('pf-badge').textContent = activeSubject; }
-    }, false);
-    setSubject(activeSubject);
-  })();
+  renderSubjectsChips();
+  setSubject(activeSubject);
 
   function renderTimer() {
     var txt = two(Math.floor(tSec / 60)) + ':' + two(tSec % 60);
