@@ -425,33 +425,60 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
 
 /* ===== EvvelCevap ===== */
-#win-evvel .w-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
-.ev-controls{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px;margin-bottom:8px}
-.ev-sel{width:100%;margin-top:4px;padding:7px 9px;border-radius:8px;
-  border:1px solid rgba(255,255,255,.16);background:rgba(15,18,32,.88);color:#f3f5fc;font-size:13px;outline:none}
-.ev-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-top:6px;-webkit-align-items:center;align-items:center}
-.ev-row > *{margin-right:6px}
-.ev-row > *:last-child{margin-right:0}
-.ev-page-inp{width:76px;text-align:center;padding:6px 6px;border-radius:8px;
-  border:1px solid rgba(255,255,255,.16);background:rgba(15,18,32,.88);color:#fff;font-size:14px;font-weight:700;outline:none}
+#win-evvel .w-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 14px}
+.ev-controls{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;padding:10px;margin-bottom:10px}
+.ev-grades{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:8px}
+.ev-gbtn{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:6px;padding:6px 4px;
+  border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:#cfd6ea;font-size:12px;font-weight:700;cursor:pointer;text-align:center;
+  -webkit-appearance:none;appearance:none;outline:none}
+.ev-gbtn:last-child{margin-right:0}
+.ev-gbtn.active{background:rgba(94,234,212,.18);border-color:rgba(94,234,212,.65);color:#5eead4}
+.ev-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.ev-sel-wrap{position:relative;-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:8px;min-width:0}
+.ev-sel{width:100%;height:34px;padding:0 28px 0 10px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(16,20,34,.92);color:#f3f5fc;
+  font-size:13px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none;
+  box-shadow:none;-webkit-box-shadow:none;background-image:none}
+.ev-sel-arrow{position:absolute;right:10px;top:50%;margin-top:-3px;width:0;height:0;
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:6px solid #9aa4c4;pointer-events:none}
+.ev-pager{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;flex-shrink:0}
+.ev-pbtn{width:32px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);color:#eef2ff;font-size:16px;font-weight:700;
+  line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ev-page-inp{width:54px;height:34px;margin:0 4px;text-align:center;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(16,20,34,.92);color:#fff;
+  font-size:14px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
+.ev-go{height:34px;padding:0 13px;margin-left:6px;border-radius:9px;border:0;
+  background:#5eead4;color:#0b1320;font-size:13px;font-weight:800;cursor:pointer;
+  -webkit-appearance:none;appearance:none}
+.ev-meta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;margin-top:8px;font-size:11px;color:#9aa4c4}
 .ev-sec-title{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
-  color:#5eead4;margin:10px 0 6px}
-.ev-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;padding:6px;margin-bottom:8px;text-align:center}
-.ev-card img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;cursor:pointer}
-.ev-card-hint{font-size:10px;color:#9aa4c4;margin-top:4px}
-.ev-ans{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
-  border-left:3px solid #5eead4;border-radius:8px;padding:8px 10px;margin-bottom:6px;
-  font-size:13px;line-height:1.45;color:#eef2ff;word-wrap:break-word}
+  color:#5eead4;margin:8px 0 6px}
+.ev-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:6px;margin-bottom:10px;text-align:center}
+.ev-card img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;
+  cursor:pointer;background:#111524}
+.ev-card-cap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;margin-top:6px;padding:0 4px;font-size:11px;color:#9aa4c4}
+.ev-card-cap a{color:#5eead4;text-decoration:none;font-weight:600}
+.ev-img-fail{padding:16px 10px;font-size:12px;color:#cbd5e1;line-height:1.45}
+.ev-img-fail a{display:inline-block;margin-top:6px;padding:5px 10px;border-radius:7px;
+  background:rgba(94,234,212,.16);color:#5eead4;text-decoration:none;font-weight:700}
+.ev-ans{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-left:3px solid #5eead4;border-radius:9px;padding:9px 11px;margin-bottom:7px;
+  font-size:13px;line-height:1.5;color:#eef2ff;word-wrap:break-word}
 .ev-ans img{max-width:100%;height:auto;border-radius:6px;display:block;margin-top:6px;cursor:pointer}
-.ev-ans-acts{margin-top:6px}
-.ev-empty{text-align:center;color:#9aa4c4;font-size:12px;padding:18px 8px}
+.ev-empty{text-align:center;color:#9aa4c4;font-size:12px;padding:24px 10px;line-height:1.5}
 .ev-err{background:rgba(255,95,86,.14);border:1px solid rgba(255,95,86,.35);
-  border-radius:8px;padding:8px 10px;color:#ffd0cd;font-size:12px;margin-top:6px}
+  border-radius:9px;padding:9px 11px;color:#ffd0cd;font-size:12px;margin-top:6px}
 #ev-lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2600;
-  background:rgba(6,8,16,.94);text-align:center;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px}
+  background:rgba(6,8,16,.95);text-align:center;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px}
 #ev-lightbox.open{display:block}
-#ev-lb-img{max-width:100%;height:auto;border-radius:8px;margin-top:34px}
+#ev-lb-img{max-width:100%;height:auto;border-radius:8px;margin-top:36px}
 #ev-lb-close{position:fixed;top:12px;right:14px;z-index:2601}
 
 @media (max-width:780px){
@@ -699,22 +726,28 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     </div>
     <div class="w-body">
       <div class="ev-controls">
-        <label class="label" style="margin-top:0" for="ev-grade">Sınıf &amp; Ders</label>
-        <select id="ev-grade" class="ev-sel">
-          <option value="9">9. Sınıf</option>
-          <option value="10">10. Sınıf</option>
-          <option value="11">11. Sınıf</option>
-          <option value="12">12. Sınıf</option>
-        </select>
-        <select id="ev-book" class="ev-sel"></select>
-        <div class="ev-row">
-          <button class="btn btn-sm" id="ev-prev" type="button">&minus;</button>
-          <input id="ev-page" class="ev-page-inp" type="number" min="1" max="999" value="10" placeholder="Sayfa">
-          <button class="btn btn-sm" id="ev-next" type="button">+</button>
-          <button class="btn btn-accent btn-sm" id="ev-go" type="button">Getir</button>
-          <button class="btn btn-sm" id="ev-note-all" type="button" style="display:none">+ Notlara</button>
+        <div class="ev-grades" id="ev-grades">
+          <button class="ev-gbtn" data-g="9" type="button">9. Sınıf</button>
+          <button class="ev-gbtn" data-g="10" type="button">10. Sınıf</button>
+          <button class="ev-gbtn" data-g="11" type="button">11. Sınıf</button>
+          <button class="ev-gbtn" data-g="12" type="button">12. Sınıf</button>
         </div>
-        <div id="ev-status" class="hint" style="margin-top:6px">Sınıf, ders ve sayfa numarası seçip <b>Getir</b>&apos;e dokun.</div>
+        <div class="ev-bar">
+          <div class="ev-sel-wrap">
+            <select id="ev-book" class="ev-sel"></select>
+            <i class="ev-sel-arrow"></i>
+          </div>
+          <div class="ev-pager">
+            <button class="ev-pbtn" id="ev-prev" type="button" aria-label="Önceki">&minus;</button>
+            <input id="ev-page" class="ev-page-inp" type="number" min="1" max="999" value="10" placeholder="Sf">
+            <button class="ev-pbtn" id="ev-next" type="button" aria-label="Sonraki">+</button>
+            <button class="ev-go" id="ev-go" type="button">Getir</button>
+          </div>
+        </div>
+        <div class="ev-meta">
+          <span id="ev-status">Sınıf, ders ve sayfa seçip Getir&apos;e dokun.</span>
+          <button class="btn btn-sm" id="ev-note-all" type="button" style="display:none;padding:3px 8px;font-size:11px">+ Notlara</button>
+        </div>
       </div>
       <div id="ev-results"></div>
     </div>
@@ -3357,11 +3390,31 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     return { answerCards: answerCards, answers: answers, images: images };
   }
 
+  var evGradeVal = '9';
+  function evImgProxy(src) {
+    if (!src) return '';
+    if (/wsrv\.nl/i.test(src)) return src;
+    var clean = String(src).replace(/^https?:\/\//i, '');
+    return 'https://wsrv.nl/?url=' + encodeURIComponent(clean) + '&output=jpg&q=85&w=1024';
+  }
+  function evSetGradeUI(g) {
+    evGradeVal = String(g);
+    var box = $('ev-grades');
+    if (!box) return;
+    var btns = box.getElementsByTagName('button');
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      var bg = btns[i].getAttribute('data-g');
+      var cls = btns[i].className.replace(/\s*active/g, '');
+      if (bg === evGradeVal) cls += ' active';
+      btns[i].className = cls;
+    }
+  }
   function evOpenLb(src) {
     var lb = $('ev-lightbox');
     var img = $('ev-lb-img');
     if (!lb || !img || !src) return;
-    img.src = src;
+    img.src = evImgProxy(src);
     if (lb.className.indexOf('open') === -1) lb.className += ' open';
   }
   function evCloseLb() {
@@ -3385,9 +3438,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     else if (list.length > 0) sel.value = list[0].id;
   }
   function evGetSelectedBook() {
-    var g = $('ev-grade').value;
     var bid = $('ev-book').value;
-    var list = EV_KITAPLAR[String(g)] || [];
+    var list = EV_KITAPLAR[String(evGradeVal)] || [];
     var i;
     for (i = 0; i < list.length; i++) {
       if (list[i].id === bid) return list[i];
@@ -3403,6 +3455,25 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     focusWin('notes', true);
     pulseAmbilight('94,234,212', 1100);
   }
+  function evBindImg(imgEl, rawSrc, cardEl) {
+    var triedRaw = false;
+    imgEl.addEventListener('click', function () {
+      evOpenLb(rawSrc);
+    }, false);
+    imgEl.addEventListener('error', function () {
+      if (!triedRaw) {
+        triedRaw = true;
+        imgEl.src = rawSrc;
+        return;
+      }
+      if (cardEl) {
+        cardEl.innerHTML = '<div class="ev-img-fail">Bu görsel iPad 2 Safari&apos;de doğrudan açılamadı (WebP veya CDN engeli).<br>'
+          + '<a href="' + escHtml(rawSrc) + '" target="_blank">Orijinal Görseli Aç &#8599;</a></div>';
+      } else {
+        if (imgEl.parentNode) imgEl.parentNode.removeChild(imgEl);
+      }
+    }, false);
+  }
   function evRender(data, meta) {
     var box = $('ev-results');
     var noteAllBtn = $('ev-note-all');
@@ -3410,13 +3481,15 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     evLastMeta = meta || '';
     noteAllBtn.style.display = evLastAnswers.length > 0 ? 'inline-block' : 'none';
 
-    var h = '', i;
+    var h = '', i, proxied, raw;
     if (data.answerCards && data.answerCards.length > 0) {
       h += '<div class="ev-sec-title">Cevap Kartları (' + data.answerCards.length + ')</div>';
       for (i = 0; i < data.answerCards.length; i++) {
-        h += '<div class="ev-card">'
-          + '<img src="' + escHtml(data.answerCards[i]) + '" data-ev-zoom="' + escHtml(data.answerCards[i]) + '" alt="Cevap kartı">'
-          + '<div class="ev-card-hint">Büyütmek için görsele dokun</div>'
+        raw = data.answerCards[i];
+        proxied = evImgProxy(raw);
+        h += '<div class="ev-card" data-ev-card="' + i + '">'
+          + '<img src="' + escHtml(proxied) + '" data-ev-raw="' + escHtml(raw) + '" alt="Cevap kartı">'
+          + '<div class="ev-card-cap"><span>Büyütmek için dokun</span><a href="' + escHtml(raw) + '" target="_blank">Orijinal &#8599;</a></div>'
           + '</div>';
       }
     }
@@ -3425,7 +3498,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       for (i = 0; i < data.answers.length; i++) {
         h += '<div class="ev-ans">' + escHtml(data.answers[i].text);
         if (data.answers[i].inlineImage) {
-          h += '<img src="' + escHtml(data.answers[i].inlineImage) + '" data-ev-zoom="' + escHtml(data.answers[i].inlineImage) + '" alt="Çözüm">';
+          raw = data.answers[i].inlineImage;
+          h += '<img src="' + escHtml(evImgProxy(raw)) + '" data-ev-raw="' + escHtml(raw) + '" data-ev-inline="1" alt="Çözüm">';
         }
         h += '</div>';
       }
@@ -3433,23 +3507,24 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     if (data.images && data.images.length > 0 && (!data.answerCards || data.answerCards.length === 0)) {
       h += '<div class="ev-sec-title">Sayfa Görselleri (' + data.images.length + ')</div>';
       for (i = 0; i < data.images.length; i++) {
-        h += '<div class="ev-card">'
-          + '<img src="' + escHtml(data.images[i]) + '" data-ev-zoom="' + escHtml(data.images[i]) + '" alt="Sayfa görseli">'
-          + '<div class="ev-card-hint">Büyütmek için görsele dokun</div>'
+        raw = data.images[i];
+        proxied = evImgProxy(raw);
+        h += '<div class="ev-card" data-ev-card="g' + i + '">'
+          + '<img src="' + escHtml(proxied) + '" data-ev-raw="' + escHtml(raw) + '" alt="Sayfa görseli">'
+          + '<div class="ev-card-cap"><span>Görsel ' + (i + 1) + '</span><a href="' + escHtml(raw) + '" target="_blank">Orijinal &#8599;</a></div>'
           + '</div>';
       }
     }
     if (!h) {
-      h = '<div class="ev-empty">Bu sayfada gösterilecek cevap kartı veya metin bulunamadı.<br>Başka bir sayfa numarası dene.</div>';
+      h = '<div class="ev-empty">Bu sayfada cevap kartı veya metin bulunamadı.<br>Başka bir sayfa numarası dene.</div>';
     }
     box.innerHTML = h;
 
     var imgs = box.getElementsByTagName('img');
     for (i = 0; i < imgs.length; i++) {
-      imgs[i].addEventListener('click', function () {
-        var z = this.getAttribute('data-ev-zoom') || this.src;
-        evOpenLb(z);
-      }, false);
+      raw = imgs[i].getAttribute('data-ev-raw') || imgs[i].src;
+      var isInline = imgs[i].getAttribute('data-ev-inline') === '1';
+      evBindImg(imgs[i], raw, isInline ? null : imgs[i].parentNode);
     }
   }
   function evFetch() {
@@ -3463,14 +3538,13 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       $('ev-status').textContent = 'Geçerli bir sayfa numarası gir.';
       return;
     }
-    var g = $('ev-grade').value;
-    lsSet('deskos_ev_grade', g);
+    lsSet('deskos_ev_grade', evGradeVal);
     lsSet('deskos_ev_book', book.id);
     lsSet('deskos_ev_page', String(p));
 
     var targetUrl = evBuildUrl(book.url, p);
     var reqUrl = EV_ENDPOINT + '/?url=' + encodeURIComponent(targetUrl);
-    var meta = g + '. Sınıf ' + book.ad + ' · Sayfa ' + p;
+    var meta = evGradeVal + '. Sınıf ' + book.ad + ' · Sf ' + p;
     $('ev-status').textContent = meta + ' yükleniyor…';
     $('ev-results').innerHTML = '<div class="ev-empty">Cevaplar getiriliyor…</div>';
     $('ev-note-all').style.display = 'none';
@@ -3483,7 +3557,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     }, function (errMsg) {
       $('ev-status').textContent = 'Hata: ' + errMsg;
       $('ev-results').innerHTML = '<div class="ev-err">' + escHtml(errMsg || 'İçerik şu anda alınamadı.')
-        + ' Lütfen birkaç saniye sonra tekrar dene.</div>';
+        + ' Birkaç saniye sonra tekrar dene.</div>';
     });
   }
 
@@ -3492,15 +3566,20 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var sb = lsGet('deskos_ev_book', '');
     var sp = lsGet('deskos_ev_page', '10');
     if (!EV_KITAPLAR[String(sg)]) sg = '9';
-    $('ev-grade').value = sg;
+    evSetGradeUI(sg);
     evPopulateBooks(sg, sb);
     $('ev-page').value = sp;
 
-    $('ev-grade').addEventListener('change', function () {
-      var ng = $('ev-grade').value;
-      lsSet('deskos_ev_grade', ng);
-      evPopulateBooks(ng, '');
-    }, false);
+    var gbtns = $('ev-grades').getElementsByTagName('button');
+    var i;
+    for (i = 0; i < gbtns.length; i++) {
+      gbtns[i].addEventListener('click', function () {
+        var ng = this.getAttribute('data-g');
+        evSetGradeUI(ng);
+        lsSet('deskos_ev_grade', ng);
+        evPopulateBooks(ng, '');
+      }, false);
+    }
     $('ev-book').addEventListener('change', function () {
       lsSet('deskos_ev_book', $('ev-book').value);
     }, false);
@@ -3518,8 +3597,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       if ((e.keyCode || e.which) === 13) { evFetch(); }
     }, false);
     $('ev-note-all').addEventListener('click', function () {
-      var parts = [], i;
-      for (i = 0; i < evLastAnswers.length; i++) parts.push(evLastAnswers[i].text);
+      var parts = [], j;
+      for (j = 0; j < evLastAnswers.length; j++) parts.push(evLastAnswers[j].text);
       if (parts.length > 0) evAddTextToNotes(parts.join('\n'));
     }, false);
     $('ev-lb-close').addEventListener('click', evCloseLb, false);
