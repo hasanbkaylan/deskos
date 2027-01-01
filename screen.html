@@ -248,7 +248,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 .msg-ok{color:#66e0a3;font-size:11px;margin-top:4px}
 
 /* ===== dock (iOS 9 Safari'de milimetrik ortalı) ===== */
-#dock{position:fixed;bottom:10px;left:0;right:0;margin:0 auto;width:358px;z-index:950;height:60px;padding:6px 10px;
+#dock{position:fixed;bottom:10px;left:0;right:0;margin:0 auto;width:414px;z-index:950;height:60px;padding:6px 10px;
   background:#14141f;border:1px solid rgba(255,255,255,.20);border-radius:18px;
   white-space:nowrap;text-align:center;font-size:0;line-height:0;overflow:hidden}
 .dock-item{display:inline-block;vertical-align:top;position:relative;
@@ -423,6 +423,36 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 .notif-item.swiping{-webkit-transition:none;transition:none}
 .notif-del-btn{background:none;border:0;color:#ff8a80;font-size:15px;line-height:1;padding:0 3px;cursor:pointer;margin-left:6px}
 
+
+/* ===== EvvelCevap ===== */
+#win-evvel .w-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ev-controls{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px;margin-bottom:8px}
+.ev-sel{width:100%;margin-top:4px;padding:7px 9px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(15,18,32,.88);color:#f3f5fc;font-size:13px;outline:none}
+.ev-row{display:-webkit-box;display:-webkit-flex;display:flex;margin-top:6px;-webkit-align-items:center;align-items:center}
+.ev-row > *{margin-right:6px}
+.ev-row > *:last-child{margin-right:0}
+.ev-page-inp{width:76px;text-align:center;padding:6px 6px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(15,18,32,.88);color:#fff;font-size:14px;font-weight:700;outline:none}
+.ev-sec-title{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:#5eead4;margin:10px 0 6px}
+.ev-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:6px;margin-bottom:8px;text-align:center}
+.ev-card img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;cursor:pointer}
+.ev-card-hint{font-size:10px;color:#9aa4c4;margin-top:4px}
+.ev-ans{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  border-left:3px solid #5eead4;border-radius:8px;padding:8px 10px;margin-bottom:6px;
+  font-size:13px;line-height:1.45;color:#eef2ff;word-wrap:break-word}
+.ev-ans img{max-width:100%;height:auto;border-radius:6px;display:block;margin-top:6px;cursor:pointer}
+.ev-ans-acts{margin-top:6px}
+.ev-empty{text-align:center;color:#9aa4c4;font-size:12px;padding:18px 8px}
+.ev-err{background:rgba(255,95,86,.14);border:1px solid rgba(255,95,86,.35);
+  border-radius:8px;padding:8px 10px;color:#ffd0cd;font-size:12px;margin-top:6px}
+#ev-lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2600;
+  background:rgba(6,8,16,.94);text-align:center;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px}
+#ev-lightbox.open{display:block}
+#ev-lb-img{max-width:100%;height:auto;border-radius:8px;margin-top:34px}
+#ev-lb-close{position:fixed;top:12px;right:14px;z-index:2601}
 
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
@@ -657,6 +687,39 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     </div>
   </div>
 
+  <!-- 4.8) EVVELCEVAP PENCERESİ -->
+  <div class="win hidden" id="win-evvel" data-title="EvvelCevap">
+    <div class="w-head">
+      <div class="w-dots">
+        <button class="w-btn w-close" type="button" title="Kapat" aria-label="Kapat">&times;</button>
+        <button class="w-btn w-min" type="button" title="Küçült" aria-label="Küçült">&minus;</button>
+        <button class="w-btn w-max" type="button" title="Büyüt" aria-label="Büyüt">+</button>
+      </div>
+      <div class="w-title">EvvelCevap</div>
+    </div>
+    <div class="w-body">
+      <div class="ev-controls">
+        <label class="label" style="margin-top:0" for="ev-grade">Sınıf &amp; Ders</label>
+        <select id="ev-grade" class="ev-sel">
+          <option value="9">9. Sınıf</option>
+          <option value="10">10. Sınıf</option>
+          <option value="11">11. Sınıf</option>
+          <option value="12">12. Sınıf</option>
+        </select>
+        <select id="ev-book" class="ev-sel"></select>
+        <div class="ev-row">
+          <button class="btn btn-sm" id="ev-prev" type="button">&minus;</button>
+          <input id="ev-page" class="ev-page-inp" type="number" min="1" max="999" value="10" placeholder="Sayfa">
+          <button class="btn btn-sm" id="ev-next" type="button">+</button>
+          <button class="btn btn-accent btn-sm" id="ev-go" type="button">Getir</button>
+          <button class="btn btn-sm" id="ev-note-all" type="button" style="display:none">+ Notlara</button>
+        </div>
+        <div id="ev-status" class="hint" style="margin-top:6px">Sınıf, ders ve sayfa numarası seçip <b>Getir</b>&apos;e dokun.</div>
+      </div>
+      <div id="ev-results"></div>
+    </div>
+  </div>
+
   <!-- 5) AYARLAR PENCERESİ -->
   <div class="win hidden" id="win-settings" data-title="Ayarlar">
     <div class="w-head">
@@ -753,13 +816,14 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   </button><button class="dock-item" id="dock-timer" type="button" title="Sayaç" aria-label="Sayaç">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#66e0a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
     <i class="dock-dot"></i>
-  </button><button class="dock-item" id="dock-notif" type="button" title="Bildirimler" aria-label="Bildirimler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9f43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notif-badge">0</span><i class="dock-dot"></i></button><button class="dock-item" id="dock-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+  </button><button class="dock-item" id="dock-notif" type="button" title="Bildirimler" aria-label="Bildirimler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff9f43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notif-badge">0</span><i class="dock-dot"></i></button><button class="dock-item" id="dock-evvel" type="button" title="EvvelCevap" aria-label="EvvelCevap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><i class="dock-dot"></i></button><button class="dock-item" id="dock-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8c8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     <i class="dock-dot"></i>
   </button>
 </div>
 
 <div id="notif-toast"><div id="nt-app">BİLDİRİM</div><div id="nt-title"></div><div id="nt-text"></div></div>
+<div id="ev-lightbox"><button class="btn btn-sm" id="ev-lb-close" type="button">Kapat &times;</button><img id="ev-lb-img" alt="Cevap kartı"></div>
 <div id="pomo-fs">
   <div id="pf-aura"></div>
   <button class="btn btn-sm" id="pf-close" type="button">Çıkış &times;</button>
@@ -882,7 +946,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
   /* ===== pencere yöneticisi ===== */
   var zTop = 20;
-  var winIds = ['music', 'media', 'notes', 'timer', 'notif', 'settings'];
+  var winIds = ['music', 'media', 'notes', 'timer', 'notif', 'evvel', 'settings'];
   var desktop = $('desktop');
   function winEl(name) { return $('win-' + name); }
   function dockEl(name) { return $('dock-' + name); }
@@ -1024,8 +1088,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var dw = desktop.clientWidth || 1024;
     var dh = desktop.clientHeight || 654;
     var isLand = dw >= 780;
-    var m = winEl('music'), md = winEl('media'), nt = winEl('notes'), tm = winEl('timer'), st = winEl('settings');
-    var all = [m, md, nt, tm, st], i;
+    var m = winEl('music'), md = winEl('media'), nt = winEl('notes'), tm = winEl('timer'), nf = winEl('notif'), ev = winEl('evvel'), st = winEl('settings');
+    var all = [m, md, nt, tm, nf, ev, st], i;
     for (i = 0; i < all.length; i++) all[i].className = all[i].className.replace(/\s*maxed/g, '');
 
     if (isLand) {
@@ -1034,6 +1098,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       md.style.left = (pad * 2 + leftW) + 'px'; md.style.top = '14px'; md.style.width = Math.max(300, rightW) + 'px'; md.style.height = Math.min(dh - 28, 580) + 'px';
       nt.style.left = '90px'; nt.style.top = '60px'; nt.style.width = '460px'; nt.style.height = '400px';
       tm.style.left = '260px'; tm.style.top = '90px'; tm.style.width = '360px'; tm.style.height = '290px';
+      nf.style.left = '140px'; nf.style.top = '46px'; nf.style.width = '440px'; nf.style.height = '480px';
+      ev.style.left = '110px'; ev.style.top = '30px'; ev.style.width = '540px'; ev.style.height = Math.min(dh - 60, 560) + 'px';
       st.style.left = '200px'; st.style.top = '50px'; st.style.width = '460px'; st.style.height = '460px';
     } else {
       var w = Math.max(290, dw - 24);
@@ -1041,6 +1107,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       md.style.left = '12px'; md.style.top = (Math.round(dh * 0.45) + 22) + 'px'; md.style.width = w + 'px'; md.style.height = Math.round(dh * 0.50) + 'px';
       nt.style.left = '12px'; nt.style.top = '20px'; nt.style.width = w + 'px'; nt.style.height = Math.round(dh * 0.62) + 'px';
       tm.style.left = '12px'; tm.style.top = '40px'; tm.style.width = w + 'px'; tm.style.height = '290px';
+      nf.style.left = '12px'; nf.style.top = '20px'; nf.style.width = w + 'px'; nf.style.height = Math.round(dh * 0.72) + 'px';
+      ev.style.left = '12px'; ev.style.top = '18px'; ev.style.width = w + 'px'; ev.style.height = Math.round(dh * 0.78) + 'px';
       st.style.left = '12px'; st.style.top = '20px'; st.style.width = w + 'px'; st.style.height = Math.round(dh * 0.72) + 'px';
     }
     m.className = m.className.replace(/\s*hidden/g, '');
@@ -3020,6 +3088,445 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   nfUpdateBadge();
   renderNotifs();
   restartNotifLoop();
+
+  /* ===== EvvelCevap (CleanRead ES5 uyumlu) ===== */
+  var EV_ENDPOINT = 'https://bold-haze-8d0d.hasanberatkaylan.workers.dev';
+  var EV_KITAPLAR = {"9": [{"id": "turk-dili-ve-edebiyati", "ad": "Türk Dili ve Edebiyatı", "yayin": "MEB Yayınları", "ikon": "auto_stories", "url": "https://evvelcevap.com/9-sinif-turk-dili-ve-edebiyati-ders-kitabi-cevaplari-meb-sayfa-{sayfa}/"}, {"id": "matematik-1", "ad": "Matematik (1. Kitap)", "yayin": "MEB Yayınları", "ikon": "calculate", "url": "https://evvelcevap.com/9-sinif-matematik-ders-kitabi-cevaplari-meb-yayinlari-1-kitap-sayfa-{sayfa}/"}, {"id": "matematik-2", "ad": "Matematik (2. Kitap)", "yayin": "MEB Yayınları", "ikon": "calculate", "url": "https://evvelcevap.com/9-sinif-matematik-ders-kitabi-cevaplari-meb-yayinlari-2-kitap-sayfa-{sayfa}/"}, {"id": "fizik", "ad": "Fizik", "yayin": "MEB Yayınları", "ikon": "bolt", "url": "https://evvelcevap.com/9-sinif-fizik-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "kimya", "ad": "Kimya", "yayin": "MEB Yayınları", "ikon": "science", "url": "https://evvelcevap.com/9-sinif-kimya-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "biyoloji", "ad": "Biyoloji", "yayin": "MEB Yayınları", "ikon": "biotech", "url": "https://evvelcevap.com/9-sinif-biyoloji-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "tarih", "ad": "Tarih", "yayin": "MEB Yayınları", "ikon": "history_edu", "url": "https://evvelcevap.com/9-sinif-tarih-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "cografya", "ad": "Coğrafya", "yayin": "MEB Yayınları", "ikon": "public", "url": "https://evvelcevap.com/9-sinif-cografya-ders-kitabi-cevaplari-meb-sayfa-{sayfa}/"}, {"id": "din-kulturu", "ad": "Din Kültürü ve Ahlak Bilgisi", "yayin": "MEB Yayınları", "ikon": "mosque", "url": "https://evvelcevap.com/9-sinif-din-kulturu-ders-kitabi-cevaplari-meb-sayfa-{sayfa}/"}], "10": [{"id": "turk-dili-ve-edebiyati", "ad": "Türk Dili ve Edebiyatı", "yayin": "MEB Yayınları", "ikon": "auto_stories", "url": "https://evvelcevap.com/10-sinif-turk-dili-ve-edebiyati-ders-kitabi-meb-yayinlari-cevaplari-sayfa-{sayfa}/"}, {"id": "matematik", "ad": "Matematik", "yayin": "MEB Yayınları", "ikon": "calculate", "url": "https://evvelcevap.com/10-sinif-matematik-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "fizik", "ad": "Fizik", "yayin": "MEB Yayınları", "ikon": "bolt", "url": "https://evvelcevap.com/10-sinif-fizik-ders-kitabi-meb-yayinlari-cevaplari-sayfa-{sayfa}/"}, {"id": "kimya", "ad": "Kimya", "yayin": "MEB Yayınları", "ikon": "science", "url": "https://evvelcevap.com/10-sinif-kimya-ders-kitabi-meb-yayinlari-cevaplari-sayfa-{sayfa}/"}, {"id": "biyoloji", "ad": "Biyoloji", "yayin": "MEB Yayınları", "ikon": "biotech", "url": "https://evvelcevap.com/10-sinif-biyoloji-ders-kitabi-meb-yayinlari-cevaplari-sayfa-{sayfa}/"}, {"id": "tarih", "ad": "Tarih", "yayin": "MEB Yayınları", "ikon": "history_edu", "url": "https://evvelcevap.com/10-sinif-tarih-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "cografya", "ad": "Coğrafya", "yayin": "MEB Yayınları", "ikon": "public", "url": "https://evvelcevap.com/10-sinif-cografya-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "felsefe", "ad": "Felsefe", "yayin": "MEB Yayınları", "ikon": "psychology", "url": "https://evvelcevap.com/10-sinif-felsefe-ders-kitabi-cevaplari-sayfa-{sayfa}/"}, {"id": "din-kulturu", "ad": "Din Kültürü ve Ahlak Bilgisi", "yayin": "MEB Yayınları", "ikon": "mosque", "url": "https://evvelcevap.com/10-sinif-din-kulturu-ders-kitabi-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "peygamberimizin-hayati", "ad": "Peygamberimizin Hayatı (Seçmeli)", "yayin": "MEB Yayınları", "ikon": "menu_book", "url": "https://evvelcevap.com/10-sinif-peygamberimizin-hayati-ders-kitabi-cevaplari-sayfa-{sayfa}/"}], "11": [{"id": "turk-dili-ve-edebiyati", "ad": "Türk Dili ve Edebiyatı", "yayin": "MEB Yayınları", "ikon": "auto_stories", "url": "https://evvelcevap.com/11-sinif-turk-dili-ve-edebiyati-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "matematik", "ad": "Matematik", "yayin": "MEB Yayınları", "ikon": "calculate", "url": "https://evvelcevap.com/11-sinif-matematik-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "fizik", "ad": "Fizik", "yayin": "MEB Yayınları", "ikon": "bolt", "url": "https://evvelcevap.com/11-sinif-fizik-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "kimya", "ad": "Kimya", "yayin": "MEB Yayınları", "ikon": "science", "url": "https://evvelcevap.com/11-sinif-kimya-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "biyoloji", "ad": "Biyoloji", "yayin": "MEB Yayınları", "ikon": "biotech", "url": "https://evvelcevap.com/11-sinif-biyoloji-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "tarih", "ad": "Tarih", "yayin": "MEB Yayınları", "ikon": "history_edu", "url": "https://evvelcevap.com/11-sinif-tarih-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "cografya", "ad": "Coğrafya", "yayin": "MEB Yayınları", "ikon": "public", "url": "https://evvelcevap.com/11-sinif-cografya-kitabi-cevaplari-sayfa-{sayfa}/"}, {"id": "felsefe", "ad": "Felsefe", "yayin": "MEB Yayınları", "ikon": "psychology", "url": "https://evvelcevap.com/11-sinif-felsefe-ders-kitabi-cevaplari-sayfa-{sayfa}/"}, {"id": "din-kulturu", "ad": "Din Kültürü ve Ahlak Bilgisi", "yayin": "MEB Yayınları", "ikon": "mosque", "url": "https://evvelcevap.com/11-sinif-din-kulturu-ders-kitabi-cevaplari-sayfa-{sayfa}/"}], "12": [{"id": "turk-dili-ve-edebiyati", "ad": "Türk Dili ve Edebiyatı", "yayin": "MEB Yayınları", "ikon": "auto_stories", "url": "https://evvelcevap.com/12-sinif-turk-dili-ve-edebiyati-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "matematik", "ad": "Matematik", "yayin": "MEB Yayınları", "ikon": "calculate", "url": "https://evvelcevap.com/12-sinif-matematik-meb-yayinlari-ders-kitabi-cevaplari-sayfa-{sayfa}/"}, {"id": "fizik", "ad": "Fizik", "yayin": "MEB Yayınları", "ikon": "bolt", "url": "https://evvelcevap.com/12-sinif-fizik-meb-yayinlari-ders-kitabi-cevaplari-sayfa-{sayfa}/"}, {"id": "kimya", "ad": "Kimya", "yayin": "MEB Yayınları", "ikon": "science", "url": "https://evvelcevap.com/12-sinif-kimya-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "biyoloji", "ad": "Biyoloji", "yayin": "MEB Yayınları", "ikon": "biotech", "url": "https://evvelcevap.com/12-sinif-biyoloji-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "inkilap-tarihi", "ad": "T.C. İnkılap Tarihi ve Atatürkçülük", "yayin": "MEB Yayınları", "ikon": "history_edu", "url": "https://evvelcevap.com/12-sinif-inkilap-tarihi-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}, {"id": "cografya", "ad": "Coğrafya", "yayin": "MEB Yayınları", "ikon": "public", "url": "https://evvelcevap.com/12-sinif-cografya-ders-kitabi-cevaplari-meb-yayinlari-sayfa-{sayfa}/"}]};
+  var EV_SUBJ_ICON_RE = /\/(fen|sosyal|turkce|türkçe|matematik|ingilizce|din|edebiyat|cografya|coğrafya|tarih|fizik|kimya|biyoloji)\.(webp|png|jpe?g|svg)(\?.*)?$/i;
+  var EV_CARD_URL_RE = /cevap[-_]?kart/i;
+  var EV_CARD_TEXT_RE = /cevap\s*kart/i;
+  var EV_CARD_BOX_RE = /cevap[-_]?kart|answer[-_]?card/i;
+  var EV_LIB_RE = /\/cdn-minio\/uploads\/library\//i;
+  var evLastAnswers = [];
+  var evLastMeta = '';
+
+  function evTrim(s) {
+    return String(s || '').replace(/^\s+|\s+$/g, '');
+  }
+  function evXhrText(url, ok, fail) {
+    var x = new XMLHttpRequest();
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      try { x.abort(); } catch (e) {}
+      if (fail) fail('İstek zaman aşımına uğradı.');
+    }, 15000);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || done) return;
+      done = true;
+      clearTimeout(timer);
+      if (x.status >= 200 && x.status < 300) {
+        if (x.responseText && x.responseText.length >= 200) {
+          ok(x.responseText);
+        } else {
+          if (fail) fail('Sayfa içeriği boş döndü.');
+        }
+      } else {
+        if (fail) fail('İçerik alınamadı (HTTP ' + x.status + ').');
+      }
+    };
+    try {
+      x.open('GET', url, true);
+      x.send(null);
+    } catch (e) {
+      if (!done) {
+        done = true;
+        clearTimeout(timer);
+        if (fail) fail('Bağlantı hatası.');
+      }
+    }
+  }
+  function evBuildUrl(tpl, pageNo) {
+    if (!tpl || !pageNo) return '';
+    if (tpl.indexOf('{sayfa}') !== -1) {
+      return tpl.replace('{sayfa}', String(pageNo));
+    }
+    return tpl.replace(/\/?$/, '') + '-sayfa-' + pageNo + '/';
+  }
+  function evOrigin(url) {
+    var m = String(url || '').match(/^(https?:\/\/[^\/]+)/i);
+    return m ? m[1] : 'https://evvelcevap.com';
+  }
+  function evClosest(el, tags) {
+    var cur = el;
+    var up = '|' + tags.toUpperCase() + '|';
+    while (cur && cur.nodeType === 1) {
+      if (cur.tagName && up.indexOf('|' + cur.tagName.toUpperCase() + '|') !== -1) return cur;
+      cur = cur.parentNode;
+    }
+    return null;
+  }
+  function evIsCardSrc(src) {
+    return !!(src && EV_CARD_URL_RE.test(src));
+  }
+  function evIsCardImg(img, src, pageNo) {
+    if (!src) return false;
+    if (evIsCardSrc(src)) return true;
+    var alt = img.getAttribute('alt') || '';
+    if (EV_CARD_TEXT_RE.test(alt)) return true;
+    var title = img.getAttribute('title') || '';
+    if (EV_CARD_TEXT_RE.test(title)) return true;
+    var box = evClosest(img, 'FIGURE|DIV|SECTION');
+    if (box) {
+      var marker = (box.className || '') + ' ' + (box.id || '');
+      if (EV_CARD_BOX_RE.test(marker)) return true;
+    }
+    if (pageNo && EV_LIB_RE.test(src)) {
+      var pageRe = new RegExp('sayfa[-_]?' + pageNo + '(?:[^0-9]|$)', 'i');
+      if (pageRe.test(src)) return true;
+    }
+    return false;
+  }
+  function evIsJunkSrc(src, pageNo, isCard) {
+    if (!src) return true;
+    if (/^data:/i.test(src)) return true;
+    if (/\.gif(\?.*)?$/i.test(src)) return true;
+    if (EV_SUBJ_ICON_RE.test(src)) return true;
+    if (EV_LIB_RE.test(src)) {
+      if (evIsCardSrc(src)) return false;
+      if (pageNo) {
+        var pageRe = new RegExp('sayfa[-_]?' + pageNo + '(?:[^0-9]|$)', 'i');
+        if (pageRe.test(src)) return false;
+      }
+      if (isCard) return false;
+      return true;
+    }
+    if (/\/legacy-media\//i.test(src)) return true;
+    if (/logo|avatar|banner|icon|pixel|emoji|quick|share|gravatar/i.test(src)) return true;
+    return false;
+  }
+  function evNormUrl(raw, origin) {
+    if (!raw) return '';
+    var src = evTrim(raw);
+    if (!src || /^data:/i.test(src)) return '';
+    if (src.indexOf('//') === 0) src = 'https:' + src;
+    else if (src.indexOf('/') === 0 && origin) src = origin + src;
+    return src;
+  }
+  function evFirstSrcset(srcset) {
+    if (!srcset) return '';
+    var parts = String(srcset).split(',');
+    var i, entry, url;
+    for (i = 0; i < parts.length; i++) {
+      entry = evTrim(parts[i]);
+      if (!entry) continue;
+      url = entry.split(/\s+/)[0];
+      if (url && !/^data:/i.test(url)) return url;
+    }
+    return '';
+  }
+  function evResolveImg(img, origin) {
+    if (!img) return '';
+    var cands = [
+      img.getAttribute('data-src'),
+      img.getAttribute('data-lazy-src'),
+      img.getAttribute('data-original'),
+      img.getAttribute('data-full-src'),
+      img.getAttribute('src')
+    ];
+    var i, u, pic, srcs;
+    for (i = 0; i < cands.length; i++) {
+      u = evNormUrl(cands[i], origin);
+      if (u) return u;
+    }
+    u = evNormUrl(evFirstSrcset(img.getAttribute('data-srcset') || img.getAttribute('srcset')), origin);
+    if (u) return u;
+    pic = evClosest(img, 'PICTURE');
+    if (pic) {
+      srcs = pic.querySelectorAll('source');
+      for (i = 0; i < srcs.length; i++) {
+        u = evNormUrl(evFirstSrcset(srcs[i].getAttribute('data-srcset') || srcs[i].getAttribute('srcset')), origin);
+        if (u) return u;
+      }
+    }
+    return '';
+  }
+  function evNodeText(node) {
+    return evTrim(node ? (node.innerText || node.textContent || '') : '');
+  }
+  function evExtract(html, origin, pageNo) {
+    var doc = null;
+    try {
+      doc = (new DOMParser()).parseFromString(html, 'text/html');
+    } catch (e) {
+      return { answerCards: [], answers: [], images: [] };
+    }
+    var content = doc.querySelector('.entry-content, article, .post-content, main') || doc.body;
+    if (!content) return { answerCards: [], answers: [], images: [] };
+
+    var junk = [
+      'script', 'style', 'noscript', 'iframe',
+      '.adsbygoogle', '.ad', '.reklam', '.advertisement',
+      '.yararli-linkler', '.reactions', '.emoji-picker',
+      '.post-share', 'nav', 'header', 'footer', '.comments', '#comments'
+    ];
+    var i, j, els, el;
+    for (i = 0; i < junk.length; i++) {
+      els = content.querySelectorAll(junk[i]);
+      for (j = 0; j < els.length; j++) {
+        el = els[j];
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }
+    }
+
+    var cardSeen = {};
+    var consumed = {};
+    var answerCards = [];
+    var imgs = content.querySelectorAll('img');
+    var src, ogMeta, ogUrl;
+    for (i = 0; i < imgs.length; i++) {
+      src = evResolveImg(imgs[i], origin);
+      if (!src) continue;
+      if (!evIsCardImg(imgs[i], src, pageNo)) continue;
+      if (evIsJunkSrc(src, pageNo, true)) continue;
+      if (cardSeen[src]) continue;
+      cardSeen[src] = true;
+      consumed[src] = true;
+      answerCards.push(src);
+    }
+
+    if (answerCards.length === 0) {
+      ogMeta = doc.querySelector('meta[property="og:image"], meta[name="twitter:image"]');
+      ogUrl = evNormUrl(ogMeta ? ogMeta.getAttribute('content') : '', origin);
+      if (ogUrl && evIsCardSrc(ogUrl) && !evIsJunkSrc(ogUrl, pageNo, true)) {
+        cardSeen[ogUrl] = true;
+        consumed[ogUrl] = true;
+        answerCards.push(ogUrl);
+      }
+    }
+
+    function findAnsImg(node) {
+      var local = node.querySelector('img');
+      var s;
+      if (local) {
+        s = evResolveImg(local, origin);
+        if (s && !consumed[s] && !evIsJunkSrc(s, pageNo, false)) return s;
+      }
+      var sib = node.nextElementSibling;
+      var hops = 0;
+      var st, found;
+      while (sib && hops < 6) {
+        st = evNodeText(sib);
+        if (/\b(Cevap|Soru)\s*:/i.test(st)) break;
+        found = sib.tagName === 'IMG' ? sib : sib.querySelector('img');
+        if (found) {
+          s = evResolveImg(found, origin);
+          if (s && !consumed[s] && !evIsJunkSrc(s, pageNo, false)) return s;
+        }
+        sib = sib.nextElementSibling;
+        hops++;
+      }
+      return '';
+    }
+
+    var seenTxt = {};
+    var answers = [];
+    var nodes = content.querySelectorAll('p, li, div');
+    var n, txt, inlineImg;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      if (n.querySelector('p, li, div')) continue;
+      txt = evNodeText(n);
+      if (!txt || txt.length < 3) continue;
+      if (txt.indexOf('ulaşabilmek ve dersinizi') !== -1 || txt.indexOf('aşağıdaki yayınımızı') !== -1) continue;
+      if (!/\b(Cevap|Soru)\s*:/i.test(txt)) continue;
+      if (txt.length > 12) {
+        if (seenTxt[txt]) continue;
+        seenTxt[txt] = true;
+      }
+      inlineImg = '';
+      if (/Cevap\s*:\s*$/i.test(txt)) {
+        inlineImg = findAnsImg(n);
+        if (inlineImg) consumed[inlineImg] = true;
+      }
+      answers.push({ text: txt, inlineImage: inlineImg });
+    }
+
+    var imgSeen = {};
+    var images = [];
+    for (i = 0; i < imgs.length; i++) {
+      src = evResolveImg(imgs[i], origin);
+      if (!src) continue;
+      if (evIsJunkSrc(src, pageNo, false)) continue;
+      if (consumed[src] || imgSeen[src]) continue;
+      imgSeen[src] = true;
+      images.push(src);
+    }
+
+    return { answerCards: answerCards, answers: answers, images: images };
+  }
+
+  function evOpenLb(src) {
+    var lb = $('ev-lightbox');
+    var img = $('ev-lb-img');
+    if (!lb || !img || !src) return;
+    img.src = src;
+    if (lb.className.indexOf('open') === -1) lb.className += ' open';
+  }
+  function evCloseLb() {
+    var lb = $('ev-lightbox');
+    var img = $('ev-lb-img');
+    if (!lb || !img) return;
+    lb.className = lb.className.replace(/\s*open/g, '');
+    img.src = '';
+  }
+
+  function evPopulateBooks(grade, preferId) {
+    var list = EV_KITAPLAR[String(grade)] || [];
+    var sel = $('ev-book');
+    var h = '', i, picked = '';
+    for (i = 0; i < list.length; i++) {
+      h += '<option value="' + escHtml(list[i].id) + '">' + escHtml(list[i].ad) + '</option>';
+      if (preferId && list[i].id === preferId) picked = list[i].id;
+    }
+    sel.innerHTML = h;
+    if (picked) sel.value = picked;
+    else if (list.length > 0) sel.value = list[0].id;
+  }
+  function evGetSelectedBook() {
+    var g = $('ev-grade').value;
+    var bid = $('ev-book').value;
+    var list = EV_KITAPLAR[String(g)] || [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].id === bid) return list[i];
+    }
+    return list.length > 0 ? list[0] : null;
+  }
+  function evAddTextToNotes(txt) {
+    var na = $('notes-area');
+    var head = evLastMeta ? '[' + evLastMeta + ']\n' : '[EvvelCevap]\n';
+    na.value = (na.value ? na.value + '\n\n' : '') + head + txt;
+    lsSet('deskos_notes', na.value);
+    $('notes-saved').textContent = 'EvvelCevap eklendi';
+    focusWin('notes', true);
+    pulseAmbilight('94,234,212', 1100);
+  }
+  function evRender(data, meta) {
+    var box = $('ev-results');
+    var noteAllBtn = $('ev-note-all');
+    evLastAnswers = data.answers || [];
+    evLastMeta = meta || '';
+    noteAllBtn.style.display = evLastAnswers.length > 0 ? 'inline-block' : 'none';
+
+    var h = '', i;
+    if (data.answerCards && data.answerCards.length > 0) {
+      h += '<div class="ev-sec-title">Cevap Kartları (' + data.answerCards.length + ')</div>';
+      for (i = 0; i < data.answerCards.length; i++) {
+        h += '<div class="ev-card">'
+          + '<img src="' + escHtml(data.answerCards[i]) + '" data-ev-zoom="' + escHtml(data.answerCards[i]) + '" alt="Cevap kartı">'
+          + '<div class="ev-card-hint">Büyütmek için görsele dokun</div>'
+          + '</div>';
+      }
+    }
+    if (data.answers && data.answers.length > 0) {
+      h += '<div class="ev-sec-title">Cevaplar (' + data.answers.length + ')</div>';
+      for (i = 0; i < data.answers.length; i++) {
+        h += '<div class="ev-ans">' + escHtml(data.answers[i].text);
+        if (data.answers[i].inlineImage) {
+          h += '<img src="' + escHtml(data.answers[i].inlineImage) + '" data-ev-zoom="' + escHtml(data.answers[i].inlineImage) + '" alt="Çözüm">';
+        }
+        h += '</div>';
+      }
+    }
+    if (data.images && data.images.length > 0 && (!data.answerCards || data.answerCards.length === 0)) {
+      h += '<div class="ev-sec-title">Sayfa Görselleri (' + data.images.length + ')</div>';
+      for (i = 0; i < data.images.length; i++) {
+        h += '<div class="ev-card">'
+          + '<img src="' + escHtml(data.images[i]) + '" data-ev-zoom="' + escHtml(data.images[i]) + '" alt="Sayfa görseli">'
+          + '<div class="ev-card-hint">Büyütmek için görsele dokun</div>'
+          + '</div>';
+      }
+    }
+    if (!h) {
+      h = '<div class="ev-empty">Bu sayfada gösterilecek cevap kartı veya metin bulunamadı.<br>Başka bir sayfa numarası dene.</div>';
+    }
+    box.innerHTML = h;
+
+    var imgs = box.getElementsByTagName('img');
+    for (i = 0; i < imgs.length; i++) {
+      imgs[i].addEventListener('click', function () {
+        var z = this.getAttribute('data-ev-zoom') || this.src;
+        evOpenLb(z);
+      }, false);
+    }
+  }
+  function evFetch() {
+    var book = evGetSelectedBook();
+    var p = parseInt($('ev-page').value, 10);
+    if (!book) {
+      $('ev-status').textContent = 'Lütfen bir ders seç.';
+      return;
+    }
+    if (isNaN(p) || p < 1) {
+      $('ev-status').textContent = 'Geçerli bir sayfa numarası gir.';
+      return;
+    }
+    var g = $('ev-grade').value;
+    lsSet('deskos_ev_grade', g);
+    lsSet('deskos_ev_book', book.id);
+    lsSet('deskos_ev_page', String(p));
+
+    var targetUrl = evBuildUrl(book.url, p);
+    var reqUrl = EV_ENDPOINT + '/?url=' + encodeURIComponent(targetUrl);
+    var meta = g + '. Sınıf ' + book.ad + ' · Sayfa ' + p;
+    $('ev-status').textContent = meta + ' yükleniyor…';
+    $('ev-results').innerHTML = '<div class="ev-empty">Cevaplar getiriliyor…</div>';
+    $('ev-note-all').style.display = 'none';
+
+    evXhrText(reqUrl, function (html) {
+      var parsed = evExtract(html, evOrigin(targetUrl), p);
+      $('ev-status').textContent = meta;
+      evRender(parsed, meta);
+      pulseAmbilight('94,234,212', 700);
+    }, function (errMsg) {
+      $('ev-status').textContent = 'Hata: ' + errMsg;
+      $('ev-results').innerHTML = '<div class="ev-err">' + escHtml(errMsg || 'İçerik şu anda alınamadı.')
+        + ' Lütfen birkaç saniye sonra tekrar dene.</div>';
+    });
+  }
+
+  (function initEvvel() {
+    var sg = lsGet('deskos_ev_grade', '9');
+    var sb = lsGet('deskos_ev_book', '');
+    var sp = lsGet('deskos_ev_page', '10');
+    if (!EV_KITAPLAR[String(sg)]) sg = '9';
+    $('ev-grade').value = sg;
+    evPopulateBooks(sg, sb);
+    $('ev-page').value = sp;
+
+    $('ev-grade').addEventListener('change', function () {
+      var ng = $('ev-grade').value;
+      lsSet('deskos_ev_grade', ng);
+      evPopulateBooks(ng, '');
+    }, false);
+    $('ev-book').addEventListener('change', function () {
+      lsSet('deskos_ev_book', $('ev-book').value);
+    }, false);
+    $('ev-go').addEventListener('click', evFetch, false);
+    $('ev-prev').addEventListener('click', function () {
+      var v = parseInt($('ev-page').value, 10) || 1;
+      if (v > 1) { $('ev-page').value = String(v - 1); evFetch(); }
+    }, false);
+    $('ev-next').addEventListener('click', function () {
+      var v = parseInt($('ev-page').value, 10) || 1;
+      $('ev-page').value = String(v + 1);
+      evFetch();
+    }, false);
+    $('ev-page').addEventListener('keydown', function (e) {
+      if ((e.keyCode || e.which) === 13) { evFetch(); }
+    }, false);
+    $('ev-note-all').addEventListener('click', function () {
+      var parts = [], i;
+      for (i = 0; i < evLastAnswers.length; i++) parts.push(evLastAnswers[i].text);
+      if (parts.length > 0) evAddTextToNotes(parts.join('\n'));
+    }, false);
+    $('ev-lb-close').addEventListener('click', evCloseLb, false);
+    $('ev-lightbox').addEventListener('click', function (e) {
+      if (e.target === $('ev-lightbox')) evCloseLb();
+    }, false);
+  })();
 
   /* ===== başlat ===== */
   if (!pairCode || pairCode.length !== 6) pairCode = genCode();
