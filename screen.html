@@ -481,6 +481,12 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #ev-lb-img{max-width:100%;height:auto;border-radius:8px;margin-top:36px}
 #ev-lb-close{position:fixed;top:12px;right:14px;z-index:2601}
 
+/* ===== Ekran Koruma (Pixel Shift + Otomatik Karartma) ===== */
+#dim-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;
+  pointer-events:none;z-index:2400;-webkit-transition:opacity 1.5s ease;transition:opacity 1.5s ease}
+#dim-overlay.dimmed{opacity:.30}
+#menubar,#desktop,#dock{-webkit-transition:-webkit-transform 1.2s ease;transition:transform 1.2s ease}
+
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
   #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
@@ -828,6 +834,21 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         <div class="hint">
           Safari’de <b>Paylaş → Ana Ekrana Ekle</b> yaptığınızda üst durum çubuğu için boşluk otomatik bırakılır.
         </div>
+      <div class="card" style="margin-top:8px">
+        <h4>Ekran Koruma (Hayalet İz Önleme)</h4>
+        <div class="hint" style="margin-top:0">
+          İçerikler hiç değişmeden her 2 dk&apos;da <b>1–2 px</b> mikro kaydırma yapar; dokunulmadığında ekranı hafif karartıp paneli dinlendirir.
+        </div>
+        <div style="margin-top:6px">
+          <button class="btn btn-sm" id="btn-ps-toggle" type="button">Piksel Kaydırma: Açık</button>
+          <button class="btn btn-sm" id="btn-dim-toggle" type="button">Otomatik Karartma: Açık</button>
+        </div>
+        <div class="tz-row" id="dim-min-row" style="margin-top:6px">
+          <button class="btn btn-sm" data-dim-min="2" type="button">2 dk</button>
+          <button class="btn btn-sm" data-dim-min="5" type="button">5 dk</button>
+          <button class="btn btn-sm" data-dim-min="10" type="button">10 dk</button>
+        </div>
+      </div>
         <div id="set-msg"></div>
       </div>
     </div>
@@ -857,6 +878,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
 <div id="notif-toast"><div id="nt-app">BİLDİRİM</div><div id="nt-title"></div><div id="nt-text"></div></div>
 <div id="ev-lightbox"><button class="btn btn-sm" id="ev-lb-close" type="button">Kapat &times;</button><img id="ev-lb-img" alt="Cevap kartı"></div>
+<div id="dim-overlay"></div>
 <div id="pomo-fs">
   <div id="pf-aura"></div>
   <button class="btn btn-sm" id="pf-close" type="button">Çıkış &times;</button>
@@ -2679,7 +2701,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   function startTimer() {
     if (tRunning) return;
     tRunning = true;
-    pulseAmbilight(tLabel === 'MOLA' ? '167,139,250' : '102,224,163', 1000);
     renderTimer();
     tInt = setInterval(function () {
       if (tMode === 'up') {
@@ -2716,7 +2737,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var fs = $('pomo-fs');
     if (on) {
       if (fs.className.indexOf('show') === -1) fs.className += ' show';
-      pulseAmbilight(tLabel === 'MOLA' ? '167,139,250' : '102,224,163', 900);
     } else {
       fs.className = fs.className.replace(/\s*show/g, '');
     }
@@ -2727,12 +2747,11 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var mins = Math.max(1, Math.round(elapsed / 60));
     stopTimer();
     addStudyRecord(activeSubject, mins, tLabel);
-    pulseAmbilight('102,224,163', 1300);
   }
   window.__deskosTimerCmd = function (msg) {
     if (msg.subject) setSubject(msg.subject);
     if (msg.action === 'start') startTimer();
-    else if (msg.action === 'pause') { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); }
+    else if (msg.action === 'pause') { stopTimer(); sendSyncToPhone(); }
     else if (msg.action === 'reset') { if (tMode === 'up') setPreset(0, 'up', 'KRONOMETRE'); else setPreset(25 * 60, 'down', 'POMODORO'); }
     else if (msg.action === 'preset') setPreset(parseInt(msg.sec, 10) || 1500, msg.mode || 'down', msg.label || 'POMODORO');
     else if (msg.action === 'fullscreen') openPomoFs(!!msg.on);
@@ -2744,16 +2763,16 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('t-p45').addEventListener('click', function () { setPreset(45 * 60, 'down', 'DERS'); }, false);
   $('t-sw').addEventListener('click', function () { setPreset(0, 'up', 'KRONOMETRE'); }, false);
   $('t-reset').addEventListener('click', function () { if (tMode === 'up') setPreset(0, 'up', 'KRONOMETRE'); else setPreset(25 * 60, 'down', 'POMODORO'); }, false);
-  $('t-start').addEventListener('click', function () { if (tRunning) { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); } else startTimer(); }, false);
+  $('t-start').addEventListener('click', function () { if (tRunning) { stopTimer(); sendSyncToPhone(); } else startTimer(); }, false);
   $('t-save-now').addEventListener('click', saveElapsedNow, false);
   $('t-fullscreen').addEventListener('click', function () { openPomoFs(true); }, false);
   $('mb-timer').addEventListener('click', function () { openPomoFs(true); }, false);
   $('pf-close').addEventListener('click', function () { openPomoFs(false); }, false);
-  $('pf-start').addEventListener('click', function () { if (tRunning) { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); } else startTimer(); }, false);
+  $('pf-start').addEventListener('click', function () { if (tRunning) { stopTimer(); sendSyncToPhone(); } else startTimer(); }, false);
   $('pf-plus5').addEventListener('click', function () { if (tMode === 'down') { tSec += 300; tTotalSec += 300; renderTimer(); sendSyncToPhone(); } }, false);
   $('pf-brk').addEventListener('click', function () { setPreset(5 * 60, 'down', 'MOLA'); startTimer(); }, false);
   $('pf-save').addEventListener('click', function () { saveElapsedNow(); openPomoFs(false); }, false);
-  $('btn-sync-phone').addEventListener('click', function () { sendSyncToPhone(); pulseAmbilight('108,196,255', 1000); }, false);
+  $('btn-sync-phone').addEventListener('click', function () { sendSyncToPhone(); }, false);
   $('btn-study-clear').addEventListener('click', function () {
     studyLogs = []; saveStudyLogs(); renderStudy(); sendSyncToPhone();
   }, false);
@@ -2847,16 +2866,33 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
   function nfAppColor(app) {
     var a = (app || '').toLowerCase();
-    if (a.indexOf('whatsapp') > -1) return { cls: 'wa', rgb: '102,224,163' };
-    if (a.indexOf('instagram') > -1 || a.indexOf('youtube') > -1) return { cls: 'ig', rgb: '255,107,114' };
-    if (a.indexOf('discord') > -1 || a.indexOf('slack') > -1) return { cls: 'dc', rgb: '167,139,250' };
-    return { cls: '', rgb: '108,196,255' };
+    if (a.indexOf('whatsapp') > -1) return { hex: '#25d366', rgb: '37,211,102' };
+    if (a.indexOf('instagram') > -1) return { hex: '#e1306c', rgb: '225,48,108' };
+    if (a.indexOf('youtube') > -1) return { hex: '#ff3b30', rgb: '255,59,48' };
+    if (a.indexOf('tiktok') > -1) return { hex: '#25f4ee', rgb: '37,244,238' };
+    if (a.indexOf('snapchat') > -1) return { hex: '#fffc00', rgb: '255,252,0' };
+    if (a.indexOf('telegram') > -1) return { hex: '#29b6f6', rgb: '41,182,246' };
+    if (a.indexOf('discord') > -1) return { hex: '#7289da', rgb: '114,137,218' };
+    if (a.indexOf('twitter') > -1 || a === 'x' || a.indexOf('x ') === 0) return { hex: '#e2e8f0', rgb: '226,232,240' };
+    if (a.indexOf('spotify') > -1 || a.indexOf('sonosphere') > -1) return { hex: '#1db954', rgb: '29,185,84' };
+    if (a.indexOf('gmail') > -1 || a.indexOf('mail') > -1 || a.indexOf('e-posta') > -1 || a.indexOf('outlook') > -1) return { hex: '#ea4335', rgb: '234,67,53' };
+    if (a.indexOf('mesaj') > -1 || a.indexOf('sms') > -1 || a.indexOf('message') > -1) return { hex: '#38bdf8', rgb: '56,189,248' };
+    if (a.indexOf('telefon') > -1 || a.indexOf('arama') > -1 || a.indexOf('phone') > -1 || a.indexOf('call') > -1) return { hex: '#34d399', rgb: '52,211,153' };
+    if (a.indexOf('twitch') > -1) return { hex: '#9146ff', rgb: '145,70,255' };
+    if (a.indexOf('reddit') > -1) return { hex: '#ff4500', rgb: '255,69,0' };
+    if (a.indexOf('slack') > -1 || a.indexOf('teams') > -1 || a.indexOf('zoom') > -1) return { hex: '#a78bfa', rgb: '167,139,250' };
+    if (a.indexOf('takvim') > -1 || a.indexOf('calendar') > -1 || a.indexOf('saat') > -1 || a.indexOf('alarm') > -1 || a.indexOf('hatırlat') > -1) return { hex: '#f59e0b', rgb: '245,158,11' };
+    if (a.indexOf('bank') > -1 || a.indexOf('papara') > -1 || a.indexOf('garanti') > -1 || a.indexOf('akbank') > -1 || a.indexOf('ziraat') > -1 || a.indexOf('enpara') > -1 || a.indexOf('qnb') > -1 || a.indexOf('vakıf') > -1 || a.indexOf('yapı') > -1 || a.indexOf('finans') > -1) return { hex: '#fbbf24', rgb: '251,191,36' };
+    if (a.indexOf('trendyol') > -1 || a.indexOf('hepsiburada') > -1 || a.indexOf('yemeksepeti') > -1 || a.indexOf('getir') > -1 || a.indexOf('amazon') > -1 || a.indexOf('migros') > -1 || a.indexOf('n11') > -1) return { hex: '#f97316', rgb: '249,115,22' };
+    if (a.indexOf('e-okul') > -1 || a.indexOf('eba') > -1 || a.indexOf('classroom') > -1 || a.indexOf('meb') > -1 || a.indexOf('okul') > -1) return { hex: '#5eead4', rgb: '94,234,212' };
+    if (a.indexOf('github') > -1 || a.indexOf('gitlab') > -1) return { hex: '#94a3b8', rgb: '148,163,184' };
+    return { hex: '#6cc4ff', rgb: '108,196,255' };
   }
   function nfShowToast(it) {
     var c = nfAppColor(it.app);
     pulseAmbilight(c.rgb, 1800);
     var t = $('notif-toast');
-    $('nt-app').textContent = it.app || 'BİLDİRİM';
+    $('nt-app').textContent = it.app || 'BİLDİRİM'; $('nt-app').style.color = c.hex;
     $('nt-title').textContent = it.title || '';
     $('nt-text').textContent = it.text || '';
     t.style.borderColor = 'rgba(' + c.rgb + ',.75)';
@@ -2954,8 +2990,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     for (i = 0; i < nfItems.length; i++) {
       it = nfItems[i];
       c = nfAppColor(it.app);
-      h += '<div class="notif-item ' + c.cls + '" data-nf-idx="' + i + '" data-nf-id="' + escHtml(it.id) + '">'
-         + '<div class="notif-top"><b>' + escHtml(it.app || 'Bildirim') + '</b>'
+      h += '<div class="notif-item" style="border-left-color:' + c.hex + '" data-nf-idx="' + i + '" data-nf-id="' + escHtml(it.id) + '">'
+         + '<div class="notif-top"><b style="color:' + c.hex + '">' + escHtml(it.app || 'Bildirim') + '</b>'
          + '<span>' + escHtml(nfFmtTime(it.ts)) + '<button class="notif-del-btn" data-nf-del="' + escHtml(it.id) + '" type="button" title="Sil">&times;</button></span></div>'
          + (it.title ? '<div class="notif-title">' + escHtml(it.title) + '</div>' : '')
          + (it.text ? '<div class="notif-text">' + escHtml(it.text) + '</div>' : '')
@@ -2987,7 +3023,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
           lsSet('deskos_notes', na.value);
           $('notes-saved').textContent = 'Bildirimden eklendi';
           focusWin('notes', true);
-          pulseAmbilight('255,209,102', 1100);
         }, false);
       }
     }
@@ -3453,7 +3488,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     lsSet('deskos_notes', na.value);
     $('notes-saved').textContent = 'EvvelCevap eklendi';
     focusWin('notes', true);
-    pulseAmbilight('94,234,212', 1100);
   }
   function evBindImg(imgEl, rawSrc, cardEl) {
     var triedRaw = false;
@@ -3489,7 +3523,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         proxied = evImgProxy(raw);
         h += '<div class="ev-card" data-ev-card="' + i + '">'
           + '<img src="' + escHtml(proxied) + '" data-ev-raw="' + escHtml(raw) + '" alt="Cevap kartı">'
-          + '<div class="ev-card-cap"><span>Büyütmek için dokun</span><a href="' + escHtml(raw) + '" target="_blank">Orijinal &#8599;</a></div>'
+          + '<div class="ev-card-cap" style="-webkit-justify-content:center;justify-content:center"><span>Büyütmek için dokun</span></div>'
           + '</div>';
       }
     }
@@ -3511,7 +3545,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         proxied = evImgProxy(raw);
         h += '<div class="ev-card" data-ev-card="g' + i + '">'
           + '<img src="' + escHtml(proxied) + '" data-ev-raw="' + escHtml(raw) + '" alt="Sayfa görseli">'
-          + '<div class="ev-card-cap"><span>Görsel ' + (i + 1) + '</span><a href="' + escHtml(raw) + '" target="_blank">Orijinal &#8599;</a></div>'
+          + '<div class="ev-card-cap" style="-webkit-justify-content:center;justify-content:center"><span>Görsel ' + (i + 1) + ' · Büyütmek için dokun</span></div>'
           + '</div>';
       }
     }
@@ -3553,7 +3587,6 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       var parsed = evExtract(html, evOrigin(targetUrl), p);
       $('ev-status').textContent = meta;
       evRender(parsed, meta);
-      pulseAmbilight('94,234,212', 700);
     }, function (errMsg) {
       $('ev-status').textContent = 'Hata: ' + errMsg;
       $('ev-results').innerHTML = '<div class="ev-err">' + escHtml(errMsg || 'İçerik şu anda alınamadı.')
@@ -3605,6 +3638,114 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     $('ev-lightbox').addEventListener('click', function (e) {
       if (e.target === $('ev-lightbox')) evCloseLb();
     }, false);
+  })();
+
+  /* ===== Ekran Koruma: Mikro Piksel Kaydırma + Otomatik Karartma ===== */
+  (function initScreenGuard() {
+    var PS_ON = lsGet('deskos_pshift', '1') !== '0';
+    var DIM_ON = lsGet('deskos_autodim', '1') !== '0';
+    var DIM_MIN = parseInt(lsGet('deskos_autodim_min', '5'), 10);
+    if (isNaN(DIM_MIN) || DIM_MIN < 1) DIM_MIN = 5;
+
+    var psOrbit = [[0, 0], [2, 0], [2, 2], [0, 2], [-2, 2], [-2, 0], [-2, -2], [0, -2]];
+    var psIdx = 0;
+    var psTimer = null;
+    var dimTimer = null;
+    var dimEl = $('dim-overlay');
+    var shiftTargets = [$('menubar'), $('desktop'), $('dock')];
+
+    function applyShift(x, y) {
+      var val = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      var i, el;
+      for (i = 0; i < shiftTargets.length; i++) {
+        el = shiftTargets[i];
+        if (!el) continue;
+        el.style.webkitTransform = val;
+        el.style.transform = val;
+      }
+    }
+    function startShift() {
+      if (psTimer) { clearInterval(psTimer); psTimer = null; }
+      if (!PS_ON) {
+        applyShift(0, 0);
+        return;
+      }
+      psTimer = setInterval(function () {
+        psIdx = (psIdx + 1) % psOrbit.length;
+        applyShift(psOrbit[psIdx][0], psOrbit[psIdx][1]);
+      }, 120000);
+    }
+
+    function clearDim() {
+      if (dimEl) dimEl.className = dimEl.className.replace(/\s*dimmed/g, '');
+    }
+    function setDim() {
+      if (!DIM_ON || !dimEl) return;
+      if (dimEl.className.indexOf('dimmed') === -1) dimEl.className += ' dimmed';
+    }
+    function resetDimTimer() {
+      clearDim();
+      if (dimTimer) { clearTimeout(dimTimer); dimTimer = null; }
+      if (!DIM_ON) return;
+      dimTimer = setTimeout(setDim, DIM_MIN * 60000);
+    }
+
+    function updateGuardUI() {
+      var bp = $('btn-ps-toggle');
+      var bd = $('btn-dim-toggle');
+      if (bp) bp.textContent = 'Piksel Kaydırma: ' + (PS_ON ? 'Açık' : 'Kapalı');
+      if (bd) bd.textContent = 'Otomatik Karartma: ' + (DIM_ON ? 'Açık' : 'Kapalı');
+      var row = $('dim-min-row');
+      if (!row) return;
+      var btns = row.getElementsByTagName('button');
+      var i, m, cls;
+      for (i = 0; i < btns.length; i++) {
+        m = parseInt(btns[i].getAttribute('data-dim-min'), 10);
+        cls = btns[i].className.replace(/\s*btn-accent/g, '');
+        if (m === DIM_MIN) cls += ' btn-accent';
+        btns[i].className = cls;
+      }
+    }
+
+    if ($('btn-ps-toggle')) {
+      $('btn-ps-toggle').addEventListener('click', function () {
+        PS_ON = !PS_ON;
+        lsSet('deskos_pshift', PS_ON ? '1' : '0');
+        startShift();
+        updateGuardUI();
+      }, false);
+    }
+    if ($('btn-dim-toggle')) {
+      $('btn-dim-toggle').addEventListener('click', function () {
+        DIM_ON = !DIM_ON;
+        lsSet('deskos_autodim', DIM_ON ? '1' : '0');
+        resetDimTimer();
+        updateGuardUI();
+      }, false);
+    }
+    var row = $('dim-min-row');
+    if (row) {
+      var btns = row.getElementsByTagName('button');
+      var i;
+      for (i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () {
+          DIM_MIN = parseInt(this.getAttribute('data-dim-min'), 10) || 5;
+          lsSet('deskos_autodim_min', String(DIM_MIN));
+          resetDimTimer();
+          updateGuardUI();
+        }, false);
+      }
+    }
+
+    var evts = ['touchstart', 'mousedown', 'keydown', 'scroll'];
+    var k;
+    for (k = 0; k < evts.length; k++) {
+      document.addEventListener(evts[k], resetDimTimer, false);
+    }
+
+    updateGuardUI();
+    startShift();
+    resetDimTimer();
   })();
 
   /* ===== başlat ===== */
