@@ -65,8 +65,8 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   -webkit-flex-direction:column;flex-direction:column;
   opacity:1;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;
   -webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1);
-  -webkit-transition:-webkit-transform .26s cubic-bezier(.22,.82,.26,1),opacity .2s ease;
-  transition:transform .26s cubic-bezier(.22,.82,.26,1),opacity .2s ease}
+  -webkit-transition:-webkit-transform .40s cubic-bezier(.16,.90,.28,1),opacity .30s ease;
+  transition:transform .40s cubic-bezier(.16,.90,.28,1),opacity .30s ease}
 .win.no-anim{-webkit-transition:none!important;transition:none!important}
 .win.hidden{display:none}
 .win.focused{border-color:rgba(255,255,255,.36);
@@ -267,6 +267,88 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   background:rgba(40,14,16,.88);border:1px solid rgba(255,95,87,.5);
   font-size:11px;color:#ffb3ad;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s;pointer-events:none}
 
+
+/* ===== AMBILIGHT KENAR IŞIK NABZI ===== */
+#ambilight{position:fixed;top:0;left:0;right:0;bottom:0;z-index:990;pointer-events:none;
+  opacity:0;
+  -webkit-box-shadow:inset 0 0 85px 18px rgba(108,196,255,.85),inset 0 0 22px 4px rgba(108,196,255,.95);
+  box-shadow:inset 0 0 85px 18px rgba(108,196,255,.85),inset 0 0 22px 4px rgba(108,196,255,.95);
+  -webkit-transition:opacity .45s ease;transition:opacity .45s ease}
+#ambilight.pulse{opacity:1}
+
+/* ===== iPad 2 BELİRGİN PENCERE & DOCK EFEKTİ ===== */
+@-webkit-keyframes winFlash{
+  0%{border-color:#6cc4ff;-webkit-box-shadow:0 0 0 3px rgba(108,196,255,.7),0 22px 54px rgba(0,0,0,.72)}
+  100%{border-color:rgba(255,255,255,.36);-webkit-box-shadow:0 20px 48px rgba(0,0,0,.64)}
+}
+@keyframes winFlash{
+  0%{border-color:#6cc4ff;box-shadow:0 0 0 3px rgba(108,196,255,.7),0 22px 54px rgba(0,0,0,.72)}
+  100%{border-color:rgba(255,255,255,.36);box-shadow:0 20px 48px rgba(0,0,0,.64)}
+}
+.win.flash-in{-webkit-animation:winFlash .65s ease-out;animation:winFlash .65s ease-out}
+
+/* ===== MENÜ ÇUBUĞU CANLI SAYAÇ ===== */
+#mb-timer{display:none;margin-right:10px;padding:1px 8px;border-radius:10px;
+  background:rgba(102,224,163,.18);border:1px solid rgba(102,224,163,.45);
+  color:#66e0a3;font-size:11px;font-weight:700;letter-spacing:.4px;cursor:pointer}
+#mb-timer.show{display:inline-block}
+#mb-timer.brk{background:rgba(167,139,250,.18);border-color:rgba(167,139,250,.45);color:#c4b5fd}
+
+/* ===== GELİŞMİŞ SAYAÇ & DERS KAYITLARI ===== */
+#win-timer .w-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.subj-row{margin:6px 0 8px;text-align:center}
+.subj-chip{display:inline-block;padding:4px 9px;margin:2px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.20);background:rgba(255,255,255,.07);
+  color:#d8d8e6;font-size:11px;cursor:pointer}
+.subj-chip.active{background:rgba(108,196,255,.25);border-color:#6cc4ff;color:#fff;font-weight:700}
+.subj-custom{display:inline-block;width:110px;padding:4px 8px;margin-top:4px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.20);background:rgba(0,0,0,.35);
+  color:#fff;font-size:11px;outline:none}
+.study-box{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);text-align:left}
+.study-head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;margin-bottom:6px;font-size:11px;color:#b8b8cc}
+.study-head b{color:#66e0a3;font-size:12px}
+.sbar-row{margin:4px 0;font-size:11px}
+.sbar-lbl{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:2px;color:#e0e0ec}
+.sbar-bg{height:6px;border-radius:4px;background:rgba(255,255,255,.10);overflow:hidden}
+.sbar-fill{height:100%;border-radius:4px;background:#6cc4ff}
+.slog-list{margin-top:8px;max-height:130px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.slog-item{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:center;align-items:center;padding:5px 7px;margin-bottom:4px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:11px}
+.slog-meta{color:#9a9ab0;font-size:10px}
+.slog-del{background:none;border:0;color:#ff8a80;font-size:14px;cursor:pointer;padding:0 4px}
+.tz-row{margin-top:5px}
+.tz-row .btn{margin:2px 2px 2px 0;min-width:44px}
+
+/* ===== TAM EKRAN POMODORO OVERLAY ===== */
+#pomo-fs{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:1200;
+  background:#090a12;color:#fff;text-align:center;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-justify-content:center;justify-content:center;
+  -webkit-align-items:center;align-items:center;padding:20px}
+#pomo-fs.show{display:-webkit-box;display:-webkit-flex;display:flex}
+#pf-aura{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%, rgba(102,224,163,.16), transparent 62%);
+  -webkit-transition:background .8s ease;transition:background .8s ease}
+#pomo-fs.brk #pf-aura{background:radial-gradient(circle at 50% 45%, rgba(167,139,250,.20), transparent 62%)}
+#pf-inner{position:relative;z-index:2;width:100%;max-width:680px}
+#pf-badge{display:inline-block;padding:6px 16px;border-radius:20px;
+  border:1px solid rgba(108,196,255,.45);background:rgba(108,196,255,.15);
+  color:#8fd3ff;font-size:14px;font-weight:700;letter-spacing:.8px;margin-bottom:10px}
+#pf-mode{font-size:16px;letter-spacing:3px;color:rgba(255,255,255,.62);font-weight:700}
+#pf-time{font-size:128px;font-weight:700;line-height:1.02;letter-spacing:-3px;
+  margin:10px 0 18px;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(102,224,163,.28)}
+#pomo-fs.brk #pf-time{text-shadow:0 0 40px rgba(167,139,250,.32)}
+#pf-prog-bg{width:82%;max-width:480px;height:10px;border-radius:6px;margin:0 auto 24px;
+  background:rgba(255,255,255,.12);overflow:hidden}
+#pf-prog-fill{height:100%;width:0%;border-radius:6px;background:#66e0a3;
+  -webkit-transition:width .5s linear;transition:width .5s linear}
+#pomo-fs.brk #pf-prog-fill{background:#a78bfa}
+#pf-btns .btn{margin:4px 5px;padding:10px 18px;font-size:14px;border-radius:12px}
+#pf-stats{margin-top:18px;font-size:13px;color:rgba(255,255,255,.62)}
+#pf-close{position:absolute;top:18px;right:20px;z-index:5}
+
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
   #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
@@ -281,6 +363,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   <div class="bl" id="bgB"><div class="bgi"></div></div>
 </div>
 <div id="shade"></div>
+<div id="ambilight"></div>
 
 <!-- Üst Menü Çubuğu -->
 <div id="menubar">
@@ -290,6 +373,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     <span id="mb-active">Müzik</span>
   </div>
   <div id="mb-right">
+    <span id="mb-timer" title="Tam ekran Pomodoro">25:00</span>
     <span id="mb-code"></span>
     <span id="mb-date"></span>
     <span id="mb-clock">00:00</span>
@@ -422,21 +506,45 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
         <button class="w-btn w-min" type="button" title="Küçült" aria-label="Küçült">&minus;</button>
         <button class="w-btn w-max" type="button" title="Büyüt" aria-label="Büyüt">+</button>
       </div>
-      <div class="w-title">Sayaç</div>
+      <div class="w-title">Sayaç &amp; Ders Kaydı</div>
     </div>
     <div class="w-body">
       <div id="timer-wrap">
         <div id="timer-mode">POMODORO</div>
         <div id="timer-display">25:00</div>
+        <div class="subj-row" id="subj-chips">
+          <span class="subj-chip active" data-subj="Matematik">Matematik</span>
+          <span class="subj-chip" data-subj="Fizik">Fizik</span>
+          <span class="subj-chip" data-subj="Kimya">Kimya</span>
+          <span class="subj-chip" data-subj="Türkçe">Türkçe</span>
+          <span class="subj-chip" data-subj="İngilizce">İngilizce</span>
+          <span class="subj-chip" data-subj="Genel">Genel</span>
+          <br>
+          <input class="subj-custom" id="subj-custom" type="text" placeholder="Özel ders...">
+        </div>
         <div id="timer-presets">
           <button class="btn btn-sm" id="t-p25" type="button">25 dk</button>
           <button class="btn btn-sm" id="t-p5" type="button">5 dk mola</button>
           <button class="btn btn-sm" id="t-p45" type="button">45 dk</button>
           <button class="btn btn-sm" id="t-sw" type="button">Kronometre</button>
         </div>
-        <div>
+        <div style="margin-top:6px">
           <button class="btn btn-accent" id="t-start" type="button">Başlat</button>
           <button class="btn" id="t-reset" type="button">Sıfırla</button>
+          <button class="btn btn-sm" id="t-save-now" type="button">Kaydet</button>
+          <button class="btn btn-sm" id="t-fullscreen" type="button" style="border-color:#66e0a3;color:#66e0a3">Tam Ekran</button>
+        </div>
+
+        <div class="study-box">
+          <div class="study-head">
+            <span>Bugün: <b id="study-today">0 dk (0 tur)</b></span>
+            <span>
+              <button class="btn btn-sm" id="btn-sync-phone" type="button">Telefona Gönder</button>
+              <button class="btn btn-sm" id="btn-study-clear" type="button">Temizle</button>
+            </span>
+          </div>
+          <div id="study-bars"></div>
+          <div class="slog-list" id="study-list"></div>
         </div>
       </div>
     </div>
@@ -483,7 +591,36 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
       <div class="card">
         <h4>Görünüm &amp; iPad 2 Tam Ekran</h4>
-        <button class="btn btn-sm" id="btn-wall-toggle" type="button">Duvar Kağıdı: Albüm Rengi</button>
+        <div class="card">
+        <h4>Saat Düzeltme (iPad Saat Farkı)</h4>
+        <div class="hint" style="margin-top:0">
+          iPad sistem saatin 1 saat gerideyse <b>+1</b> seç; masa saati ve ders kayıtların düzelir.<br>
+          Sistem saatini zaten manuel +1 aldıysan Sonosphere süresini buradan dengele.
+        </div>
+        <label class="label">DeskOS Saat Ofseti</label>
+        <div class="tz-row" id="tz-desk-row">
+          <button class="btn btn-sm" data-tz="-2" type="button">-2</button>
+          <button class="btn btn-sm" data-tz="-1" type="button">-1</button>
+          <button class="btn btn-sm" data-tz="0" type="button">0</button>
+          <button class="btn btn-sm" data-tz="1" type="button">+1</button>
+          <button class="btn btn-sm" data-tz="2" type="button">+2</button>
+          <button class="btn btn-sm" data-tz="3" type="button">+3</button>
+        </div>
+        <label class="label">Sonosphere “az önce” Düzeltme</label>
+        <div class="tz-row" id="tz-sono-row">
+          <button class="btn btn-sm" data-stz="-1" type="button">-1 sa</button>
+          <button class="btn btn-sm" data-stz="0" type="button">0</button>
+          <button class="btn btn-sm" data-stz="1" type="button">+1 sa</button>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Telefon Kumandası &amp; Ders Kayıtları</h4>
+        <div class="hint" style="margin-top:0">
+          Telefonda <b>kumanda.html</b> açıp aynı oturum kodunu girerek ders kayıtlarını alabilir, not/pano gönderebilir ve tüm ekranı yönetebilirsin.
+        </div>
+        <div id="set-kumanda-url" style="font-size:11px;color:#6cc4ff;word-break:break-all;margin-top:4px"></div>
+      </div>
+      <button class="btn btn-sm" id="btn-wall-toggle" type="button">Duvar Kağıdı: Albüm Rengi</button>
         <div class="hint">
           Safari’de <b>Paylaş → Ana Ekrana Ekle</b> yaptığınızda üst durum çubuğu için boşluk otomatik bırakılır.
         </div>
@@ -514,6 +651,23 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   </button>
 </div>
 
+<div id="pomo-fs">
+  <div id="pf-aura"></div>
+  <button class="btn btn-sm" id="pf-close" type="button">Çıkış &times;</button>
+  <div id="pf-inner">
+    <div id="pf-badge">Matematik</div>
+    <div id="pf-mode">POMODORO</div>
+    <div id="pf-time">25:00</div>
+    <div id="pf-prog-bg"><div id="pf-prog-fill"></div></div>
+    <div id="pf-btns">
+      <button class="btn btn-accent" id="pf-start" type="button">Başlat</button>
+      <button class="btn" id="pf-plus5" type="button">+5 dk</button>
+      <button class="btn" id="pf-brk" type="button">5 dk Mola</button>
+      <button class="btn" id="pf-save" type="button" style="border-color:#66e0a3;color:#66e0a3">Bitir &amp; Kaydet</button>
+    </div>
+    <div id="pf-stats">Bugün: 0 dk (0 tur)</div>
+  </div>
+</div>
 <div id="err">Sonosphere bağlantı sorunu, tekrar deneniyor…</div>
 
 <script>
@@ -555,12 +709,35 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   }
   updateWallBtn();
 
-  /* ===== saat & tarih ===== */
+  /* ===== ambilight nabız ===== */
+  var ambTimer = null;
+  function pulseAmbilight(rgb, dur) {
+    var el = $('ambilight');
+    if (!el) return;
+    var c = rgb || '108,196,255';
+    var bs = 'inset 0 0 85px 18px rgba(' + c + ',.82),inset 0 0 22px 4px rgba(' + c + ',.96)';
+    el.style.webkitBoxShadow = bs;
+    el.style.boxShadow = bs;
+    if (ambTimer) clearTimeout(ambTimer);
+    el.className = 'pulse';
+    ambTimer = setTimeout(function () { el.className = ''; ambTimer = null; }, dur || 1400);
+  }
+
+  /* ===== saat & tarih (ofset destekli) ===== */
+  var TZ_OFFSET_H = parseInt(lsGet('deskos_tz_offset', '0'), 10);
+  if (isNaN(TZ_OFFSET_H)) TZ_OFFSET_H = 0;
+  var SONO_OFFSET_H = parseInt(lsGet('deskos_sono_offset', '0'), 10);
+  if (isNaN(SONO_OFFSET_H)) SONO_OFFSET_H = 0;
   var DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   var MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
   function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function nowDesk() { return new Date(new Date().getTime() + TZ_OFFSET_H * 3600000); }
+  function todayKey(d) {
+    var x = d || nowDesk();
+    return x.getFullYear() + '-' + two(x.getMonth() + 1) + '-' + two(x.getDate());
+  }
   function tick() {
-    var d = new Date();
+    var d = nowDesk();
     $('mb-clock').textContent = two(d.getHours()) + ':' + two(d.getMinutes());
     $('mb-date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
   }
@@ -639,6 +816,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     return { x: Math.round(dx), y: Math.round(dy) };
   }
 
+  var openTimers = {};
   function focusWin(name, fromDock) {
     var i, w;
     zTop++;
@@ -649,21 +827,25 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var target = winEl(name);
     var wasHidden = target.className.indexOf('hidden') > -1;
     if (hideTimers[name]) { clearTimeout(hideTimers[name]); hideTimers[name] = null; }
-    target.className = target.className.replace(/\s*hidden/g, '');
+    if (openTimers[name]) { clearTimeout(openTimers[name]); openTimers[name] = null; }
+    target.className = target.className.replace(/\s*hidden/g, '').replace(/\s*flash-in/g, '');
     if (target.className.indexOf('focused') === -1) target.className += ' focused';
     target.style.zIndex = '' + zTop;
     $('mb-active').textContent = target.getAttribute('data-title') || '';
     if (wasHidden || fromDock) {
       var dl = getDockDelta(name);
       target.className += ' no-anim';
-      target.style.opacity = '0';
-      target.style.webkitTransform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.16)';
-      target.style.transform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.16)';
-      void target.offsetWidth;
-      target.className = target.className.replace(/\s*no-anim/g, '');
-      target.style.opacity = '1';
-      target.style.webkitTransform = 'translate3d(0,0,0) scale(1)';
-      target.style.transform = 'translate3d(0,0,0) scale(1)';
+      target.style.opacity = '0.08';
+      target.style.webkitTransform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.18)';
+      target.style.transform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.18)';
+      openTimers[name] = setTimeout(function () {
+        target.className = target.className.replace(/\s*no-anim/g, '');
+        if (target.className.indexOf('flash-in') === -1) target.className += ' flash-in';
+        target.style.opacity = '1';
+        target.style.webkitTransform = 'translate3d(0,0,0) scale(1)';
+        target.style.transform = 'translate3d(0,0,0) scale(1)';
+        setTimeout(function () { target.className = target.className.replace(/\s*flash-in/g, ''); }, 680);
+      }, 32);
     }
     updateDock();
     saveLayout();
@@ -672,11 +854,12 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   function hideWin(name) {
     var target = winEl(name);
     if (target.className.indexOf('hidden') > -1) return;
-    target.className = target.className.replace(/\s*focused/g, '');
+    if (openTimers[name]) { clearTimeout(openTimers[name]); openTimers[name] = null; }
+    target.className = target.className.replace(/\s*focused/g, '').replace(/\s*flash-in/g, '');
     var dl = getDockDelta(name);
     target.style.opacity = '0';
-    target.style.webkitTransform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.14)';
-    target.style.transform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.14)';
+    target.style.webkitTransform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.16)';
+    target.style.transform = 'translate3d(' + dl.x + 'px,' + dl.y + 'px,0) scale(0.16)';
     if (hideTimers[name]) clearTimeout(hideTimers[name]);
     hideTimers[name] = setTimeout(function () {
       if (target.className.indexOf('hidden') === -1) target.className += ' hidden';
@@ -685,7 +868,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       target.style.transform = 'translate3d(0,0,0) scale(1)';
       updateDock();
       saveLayout();
-    }, 240);
+    }, 360);
     updateDock();
   }
 
@@ -912,7 +1095,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('recentlabel').style.display = 'none';
 
   function ago(uts) {
-    var s = Math.floor(new Date().getTime() / 1000) - parseInt(uts, 10);
+    var s = Math.floor(new Date().getTime() / 1000) + (SONO_OFFSET_H * 3600) - parseInt(uts, 10);
     if (isNaN(s) || s < 0) s = 0;
     if (s < 90) return 'az önce';
     var m = Math.floor(s / 60); if (m < 60) return m + ' dk önce';
@@ -1393,6 +1576,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var box = $('qr-wrap'); box.innerHTML = '';
     var target = buildSenderUrl(pairCode);
     $('pair-url').textContent = target;
+    var ku = $('set-kumanda-url'); if (ku) ku.textContent = target.replace('gonder.html', 'kumanda.html');
     if (typeof window.QRCode !== 'undefined') {
       try {
         new window.QRCode(box, {
@@ -1520,6 +1704,79 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 
     if (msg.id && doneIds[msg.id]) return;
 
+    if (msg.type === 'req_sync') {
+      if (typeof window.__deskosSendSync === 'function') window.__deskosSendSync();
+      pulseAmbilight('108,196,255', 1100);
+      return;
+    }
+    if (msg.type === 'cmd_ambilight') {
+      pulseAmbilight(msg.rgb || '108,196,255', msg.dur || 1600);
+      return;
+    }
+    if (msg.type === 'cmd_note') {
+      var na = $('notes-area');
+      if (msg.action === 'append' && msg.text) {
+        na.value = (na.value ? na.value + '\n' : '') + msg.text;
+        lsSet('deskos_notes', na.value); $('notes-saved').textContent = 'Telefondan eklendi';
+        focusWin('notes', true); pulseAmbilight('255,209,102', 1300);
+      } else if (msg.action === 'replace') {
+        na.value = msg.text || '';
+        lsSet('deskos_notes', na.value); $('notes-saved').textContent = 'Telefondan güncellendi';
+        focusWin('notes', true); pulseAmbilight('255,209,102', 1300);
+      } else if (msg.action === 'clear') {
+        na.value = ''; lsSet('deskos_notes', ''); $('notes-saved').textContent = 'Temizlendi';
+      } else if (msg.action === 'font' && msg.size) {
+        var fsz = Math.max(12, Math.min(30, parseInt(msg.size, 10) || 16));
+        notesSize = fsz; na.style.fontSize = fsz + 'px'; lsSet('deskos_notes_size', '' + fsz);
+      }
+      if (typeof window.__deskosSendSync === 'function') window.__deskosSendSync();
+      return;
+    }
+    if (msg.type === 'cmd_win' && msg.name) {
+      if (msg.action === 'focus') focusWin(msg.name, true);
+      else if (msg.action === 'hide') hideWin(msg.name);
+      else if (msg.action === 'max') toggleMax(msg.name);
+      else if (msg.action === 'toggle') {
+        if (winEl(msg.name).className.indexOf('hidden') > -1) focusWin(msg.name, true);
+        else hideWin(msg.name);
+      } else if (msg.action === 'reset_layout') defaultLayout();
+      if (typeof window.__deskosSendSync === 'function') window.__deskosSendSync();
+      return;
+    }
+    if (msg.type === 'cmd_timer' && typeof window.__deskosTimerCmd === 'function') {
+      window.__deskosTimerCmd(msg);
+      return;
+    }
+    if (msg.type === 'cmd_study_add' && typeof window.__deskosAddStudy === 'function') {
+      window.__deskosAddStudy(msg.subject || 'Genel', parseInt(msg.mins, 10) || 25, msg.mode || 'TELEFON');
+      pulseAmbilight('102,224,163', 1200);
+      return;
+    }
+    if (msg.type === 'cmd_study_del' && typeof window.__deskosDelStudy === 'function') {
+      window.__deskosDelStudy(msg.id);
+      return;
+    }
+    if (msg.type === 'cmd_settings') {
+      if (msg.wall === 'album' || msg.wall === 'dark') {
+        WALL_ALBUM = (msg.wall === 'album'); lsSet('deskos_wall', msg.wall); updateWallBtn();
+      }
+      if (typeof msg.tz === 'number' && !isNaN(msg.tz)) {
+        TZ_OFFSET_H = msg.tz; lsSet('deskos_tz_offset', '' + TZ_OFFSET_H); tick();
+        if (typeof window.__deskosHighlightTz === 'function') window.__deskosHighlightTz();
+      }
+      if (typeof msg.sonoTz === 'number' && !isNaN(msg.sonoTz)) {
+        SONO_OFFSET_H = msg.sonoTz; lsSet('deskos_sono_offset', '' + SONO_OFFSET_H); loadMusic();
+        if (typeof window.__deskosHighlightTz === 'function') window.__deskosHighlightTz();
+      }
+      if (msg.user) {
+        USER = ('' + msg.user).replace(/^\s+|\s+$/g, '').replace(/^@/, '');
+        lsSet('deskos_user', USER); $('mb-user').textContent = '@' + USER; $('set-user').value = USER;
+        lastKey = ''; playcount = ''; loadMusic();
+      }
+      pulseAmbilight('108,196,255', 900);
+      if (typeof window.__deskosSendSync === 'function') window.__deskosSendSync();
+      return;
+    }
     if (msg.type === 'cloud-ready' && msg.url) {
       if (msg.id) doneIds[msg.id] = true;
       addMedia(msg.url, guessKind(msg.mime, msg.name, msg.url), msg.name || 'Dosya');
@@ -1881,29 +2138,262 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('btn-font-inc').addEventListener('click', function () { notesSize = Math.min(30, notesSize + 2); notesArea.style.fontSize = notesSize + 'px'; lsSet('deskos_notes_size', '' + notesSize); }, false);
   $('btn-notes-clear').addEventListener('click', function () { notesArea.value = ''; lsSet('deskos_notes', ''); $('notes-saved').textContent = 'Temizlendi'; }, false);
 
-  /* ===== sayaç ===== */
-  var tMode = 'down', tSec = 25 * 60, tRunning = false, tInt = null;
-  function renderTimer() {
-    $('timer-display').textContent = two(Math.floor(tSec / 60)) + ':' + two(tSec % 60);
-    $('t-start').textContent = tRunning ? 'Duraklat' : 'Başlat';
+  /* ===== sayaç, tam ekran pomodoro & ders kayıtları ===== */
+  var tMode = 'down', tSec = 25 * 60, tTotalSec = 25 * 60, tLabel = 'POMODORO', tRunning = false, tInt = null;
+  var activeSubject = lsGet('deskos_subject', 'Matematik') || 'Matematik';
+  var studyLogs = [];
+  try {
+    var rawLogs = lsGet('deskos_study_log', '[]');
+    studyLogs = JSON.parse(rawLogs) || [];
+  } catch (e) { studyLogs = []; }
+
+  function saveStudyLogs() {
+    if (studyLogs.length > 150) studyLogs = studyLogs.slice(0, 150);
+    lsSet('deskos_study_log', JSON.stringify(studyLogs));
   }
-  function stopTimer() { tRunning = false; if (tInt) { clearInterval(tInt); tInt = null; } renderTimer(); }
-  function setPreset(sec, mode, label) { stopTimer(); tMode = mode; tSec = sec; $('timer-mode').textContent = label; renderTimer(); }
+  function calcTodayStats() {
+    var tk = todayKey(), mins = 0, cnt = 0, total = 0, i, bySubj = {};
+    for (i = 0; i < studyLogs.length; i++) {
+      var r = studyLogs[i];
+      total += r.mins || 0;
+      if (r.dateKey === tk) {
+        mins += r.mins || 0;
+        cnt++;
+        bySubj[r.subject] = (bySubj[r.subject] || 0) + (r.mins || 0);
+      }
+    }
+    return { todayMins: mins, todayCount: cnt, totalMins: total, bySubj: bySubj };
+  }
+  function escHtml(x) {
+    return ('' + (x || '')).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function renderStudy() {
+    var st = calcTodayStats();
+    var summaryTxt = st.todayMins + ' dk (' + st.todayCount + ' tur)';
+    $('study-today').textContent = summaryTxt;
+    $('pf-stats').textContent = 'Bugün: ' + summaryTxt + ' · Toplam: ' + st.totalMins + ' dk';
+    var bars = '', k, maxM = 1, keys = [];
+    for (k in st.bySubj) {
+      if (st.bySubj.hasOwnProperty(k)) {
+        keys.push(k);
+        if (st.bySubj[k] > maxM) maxM = st.bySubj[k];
+      }
+    }
+    keys.sort(function (a, b) { return st.bySubj[b] - st.bySubj[a]; });
+    var colors = ['#6cc4ff', '#66e0a3', '#ffd166', '#ff6b72', '#a78bfa', '#38bdf8'];
+    for (var i = 0; i < keys.length; i++) {
+      var nm = keys[i], val = st.bySubj[nm], pct = Math.max(8, Math.round((val / maxM) * 100));
+      bars += '<div class="sbar-row"><div class="sbar-lbl"><span>' + escHtml(nm) + '</span><span>' + val + ' dk</span></div>'
+            + '<div class="sbar-bg"><div class="sbar-fill" style="width:' + pct + '%;background:' + colors[i % colors.length] + '"></div></div></div>';
+    }
+    $('study-bars').innerHTML = bars || '<div class="slog-meta" style="text-align:center;padding:4px 0">Henüz bugün ders kaydı yok.</div>';
+
+    var lh = '', lim = Math.min(20, studyLogs.length);
+    for (var j = 0; j < lim; j++) {
+      var it = studyLogs[j];
+      lh += '<div class="slog-item"><div><b>' + escHtml(it.subject) + '</b> · ' + it.mins + ' dk'
+          + '<div class="slog-meta">' + escHtml(it.dateStr || '') + ' ' + escHtml(it.timeStr || '') + ' · ' + escHtml(it.mode || 'POMODORO') + '</div></div>'
+          + '<button class="slog-del" data-del-id="' + escHtml(it.id) + '" type="button" title="Sil">&times;</button></div>';
+    }
+    $('study-list').innerHTML = lh;
+    var dels = $('study-list').getElementsByTagName('button');
+    for (var d = 0; d < dels.length; d++) {
+      dels[d].onclick = function () {
+        delStudyRecord(this.getAttribute('data-del-id'));
+      };
+    }
+  }
+  function sendSyncToPhone() {
+    var st = calcTodayStats();
+    var winsOpen = {};
+    for (var i = 0; i < winIds.length; i++) {
+      winsOpen[winIds[i]] = winEl(winIds[i]).className.indexOf('hidden') === -1;
+    }
+    mqttSend({
+      type: 'study_sync',
+      logs: studyLogs.slice(0, 60),
+      todayMins: st.todayMins,
+      todayCount: st.todayCount,
+      totalMins: st.totalMins,
+      timer: { mode: tMode, sec: tSec, total: tTotalSec, label: tLabel, running: tRunning, subject: activeSubject, fs: $('pomo-fs').className.indexOf('show') > -1 },
+      settings: { wall: WALL_ALBUM ? 'album' : 'dark', tz: TZ_OFFSET_H, sonoTz: SONO_OFFSET_H, user: USER, notesSize: notesSize },
+      notes: $('notes-area').value || '',
+      wins: winsOpen
+    });
+  }
+  window.__deskosSendSync = sendSyncToPhone;
+
+  function addStudyRecord(subject, mins, mode) {
+    var m = Math.max(1, parseInt(mins, 10) || 1);
+    var d = nowDesk();
+    var rec = {
+      id: '' + (new Date().getTime()) + '-' + Math.floor(Math.random() * 999),
+      subject: ('' + (subject || activeSubject || 'Genel')).replace(/^\s+|\s+$/g, '') || 'Genel',
+      mins: m,
+      mode: mode || tLabel,
+      dateKey: todayKey(d),
+      dateStr: two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(),
+      timeStr: two(d.getHours()) + ':' + two(d.getMinutes())
+    };
+    studyLogs.unshift(rec);
+    saveStudyLogs();
+    renderStudy();
+    sendSyncToPhone();
+    return rec;
+  }
+  function delStudyRecord(id) {
+    var out = [], i;
+    for (i = 0; i < studyLogs.length; i++) {
+      if (studyLogs[i].id !== id) out.push(studyLogs[i]);
+    }
+    studyLogs = out;
+    saveStudyLogs();
+    renderStudy();
+    sendSyncToPhone();
+  }
+  window.__deskosAddStudy = addStudyRecord;
+  window.__deskosDelStudy = delStudyRecord;
+
+  function setSubject(name) {
+    var s = ('' + (name || '')).replace(/^\s+|\s+$/g, '');
+    if (!s) return;
+    activeSubject = s;
+    lsSet('deskos_subject', activeSubject);
+    var chips = $('subj-chips').getElementsByTagName('span');
+    for (var i = 0; i < chips.length; i++) {
+      var match = chips[i].getAttribute('data-subj') === activeSubject;
+      chips[i].className = match ? 'subj-chip active' : 'subj-chip';
+    }
+    $('pf-badge').textContent = activeSubject;
+  }
+  (function initSubj() {
+    var chips = $('subj-chips').getElementsByTagName('span');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        $('subj-custom').value = '';
+        setSubject(this.getAttribute('data-subj'));
+        sendSyncToPhone();
+      }, false);
+    }
+    $('subj-custom').addEventListener('input', function () {
+      var v = (this.value || '').replace(/^\s+|\s+$/g, '');
+      if (v) { activeSubject = v; lsSet('deskos_subject', activeSubject); $('pf-badge').textContent = activeSubject; }
+    }, false);
+    setSubject(activeSubject);
+  })();
+
+  function renderTimer() {
+    var txt = two(Math.floor(tSec / 60)) + ':' + two(tSec % 60);
+    $('timer-display').textContent = txt;
+    $('pf-time').textContent = txt;
+    $('timer-mode').textContent = tLabel;
+    $('pf-mode').textContent = tLabel;
+    $('t-start').textContent = tRunning ? 'Duraklat' : 'Başlat';
+    $('pf-start').textContent = tRunning ? 'Duraklat' : 'Başlat';
+    var isBrk = tLabel === 'MOLA';
+    var fs = $('pomo-fs');
+    if (isBrk) { if (fs.className.indexOf('brk') === -1) fs.className += ' brk'; }
+    else { fs.className = fs.className.replace(/\s*brk/g, ''); }
+    var pct = 0;
+    if (tMode === 'down' && tTotalSec > 0) pct = Math.min(100, Math.max(0, Math.round(((tTotalSec - tSec) / tTotalSec) * 100)));
+    else if (tMode === 'up') pct = (tSec % 60) * 100 / 60;
+    $('pf-prog-fill').style.width = pct + '%';
+    var mbt = $('mb-timer');
+    if (tRunning) {
+      mbt.textContent = (isBrk ? 'Mola ' : '') + txt;
+      mbt.className = isBrk ? 'show brk' : 'show';
+    } else {
+      mbt.className = '';
+    }
+  }
+  function stopTimer() {
+    tRunning = false;
+    if (tInt) { clearInterval(tInt); tInt = null; }
+    renderTimer();
+  }
+  function startTimer() {
+    if (tRunning) return;
+    tRunning = true;
+    pulseAmbilight(tLabel === 'MOLA' ? '167,139,250' : '102,224,163', 1000);
+    renderTimer();
+    tInt = setInterval(function () {
+      if (tMode === 'up') {
+        tSec++;
+      } else {
+        if (tSec > 0) {
+          tSec--;
+        } else {
+          var doneMins = Math.max(1, Math.round(tTotalSec / 60));
+          var wasBreak = (tLabel === 'MOLA');
+          stopTimer();
+          tLabel = 'BİTTİ!';
+          renderTimer();
+          pulseAmbilight(wasBreak ? '167,139,250' : '108,196,255', 2200);
+          if (!wasBreak) addStudyRecord(activeSubject, doneMins, 'TAMAMLANDI');
+          else sendSyncToPhone();
+          return;
+        }
+      }
+      renderTimer();
+    }, 1000);
+    sendSyncToPhone();
+  }
+  function setPreset(sec, mode, label) {
+    stopTimer();
+    tMode = mode;
+    tSec = sec;
+    tTotalSec = sec || 1;
+    tLabel = label;
+    renderTimer();
+    sendSyncToPhone();
+  }
+  function openPomoFs(on) {
+    var fs = $('pomo-fs');
+    if (on) {
+      if (fs.className.indexOf('show') === -1) fs.className += ' show';
+      pulseAmbilight(tLabel === 'MOLA' ? '167,139,250' : '102,224,163', 900);
+    } else {
+      fs.className = fs.className.replace(/\s*show/g, '');
+    }
+    sendSyncToPhone();
+  }
+  function saveElapsedNow() {
+    var elapsed = (tMode === 'up') ? tSec : Math.max(0, tTotalSec - tSec);
+    var mins = Math.max(1, Math.round(elapsed / 60));
+    stopTimer();
+    addStudyRecord(activeSubject, mins, tLabel);
+    pulseAmbilight('102,224,163', 1300);
+  }
+  window.__deskosTimerCmd = function (msg) {
+    if (msg.subject) setSubject(msg.subject);
+    if (msg.action === 'start') startTimer();
+    else if (msg.action === 'pause') { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); }
+    else if (msg.action === 'reset') { if (tMode === 'up') setPreset(0, 'up', 'KRONOMETRE'); else setPreset(25 * 60, 'down', 'POMODORO'); }
+    else if (msg.action === 'preset') setPreset(parseInt(msg.sec, 10) || 1500, msg.mode || 'down', msg.label || 'POMODORO');
+    else if (msg.action === 'fullscreen') openPomoFs(!!msg.on);
+    else if (msg.action === 'save') saveElapsedNow();
+  };
+
   $('t-p25').addEventListener('click', function () { setPreset(25 * 60, 'down', 'POMODORO'); }, false);
   $('t-p5').addEventListener('click', function () { setPreset(5 * 60, 'down', 'MOLA'); }, false);
   $('t-p45').addEventListener('click', function () { setPreset(45 * 60, 'down', 'DERS'); }, false);
   $('t-sw').addEventListener('click', function () { setPreset(0, 'up', 'KRONOMETRE'); }, false);
   $('t-reset').addEventListener('click', function () { if (tMode === 'up') setPreset(0, 'up', 'KRONOMETRE'); else setPreset(25 * 60, 'down', 'POMODORO'); }, false);
-  $('t-start').addEventListener('click', function () {
-    if (tRunning) { stopTimer(); return; }
-    tRunning = true; renderTimer();
-    tInt = setInterval(function () {
-      if (tMode === 'up') tSec++;
-      else { if (tSec > 0) tSec--; else { stopTimer(); $('timer-mode').textContent = 'BİTTİ!'; } }
-      renderTimer();
-    }, 1000);
+  $('t-start').addEventListener('click', function () { if (tRunning) { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); } else startTimer(); }, false);
+  $('t-save-now').addEventListener('click', saveElapsedNow, false);
+  $('t-fullscreen').addEventListener('click', function () { openPomoFs(true); }, false);
+  $('mb-timer').addEventListener('click', function () { openPomoFs(true); }, false);
+  $('pf-close').addEventListener('click', function () { openPomoFs(false); }, false);
+  $('pf-start').addEventListener('click', function () { if (tRunning) { stopTimer(); pulseAmbilight('255,209,102', 800); sendSyncToPhone(); } else startTimer(); }, false);
+  $('pf-plus5').addEventListener('click', function () { if (tMode === 'down') { tSec += 300; tTotalSec += 300; renderTimer(); sendSyncToPhone(); } }, false);
+  $('pf-brk').addEventListener('click', function () { setPreset(5 * 60, 'down', 'MOLA'); startTimer(); }, false);
+  $('pf-save').addEventListener('click', function () { saveElapsedNow(); openPomoFs(false); }, false);
+  $('btn-sync-phone').addEventListener('click', function () { sendSyncToPhone(); pulseAmbilight('108,196,255', 1000); }, false);
+  $('btn-study-clear').addEventListener('click', function () {
+    studyLogs = []; saveStudyLogs(); renderStudy(); sendSyncToPhone();
   }, false);
   renderTimer();
+  renderStudy();
 
   /* ===== ayarlar ===== */
   var musicTimer = null;
@@ -1927,6 +2417,39 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   $('btn-wall-toggle').addEventListener('click', function () {
     WALL_ALBUM = !WALL_ALBUM; lsSet('deskos_wall', WALL_ALBUM ? 'album' : 'dark'); updateWallBtn();
   }, false);
+
+  function highlightTz() {
+    var db = $('tz-desk-row').getElementsByTagName('button'), i;
+    for (i = 0; i < db.length; i++) {
+      db[i].className = (parseInt(db[i].getAttribute('data-tz'), 10) === TZ_OFFSET_H) ? 'btn btn-accent btn-sm' : 'btn btn-sm';
+    }
+    var sb = $('tz-sono-row').getElementsByTagName('button');
+    for (i = 0; i < sb.length; i++) {
+      sb[i].className = (parseInt(sb[i].getAttribute('data-stz'), 10) === SONO_OFFSET_H) ? 'btn btn-accent btn-sm' : 'btn btn-sm';
+    }
+  }
+  window.__deskosHighlightTz = highlightTz;
+  (function initTzBtns() {
+    var db = $('tz-desk-row').getElementsByTagName('button'), i;
+    for (i = 0; i < db.length; i++) {
+      db[i].addEventListener('click', function () {
+        TZ_OFFSET_H = parseInt(this.getAttribute('data-tz'), 10) || 0;
+        lsSet('deskos_tz_offset', '' + TZ_OFFSET_H);
+        tick(); highlightTz(); renderStudy();
+        $('set-msg').className = 'msg-ok'; $('set-msg').textContent = 'Masa saati ofseti: ' + (TZ_OFFSET_H >= 0 ? '+' : '') + TZ_OFFSET_H + ' sa';
+      }, false);
+    }
+    var sb = $('tz-sono-row').getElementsByTagName('button');
+    for (i = 0; i < sb.length; i++) {
+      sb[i].addEventListener('click', function () {
+        SONO_OFFSET_H = parseInt(this.getAttribute('data-stz'), 10) || 0;
+        lsSet('deskos_sono_offset', '' + SONO_OFFSET_H);
+        loadMusic(); highlightTz();
+        $('set-msg').className = 'msg-ok'; $('set-msg').textContent = 'Sonosphere saat düzeltme: ' + (SONO_OFFSET_H >= 0 ? '+' : '') + SONO_OFFSET_H + ' sa';
+      }, false);
+    }
+    highlightTz();
+  })();
 
   /* ===== başlat ===== */
   if (!pairCode || pairCode.length !== 6) pairCode = genCode();
