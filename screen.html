@@ -487,6 +487,50 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #dim-overlay.dimmed{opacity:.30}
 #menubar,#desktop,#dock{-webkit-transition:-webkit-transform 1.2s ease;transition:transform 1.2s ease}
 
+/* ===== Hava Durumu, Gün Doğumu/Batımı Teması & Gece Saati ===== */
+#wx-tint{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;pointer-events:none;
+  opacity:0;-webkit-transition:opacity 1.8s ease;transition:opacity 1.8s ease}
+#wx-tint.on{opacity:1}
+#mb-weather{display:inline-block;vertical-align:middle;margin-right:10px;padding:1px 8px 1px 5px;
+  border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+  font-size:12px;font-weight:700;color:#f3f5fc;cursor:pointer;line-height:20px}
+#mb-weather svg{width:17px;height:17px;vertical-align:middle;margin-right:3px;margin-top:-2px}
+#wx-pop{display:none;position:fixed;top:38px;right:14px;width:296px;z-index:1800;
+  background:rgba(16,19,32,.94);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  padding:14px;color:#eef2ff;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+#wx-pop.open{display:block}
+.wx-top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.wx-ico-big{width:64px;height:64px;margin-right:12px;-webkit-flex-shrink:0;flex-shrink:0}
+.wx-ico-big svg{width:64px;height:64px;display:block}
+.wx-temp-big{font-size:34px;font-weight:800;line-height:1;color:#fff}
+.wx-desc{font-size:13px;font-weight:600;color:#cfd6ea;margin-top:3px}
+.wx-city{font-size:11px;color:#9aa4c4;margin-top:2px}
+.wx-grid{display:-webkit-box;display:-webkit-flex;display:flex;margin-top:12px;
+  border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:8px 0}
+.wx-stat{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center}
+.wx-stat b{display:block;font-size:13px;color:#fff}
+.wx-stat span{font-size:10px;color:#9aa4c4;letter-spacing:.3px;text-transform:uppercase}
+.wx-arc-wrap{margin-top:11px;text-align:center}
+.wx-arc-wrap svg{width:100%;height:58px;display:block}
+.wx-arc-times{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  font-size:11px;color:#cbd5e1;margin-top:-2px;padding:0 6px}
+.wx-acts{display:-webkit-box;display:-webkit-flex;display:flex;margin-top:11px}
+.wx-acts button{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:6px}
+.wx-acts button:last-child{margin-right:0}
+.wx-close-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#9aa4c4;
+  font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+#night-clock{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2500;
+  background:radial-gradient(circle at 50% 42%,rgba(26,33,62,.96),rgba(5,7,14,.99));
+  color:#e2e8f0;text-align:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+#night-clock.open{display:-webkit-box;display:-webkit-flex;display:flex}
+#nc-inner{-webkit-transition:-webkit-transform 1.5s ease;transition:transform 1.5s ease}
+#nc-ico svg{width:68px;height:68px;margin-bottom:6px}
+#nc-time{font-size:108px;font-weight:700;letter-spacing:3px;line-height:1;color:rgba(226,232,240,.88);font-variant-numeric:tabular-nums}
+#nc-date{font-size:18px;color:rgba(165,180,210,.72);margin-top:10px;letter-spacing:.6px}
+#nc-wx{font-size:16px;color:rgba(195,210,235,.78);margin-top:14px}
+#nc-hint{position:fixed;bottom:22px;left:0;right:0;font-size:11px;color:rgba(148,163,184,.42);letter-spacing:.5px}
+
 @media (max-width:780px){
   #mb-date,#mb-active,#mb-code{display:none}
   #music-top{-webkit-flex-direction:column;flex-direction:column;text-align:center}
@@ -502,6 +546,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 </div>
 <div id="shade"></div>
 <div id="ambilight"></div>
+<div id="wx-tint"></div>
 <div id="snap-preview"></div>
 <div id="mini-music" title="Müzik penceresini aç"><div id="mm-art"></div><div id="mm-info"><div id="mm-eq">ŞİMDİ ÇALIYOR</div><div id="mm-title">-</div><div id="mm-artist"></div></div></div>
 
@@ -516,6 +561,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     <span id="mb-notif" title="Bildirimleri aç">● 0</span>
     <span id="mb-timer" title="Tam ekran Pomodoro">25:00</span>
     <span id="mb-code"></span>
+    <span id="mb-weather" title="Hava Durumu &amp; Gün Işığı"></span>
     <span id="mb-date"></span>
     <span id="mb-clock">00:00</span>
     <button id="mb-reset" type="button">Düzenle</button>
@@ -831,6 +877,9 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
       </div>
       <button class="btn btn-sm" id="btn-wall-toggle" type="button">Duvar Kağıdı: Albüm Rengi</button>
       <button class="btn btn-sm" id="btn-mm-toggle" type="button" style="margin-top:6px">Mini Müzik Kartı: Açık</button>
+      <button class="btn btn-sm" id="btn-nf-vis" type="button" style="margin-top:6px">Bildirim Menüsü: Gizli</button>
+      <button class="btn btn-sm" id="btn-wx-theme-set" type="button" style="margin-top:6px">Hava Teması: Açık</button>
+      <button class="btn btn-blue btn-sm" id="btn-wx-night-set" type="button" style="margin-top:6px">Gece Saati Aç</button>
         <div class="hint">
           Safari’de <b>Paylaş → Ana Ekrana Ekle</b> yaptığınızda üst durum çubuğu için boşluk otomatik bırakılır.
         </div>
@@ -879,6 +928,41 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 <div id="notif-toast"><div id="nt-app">BİLDİRİM</div><div id="nt-title"></div><div id="nt-text"></div></div>
 <div id="ev-lightbox"><button class="btn btn-sm" id="ev-lb-close" type="button">Kapat &times;</button><img id="ev-lb-img" alt="Cevap kartı"></div>
 <div id="dim-overlay"></div>
+<div id="wx-pop">
+  <button class="wx-close-x" id="wx-close" type="button" aria-label="Kapat">&times;</button>
+  <div class="wx-top">
+    <div class="wx-ico-big" id="wx-ico-big"></div>
+    <div>
+      <div class="wx-temp-big" id="wx-temp-big">--°</div>
+      <div class="wx-desc" id="wx-desc">Yükleniyor…</div>
+      <div class="wx-city" id="wx-city-lbl">Mersin</div>
+    </div>
+  </div>
+  <div class="wx-grid">
+    <div class="wx-stat"><b id="wx-feel">--°</b><span>Hissedilen</span></div>
+    <div class="wx-stat"><b id="wx-hum">--%</b><span>Nem</span></div>
+    <div class="wx-stat"><b id="wx-wind">--</b><span>Rüzgâr</span></div>
+    <div class="wx-stat"><b id="wx-hl">--/--</b><span>Düşük/Yüksek</span></div>
+  </div>
+  <div class="wx-arc-wrap">
+    <div id="wx-arc"></div>
+    <div class="wx-arc-times"><span id="wx-rise">↑ --:--</span><span id="wx-phase">Gündüz</span><span id="wx-set">↓ --:--</span></div>
+  </div>
+  <div class="wx-acts">
+    <button class="btn btn-sm" id="btn-wx-theme" type="button">Tema: Açık</button>
+    <button class="btn btn-blue btn-sm" id="btn-wx-night" type="button">Gece Saati</button>
+    <button class="btn btn-sm" id="btn-wx-ref" type="button">↻</button>
+  </div>
+</div>
+<div id="night-clock">
+  <div id="nc-inner">
+    <div id="nc-ico"></div>
+    <div id="nc-time">00:00</div>
+    <div id="nc-date"></div>
+    <div id="nc-wx"></div>
+  </div>
+  <div id="nc-hint">Çıkmak için ekrana dokun</div>
+</div>
 <div id="pomo-fs">
   <div id="pf-aura"></div>
   <button class="btn btn-sm" id="pf-close" type="button">Çıkış &times;</button>
@@ -3109,6 +3193,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   function restartNotifLoop() {
     if (nfTimer) { clearInterval(nfTimer); nfTimer = null; }
     closeNotifWs();
+    if (typeof NF_SHOW !== 'undefined' && !NF_SHOW) return;
     nfTopic = '';
     nfBusy = false;
     if (nfBaseUrl() && NF_KEY) {
@@ -3155,7 +3240,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   nfUpdateBadgeBtn();
   nfUpdateBadge();
   renderNotifs();
-  restartNotifLoop();
+  /* restartNotifLoop deferred until NF_SHOW init */
 
   /* ===== EvvelCevap (CleanRead ES5 uyumlu) ===== */
   var EV_ENDPOINT = 'https://bold-haze-8d0d.hasanberatkaylan.workers.dev';
@@ -3746,6 +3831,346 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     updateGuardUI();
     startShift();
     resetDimTimer();
+  })();
+
+  /* ===== Bildirim Menüsü Gizle / Göster ===== */
+  var NF_SHOW = lsGet('deskos_nf_show', '0') === '1';
+  function applyNotifVisibility() {
+    var dBtn = $('dock-notif');
+    var mb = $('mb-notif');
+    var toast = $('notif-toast');
+    var dock = $('dock');
+    var tBtn = $('btn-nf-vis');
+    if (dBtn) dBtn.style.display = NF_SHOW ? 'inline-block' : 'none';
+    if (dock) dock.style.width = NF_SHOW ? '414px' : '358px';
+    if (tBtn) tBtn.textContent = 'Bildirim Menüsü: ' + (NF_SHOW ? 'Açık' : 'Gizli');
+    if (!NF_SHOW) {
+      if (mb) mb.className = '';
+      if (toast) toast.className = '';
+      hideWin('notif');
+      if (nfTimer) { clearInterval(nfTimer); nfTimer = null; }
+      closeNotifWs();
+    } else {
+      nfUpdateBadge();
+      restartNotifLoop();
+    }
+  }
+  if ($('btn-nf-vis')) {
+    $('btn-nf-vis').addEventListener('click', function () {
+      NF_SHOW = !NF_SHOW;
+      lsSet('deskos_nf_show', NF_SHOW ? '1' : '0');
+      applyNotifVisibility();
+    }, false);
+  }
+  applyNotifVisibility();
+
+  /* ===== Hava Durumu, Tatlı SVG İkonlar, Gün Doğumu/Batımı Teması & Gece Saati ===== */
+  (function initWeather() {
+    var WX_CITY = lsGet('deskos_wx_city', 'Mersin');
+    var WX_LAT = parseFloat(lsGet('deskos_wx_lat', '36.8121')) || 36.8121;
+    var WX_LON = parseFloat(lsGet('deskos_wx_lon', '34.6415')) || 34.6415;
+    var WX_THEME = lsGet('deskos_wx_theme', '1') !== '0';
+    var wxData = null;
+    var wxNcTimer = null;
+    var wxNcShiftIdx = 0;
+    var wxNcOrbit = [[0,0],[3,0],[3,3],[0,3],[-3,3],[-3,0],[-3,-3],[0,-3]];
+
+    function wxSvg(kind) {
+      if (kind === 'sun') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<circle cx="32" cy="32" r="19" fill="#ffd166" opacity="0.24"/>'
+          + '<g stroke="#ffc43d" stroke-width="4" stroke-linecap="round">'
+          + '<line x1="32" y1="7" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="57"/>'
+          + '<line x1="7" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="57" y2="32"/>'
+          + '<line x1="14.5" y1="14.5" x2="18.2" y2="18.2"/><line x1="45.8" y1="45.8" x2="49.5" y2="49.5"/>'
+          + '<line x1="49.5" y1="14.5" x2="45.8" y2="18.2"/><line x1="18.2" y1="45.8" x2="14.5" y2="49.5"/>'
+          + '</g>'
+          + '<circle cx="32" cy="32" r="13.5" fill="#ffbe3b"/>'
+          + '<circle cx="27.5" cy="27.5" r="4" fill="#ffe899" opacity="0.7"/>'
+          + '<circle cx="27" cy="33" r="1.6" fill="#7c4a03" opacity="0.75"/>'
+          + '<circle cx="37" cy="33" r="1.6" fill="#7c4a03" opacity="0.75"/>'
+          + '<path d="M28.5 37.5 Q32 40.5 35.5 37.5" fill="none" stroke="#7c4a03" stroke-width="1.8" stroke-linecap="round"/>'
+          + '<circle cx="23.5" cy="35.5" r="2.2" fill="#ff8fa3" opacity="0.48"/>'
+          + '<circle cx="40.5" cy="35.5" r="2.2" fill="#ff8fa3" opacity="0.48"/>'
+          + '</svg>';
+      }
+      if (kind === 'partly') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<circle cx="24" cy="24" r="14" fill="#ffd166" opacity="0.22"/>'
+          + '<circle cx="24" cy="24" r="10.5" fill="#ffbe3b"/>'
+          + '<path d="M22 46h25a9 9 0 0 0 1-17.9A12 12 0 0 0 25 25a8.5 8.5 0 0 0-3 21z" fill="#eef4ff"/>'
+          + '<path d="M22 46h25a9 9 0 0 0 9-9c0-1.2-.2-2.3-.6-3.3C52 38 47 41 40 41H22a8.5 8.5 0 0 1-7-3.6A8.5 8.5 0 0 0 22 46z" fill="#cdd9f0" opacity="0.65"/>'
+          + '<circle cx="31" cy="37" r="1.4" fill="#475569"/><circle cx="40" cy="37" r="1.4" fill="#475569"/>'
+          + '<path d="M33.5 40.5 Q35.5 42.3 37.5 40.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>'
+          + '</svg>';
+      }
+      if (kind === 'cloud') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<path d="M16 45h22a7.5 7.5 0 0 0 1-14.9 10 10 0 0 0-19-2A7.5 7.5 0 0 0 16 45z" fill="#a8b8d6" opacity="0.85"/>'
+          + '<path d="M22 48h26a9 9 0 0 0 1-17.9 11.5 11.5 0 0 0-22-2.5 8.5 8.5 0 0 0-5 20.4z" fill="#edf2fc"/>'
+          + '<circle cx="31" cy="39" r="1.4" fill="#475569"/><circle cx="40" cy="39" r="1.4" fill="#475569"/>'
+          + '<path d="M33.5 42.2 Q35.5 43.8 37.5 42.2" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>'
+          + '</svg>';
+      }
+      if (kind === 'rain') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<path d="M18 39h28a9 9 0 0 0 1-17.9 11.5 11.5 0 0 0-22-2.5A8.5 8.5 0 0 0 18 39z" fill="#dce6f7"/>'
+          + '<circle cx="27" cy="30" r="1.4" fill="#334155"/><circle cx="36" cy="30" r="1.4" fill="#334155"/>'
+          + '<path d="M29.5 33.2 Q31.5 34.8 33.5 33.2" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>'
+          + '<path d="M23 44c0 2.5-3 5-3 5s-3-2.5-3-5a3 3 0 0 1 6 0z" fill="#60c8ff"/>'
+          + '<path d="M35 46c0 2.5-3 5-3 5s-3-2.5-3-5a3 3 0 0 1 6 0z" fill="#38bdf8"/>'
+          + '<path d="M47 44c0 2.5-3 5-3 5s-3-2.5-3-5a3 3 0 0 1 6 0z" fill="#60c8ff"/>'
+          + '</svg>';
+      }
+      if (kind === 'storm') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<path d="M18 38h28a9 9 0 0 0 1-17.9 11.5 11.5 0 0 0-22-2.5A8.5 8.5 0 0 0 18 38z" fill="#94a3c4"/>'
+          + '<polygon points="34,35 25,47 32,47 29,57 40,43 33,43" fill="#ffd166"/>'
+          + '</svg>';
+      }
+      if (kind === 'snow') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<path d="M18 39h28a9 9 0 0 0 1-17.9 11.5 11.5 0 0 0-22-2.5A8.5 8.5 0 0 0 18 39z" fill="#eef4ff"/>'
+          + '<circle cx="22" cy="46" r="2.8" fill="#bae6fd"/><circle cx="32" cy="50" r="3" fill="#e0f2fe"/><circle cx="42" cy="46" r="2.8" fill="#bae6fd"/>'
+          + '</svg>';
+      }
+      if (kind === 'fog') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<rect x="14" y="21" width="36" height="6" rx="3" fill="#cbd5e1" opacity="0.75"/>'
+          + '<rect x="10" y="31" width="44" height="6" rx="3" fill="#e2e8f0" opacity="0.9"/>'
+          + '<rect x="16" y="41" width="32" height="6" rx="3" fill="#cbd5e1" opacity="0.65"/>'
+          + '</svg>';
+      }
+      if (kind === 'mooncloud') {
+        return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+          + '<path d="M31 12a11 11 0 1 0 12 14 9 9 0 1 1-12-14z" fill="#ffe599"/>'
+          + '<circle cx="47" cy="15" r="1.6" fill="#fff3c4"/>'
+          + '<path d="M18 47h27a8.5 8.5 0 0 0 1-16.9 11 11 0 0 0-21-2.2A8 8 0 0 0 18 47z" fill="#dbe5f8"/>'
+          + '</svg>';
+      }
+      /* default: cute crescent moon & twinkling stars */
+      return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        + '<circle cx="32" cy="32" r="20" fill="#a5b4fc" opacity="0.16"/>'
+        + '<path d="M35 12a19 19 0 1 0 16 28 15 15 0 1 1-16-28z" fill="#ffe599"/>'
+        + '<circle cx="44" cy="18" r="2.2" fill="#fff7cc"/>'
+        + '<circle cx="50" cy="28" r="1.5" fill="#e0e7ff"/>'
+        + '<circle cx="40" cy="12" r="1.2" fill="#e0e7ff"/>'
+        + '<circle cx="24" cy="34" r="1.4" fill="#7c5c10" opacity="0.7"/>'
+        + '<path d="M22.5 39 Q25 41 28 39" fill="none" stroke="#7c5c10" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>'
+        + '</svg>';
+    }
+
+    function wxDescribe(code, isDay) {
+      if (code === 0) return { label: isDay ? 'Açık & Güneşli' : 'Açık Gece', icon: isDay ? 'sun' : 'moon' };
+      if (code === 1 || code === 2) return { label: isDay ? 'Az Bulutlu' : 'Parçalı Bulutlu', icon: isDay ? 'partly' : 'mooncloud' };
+      if (code === 3) return { label: 'Bulutlu', icon: 'cloud' };
+      if (code === 45 || code === 48) return { label: 'Sisli', icon: 'fog' };
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: code >= 63 ? 'Yağmurlu' : 'Hafif Yağışlı', icon: 'rain' };
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { label: 'Karlı', icon: 'snow' };
+      if (code >= 95) return { label: 'Fırtınalı', icon: 'storm' };
+      return { label: isDay ? 'Parçalı' : 'Gece', icon: isDay ? 'partly' : 'moon' };
+    }
+
+    function parseIsoMin(iso) {
+      if (!iso) return -1;
+      var m = String(iso).match(/T(\d{2}):(\d{2})/);
+      if (!m) return -1;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+    function fmtIsoHm(iso) {
+      if (!iso) return '--:--';
+      var m = String(iso).match(/T(\d{2}:\d{2})/);
+      return m ? m[1] : '--:--';
+    }
+
+    function wxApplyTheme() {
+      var layer = $('wx-tint');
+      if (!layer) return;
+      if (!WX_THEME || !wxData) {
+        layer.className = '';
+        return;
+      }
+      var d = nowDesk();
+      var nowM = d.getHours() * 60 + d.getMinutes();
+      var riseM = parseIsoMin(wxData.sunrise);
+      var setM = parseIsoMin(wxData.sunset);
+      var code = wxData.code;
+      var bg = '';
+      var phase = 'Gündüz';
+
+      if (code >= 95) {
+        bg = 'radial-gradient(circle at 50% 0%,rgba(67,56,202,.28),rgba(15,23,42,.36) 70%)';
+        phase = 'Fırtına';
+      } else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+        bg = 'radial-gradient(circle at 50% 0%,rgba(56,189,248,.18),rgba(15,23,42,.34) 72%)';
+        phase = 'Yağışlı';
+      } else if (riseM > 0 && Math.abs(nowM - riseM) <= 50) {
+        bg = 'linear-gradient(180deg,rgba(255,154,139,.22) 0%,rgba(255,209,102,.14) 45%,rgba(15,18,32,.18) 100%)';
+        phase = 'Gün Doğumu';
+      } else if (setM > 0 && Math.abs(nowM - setM) <= 55) {
+        bg = 'linear-gradient(180deg,rgba(129,88,200,.22) 0%,rgba(255,138,76,.22) 55%,rgba(20,16,36,.24) 100%)';
+        phase = 'Gün Batımı';
+      } else if (wxData.isDay) {
+        bg = 'radial-gradient(circle at 20% 0%,rgba(255,214,102,.12),rgba(56,189,248,.07) 55%,rgba(12,16,28,.08) 100%)';
+        phase = 'Gündüz';
+      } else {
+        bg = 'radial-gradient(circle at 80% 0%,rgba(99,102,241,.22),rgba(10,14,28,.34) 72%)';
+        phase = 'Gece';
+      }
+      layer.style.background = bg;
+      if (layer.className.indexOf('on') === -1) layer.className += ' on';
+      if ($('wx-phase')) $('wx-phase').textContent = phase;
+    }
+
+    function wxRenderArc() {
+      var box = $('wx-arc');
+      if (!box || !wxData) return;
+      var d = nowDesk();
+      var nowM = d.getHours() * 60 + d.getMinutes();
+      var riseM = parseIsoMin(wxData.sunrise);
+      var setM = parseIsoMin(wxData.sunset);
+      var p = 0.5;
+      var isSun = true;
+      if (riseM > 0 && setM > riseM) {
+        if (nowM >= riseM && nowM <= setM) {
+          p = (nowM - riseM) / (setM - riseM);
+          isSun = true;
+        } else {
+          isSun = false;
+          p = nowM > setM ? 0.92 : 0.08;
+        }
+      }
+      var x = 22 + Math.round(p * 224);
+      var y = 48 - Math.round(Math.sin(p * Math.PI) * 34);
+      var dotCol = isSun ? '#ffd166' : '#c7d2fe';
+      box.innerHTML = '<svg viewBox="0 0 268 58" xmlns="http://www.w3.org/2000/svg">'
+        + '<line x1="16" y1="48" x2="252" y2="48" stroke="rgba(255,255,255,.14)" stroke-width="1.5" stroke-dasharray="3,4"/>'
+        + '<path d="M22 48 Q134 -20 246 48" fill="none" stroke="rgba(255,209,102,.32)" stroke-width="2" stroke-linecap="round"/>'
+        + '<circle cx="' + x + '" cy="' + y + '" r="10" fill="' + dotCol + '" opacity="0.22"/>'
+        + '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="' + dotCol + '"/>'
+        + '</svg>';
+      $('wx-rise').textContent = '↑ ' + fmtIsoHm(wxData.sunrise);
+      $('wx-set').textContent = '↓ ' + fmtIsoHm(wxData.sunset);
+    }
+
+    function wxRenderUI() {
+      var pill = $('mb-weather');
+      if (!wxData) return;
+      var info = wxDescribe(wxData.code, wxData.isDay);
+      var tStr = Math.round(wxData.temp) + '°';
+      if (pill) pill.innerHTML = wxSvg(info.icon) + tStr;
+      if ($('wx-ico-big')) $('wx-ico-big').innerHTML = wxSvg(info.icon);
+      if ($('wx-temp-big')) $('wx-temp-big').textContent = tStr;
+      if ($('wx-desc')) $('wx-desc').textContent = info.label;
+      if ($('wx-city-lbl')) $('wx-city-lbl').textContent = WX_CITY;
+      if ($('wx-feel')) $('wx-feel').textContent = Math.round(wxData.feels) + '°';
+      if ($('wx-hum')) $('wx-hum').textContent = Math.round(wxData.hum) + '%';
+      if ($('wx-wind')) $('wx-wind').textContent = Math.round(wxData.wind) + ' km/s';
+      if ($('wx-hl')) $('wx-hl').textContent = Math.round(wxData.tMin) + '°/' + Math.round(wxData.tMax) + '°';
+      wxRenderArc();
+      wxApplyTheme();
+      updateNightClock();
+    }
+
+    function updateThemeBtns() {
+      var txt = 'Hava Teması: ' + (WX_THEME ? 'Açık' : 'Kapalı');
+      if ($('btn-wx-theme')) $('btn-wx-theme').textContent = 'Tema: ' + (WX_THEME ? 'Açık' : 'Kapalı');
+      if ($('btn-wx-theme-set')) $('btn-wx-theme-set').textContent = txt;
+    }
+
+    function fetchWeather() {
+      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_LAT
+        + '&longitude=' + WX_LON
+        + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m'
+        + '&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
+      xhrGet(url, function (j) {
+        if (!j || !j.current) return;
+        wxData = {
+          temp: j.current.temperature_2m,
+          feels: j.current.apparent_temperature,
+          hum: j.current.relative_humidity_2m,
+          isDay: j.current.is_day === 1,
+          code: j.current.weather_code,
+          wind: j.current.wind_speed_10m,
+          sunrise: (j.daily && j.daily.sunrise) ? j.daily.sunrise[0] : '',
+          sunset: (j.daily && j.daily.sunset) ? j.daily.sunset[0] : '',
+          tMax: (j.daily && j.daily.temperature_2m_max) ? j.daily.temperature_2m_max[0] : j.current.temperature_2m,
+          tMin: (j.daily && j.daily.temperature_2m_min) ? j.daily.temperature_2m_min[0] : j.current.temperature_2m
+        };
+        wxRenderUI();
+      }, function () {
+        if ($('mb-weather') && !wxData) $('mb-weather').textContent = '--°';
+      });
+    }
+
+    function updateNightClock() {
+      var nc = $('night-clock');
+      if (!nc || nc.className.indexOf('open') === -1) return;
+      var d = nowDesk();
+      $('nc-time').textContent = two(d.getHours()) + ':' + two(d.getMinutes());
+      $('nc-date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+      if (wxData) {
+        var info = wxDescribe(wxData.code, wxData.isDay);
+        $('nc-ico').innerHTML = wxSvg(info.icon);
+        $('nc-wx').textContent = WX_CITY + ' · ' + Math.round(wxData.temp) + '° · ' + info.label
+          + '  |  ↑ ' + fmtIsoHm(wxData.sunrise);
+      } else {
+        $('nc-ico').innerHTML = wxSvg('moon');
+        $('nc-wx').textContent = WX_CITY;
+      }
+    }
+    function openNightClock() {
+      var pop = $('wx-pop');
+      if (pop) pop.className = pop.className.replace(/\s*open/g, '');
+      var nc = $('night-clock');
+      if (!nc) return;
+      if (nc.className.indexOf('open') === -1) nc.className += ' open';
+      updateNightClock();
+      if (wxNcTimer) clearInterval(wxNcTimer);
+      wxNcTimer = setInterval(function () {
+        updateNightClock();
+        wxNcShiftIdx = (wxNcShiftIdx + 1) % wxNcOrbit.length;
+        var inner = $('nc-inner');
+        if (inner) {
+          var tr = 'translate3d(' + wxNcOrbit[wxNcShiftIdx][0] + 'px,' + wxNcOrbit[wxNcShiftIdx][1] + 'px,0)';
+          inner.style.webkitTransform = tr;
+          inner.style.transform = tr;
+        }
+      }, 60000);
+    }
+    function closeNightClock() {
+      var nc = $('night-clock');
+      if (nc) nc.className = nc.className.replace(/\s*open/g, '');
+      if (wxNcTimer) { clearInterval(wxNcTimer); wxNcTimer = null; }
+    }
+
+    function toggleWxPop() {
+      var pop = $('wx-pop');
+      if (!pop) return;
+      if (pop.className.indexOf('open') > -1) pop.className = pop.className.replace(/\s*open/g, '');
+      else { pop.className += ' open'; wxRenderUI(); }
+    }
+    function toggleWxTheme() {
+      WX_THEME = !WX_THEME;
+      lsSet('deskos_wx_theme', WX_THEME ? '1' : '0');
+      updateThemeBtns();
+      wxApplyTheme();
+    }
+
+    if ($('mb-weather')) $('mb-weather').addEventListener('click', toggleWxPop, false);
+    if ($('wx-close')) $('wx-close').addEventListener('click', toggleWxPop, false);
+    if ($('btn-wx-theme')) $('btn-wx-theme').addEventListener('click', toggleWxTheme, false);
+    if ($('btn-wx-theme-set')) $('btn-wx-theme-set').addEventListener('click', toggleWxTheme, false);
+    if ($('btn-wx-night')) $('btn-wx-night').addEventListener('click', openNightClock, false);
+    if ($('btn-wx-night-set')) $('btn-wx-night-set').addEventListener('click', openNightClock, false);
+    if ($('btn-wx-ref')) $('btn-wx-ref').addEventListener('click', fetchWeather, false);
+    if ($('night-clock')) $('night-clock').addEventListener('click', closeNightClock, false);
+
+    updateThemeBtns();
+    if ($('mb-weather')) $('mb-weather').innerHTML = wxSvg('partly') + '--°';
+    fetchWeather();
+    setInterval(fetchWeather, 20 * 60 * 1000);
+    setInterval(function () { if (wxData) { wxApplyTheme(); wxRenderArc(); } }, 5 * 60 * 1000);
   })();
 
   /* ===== başlat ===== */
