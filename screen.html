@@ -32,13 +32,13 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
   background:linear-gradient(to bottom,rgba(8,8,14,.42) 0%,rgba(8,8,14,.58) 55%,rgba(8,8,14,.76) 100%)}
 
 /* ===== üst menü çubuğu (iPad durum çubuğuna çarpmaz) ===== */
-#menubar{position:fixed;top:0;left:0;right:0;height:36px;z-index:900;
-  padding:4px 14px 0;background:rgba(16,16,24,.84);border-bottom:1px solid rgba(255,255,255,.12);
+#menubar{position:fixed;top:-2px;left:-2px;right:-2px;height:38px;z-index:900;
+  padding:6px 16px 0;background:rgba(12,13,20,.92);border-bottom:1px solid rgba(255,255,255,.12);
   display:-webkit-box;display:-webkit-flex;display:flex;
   -webkit-align-items:center;align-items:center;
   -webkit-justify-content:space-between;justify-content:space-between;
   font-size:13px;color:rgba(255,255,255,.88)}
-.standalone #menubar{height:58px;padding-top:24px}
+.standalone #menubar{height:60px;padding-top:26px}
 #mb-left,#mb-right{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 #live-dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#ff4d55;margin-right:8px}
 .paused #live-dot{background:rgba(255,255,255,.38)}
@@ -359,10 +359,10 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #snap-preview.show{display:block}
 
 /* ===== SOL ALT MİNİ MÜZİK KARTI ===== */
-#mini-music{position:fixed;left:14px;bottom:82px;z-index:945;
+#mini-music{position:fixed;left:12px;bottom:10px;height:60px;z-index:945;
   display:-webkit-box;display:-webkit-flex;display:flex;
   -webkit-align-items:center;align-items:center;
-  max-width:268px;padding:7px 12px 7px 7px;border-radius:14px;
+  max-width:252px;padding:6px 12px 6px 8px;border-radius:14px;
   background:rgba(18,20,30,.92);border:1px solid rgba(255,255,255,.22);
   -webkit-box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 18px rgba(108,196,255,.18);
   box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 18px rgba(108,196,255,.18);
@@ -439,7 +439,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 .ev-sel-wrap{position:relative;-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:8px;min-width:0}
 .ev-sel{width:100%;height:34px;padding:0 28px 0 10px;border-radius:9px;
   border:1px solid rgba(255,255,255,.16);background:rgba(16,20,34,.92);color:#f3f5fc;
-  font-size:13px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none;
+  font-size:13px;font-weight:600;line-height:34px;color:#f3f5fc;outline:none;-webkit-appearance:none;appearance:none;
   box-shadow:none;-webkit-box-shadow:none;background-image:none}
 .ev-sel-arrow{position:absolute;right:10px;top:50%;margin-top:-3px;width:0;height:0;
   border-left:5px solid transparent;border-right:5px solid transparent;
@@ -485,7 +485,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
 #dim-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;
   pointer-events:none;z-index:2400;-webkit-transition:opacity 1.5s ease;transition:opacity 1.5s ease}
 #dim-overlay.dimmed{opacity:.30}
-#menubar,#desktop,#dock{-webkit-transition:-webkit-transform 1.2s ease;transition:transform 1.2s ease}
+#mb-left,#mb-right,#desktop,#dock{-webkit-transition:-webkit-transform 1.2s ease;transition:transform 1.2s ease}
 
 /* ===== Hava Durumu, Gün Doğumu/Batımı Teması & Gece Saati ===== */
 #wx-tint{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;pointer-events:none;
@@ -3737,7 +3737,7 @@ html,body{height:100%;width:100%;overflow:hidden;background:#0a0a10;color:#f5f5f
     var psTimer = null;
     var dimTimer = null;
     var dimEl = $('dim-overlay');
-    var shiftTargets = [$('menubar'), $('desktop'), $('dock')];
+    var shiftTargets = [$('mb-left'), $('mb-right'), $('desktop'), $('dock')];
 
     function applyShift(x, y) {
       var val = 'translate3d(' + x + 'px,' + y + 'px,0)';
